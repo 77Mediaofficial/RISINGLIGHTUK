@@ -38,7 +38,7 @@ with sync_playwright() as p:
     pg.set_content(open(OLD, encoding='utf-8').read().replace('<head>', '<head><base href="%s">' % BASE, 1), wait_until='networkidle')
     old = set(texts(pg))
     new = set()
-    for f in ['', 'about.html', 'work.html', 'events.html', 'quiet-battles.html', 'get-involved.html', 'privacy.html', 'admin.html']:
+    for f in ['', 'about.html', 'work.html', 'events.html', 'quiet-battles.html', 'foundry.html', 'get-involved.html', 'privacy.html', 'admin.html']:
         pg.goto(BASE + f, wait_until='networkidle')
         new |= set(texts(pg))
     br.close()

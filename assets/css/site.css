@@ -568,14 +568,14 @@ body.dark .chapter-bar{background:rgba(23,21,15,0.88);box-shadow:0 10px 30px rgb
 @media(max-width:430px){.chapter-bar a{padding:9px 9px;letter-spacing:.85px}}
 @media(max-width:340px){.chapter-bar a{padding:9px 6px;letter-spacing:.5px}}
 @media(max-width:768px){
-  html{scroll-padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
-  body .footer{padding-bottom:calc(80px + env(safe-area-inset-bottom,0px))} /* body: outranks the later phone .footer padding shorthand */
+  html{scroll-padding-bottom:calc(82px + env(safe-area-inset-bottom,0px))}
+  body .footer{padding-bottom:calc(90px + env(safe-area-inset-bottom,0px))} /* body: outranks the later phone .footer padding shorthand */
 }
 .chapter-bar a.active{background:var(--text);color:var(--bg)}
 @media(max-width:768px){
   .chapter-bar{display:flex}
   .back-top{display:none} /* the chapter bar + sticky masthead replace it on phones */
-  .toast-wrap{bottom:calc(74px + env(safe-area-inset-bottom,0px))} /* clear the bar */
+  body .toast-wrap{bottom:calc(84px + env(safe-area-inset-bottom,0px))} /* clear the bar (56px tall, 14px up) */
 }
 
 /* Film grain retired 2026-08-04 — pure-mono standard is FLAT #fff/#000, no texture. */
@@ -2082,8 +2082,8 @@ body:not(.admin) .brief-fab{display:none!important}
       html{scroll-behavior}, which is smooth only under no-preference.
    5. Sticky chrome vs keyboard focus: html scroll-padding-top = the masthead (--rl-mast-h, plus its 1px
       bottom border) + 8px (2px ring + 2px offset + 4px air), so Shift+Tab never parks a focused item under
-      the masthead. The phone bar's room is html scroll-padding-bottom (block 1, ≤768px: bar 46px tall,
-      14px up, plus 12px); wider screens keep 8px at the bottom for the ring. [id] scroll-margin-top
+      the masthead. The phone bar's room is html scroll-padding-bottom (block 1, ≤768px: bar 56px tall since
+      26 Nov 2026 (44px links, block H), 14px up, plus 12px = 82px); wider screens keep 8px at the bottom for the ring. [id] scroll-margin-top
       (block 1) keeps every #anchor landing 72px down, as before.
    6. Heights: never size layout with 100vh (a phone's address bar covers part of it). Write the vh line
       first as the fallback, then the same value in svh (fits with the bar showing) or dvh (follows it).
@@ -2449,3 +2449,79 @@ body .give-btn:disabled:hover{background:var(--accent-2)}
 /* 6. Touch screens: Send is at least 44px tall (WCAG 2.5.5 target size; the .rl-init-privacy a / .map-card-link
       touch rule). A <button> centres its label in the extra height (29 Oct 2026). */
 @media(hover:none){.give-btn{min-height:44px}}
+/* ── block H: three divisions (Joe, 25–26 Nov 2026; C:\Users\joedr\.claude\tools\rl-foundry\SITE-SPEC.md). The masthead
+   and the phone bar lead with 01 Quiet Battles · 02 International · 03 The Foundry; each division page opens with a
+   CH. 0n chapter head on the footer's hairline broken by the 7px diamond; Home's division triptych and The Foundry's
+   three pillars share one hairline ledger (.rl-tri: the stat ledger's values, but NOT .stats-section, which main.js
+   and v7.js read as About's counters); The Standard is a bordered callout (the goal card's surface, no shadow).
+   Pure mono tokens and pack values only (named beside each); the only motion is block 7's scroll reveal and colour
+   shifts, each off under reduced motion. ── */
+/* Masthead: the division number (Mono 500, the eyebrow's weight) and a hairline between the divisions and the rest */
+.mast-n{font-family:var(--mono);font-weight:500;color:var(--text3)}   /* its trailing space keeps the current-page underline whole */
+.mast-nav a[aria-current="page"] .mast-n,.mast-nav a:hover .mast-n{color:inherit}
+.mast-sep{flex:none;width:1px;height:14px;background:var(--border)}
+/* Masthead widths (measured in Chrome, 26 Nov 2026): a label never wraps. The numbered names fit beside the wordmark,
+   Join and the toggle from 1200px; below that the link gap is 16px and the numbers step aside, and from 769 to 959px
+   each division shows the phone bar's short name (Quiet, Intl, Foundry), so all six links stay in the masthead */
+.mast-nav a{white-space:nowrap}
+.mast-s{display:none}
+@media(max-width:1199px){.mast-nav{gap:16px}.mast-n{display:none}}
+@media(min-width:769px) and (max-width:959px){.mast-l{display:none}.mast-s{display:inline}}
+/* Phone bar: every link a 44 x 44px touch target (WCAG 2.5.5; the .rl-init-privacy touch rule); min-width keeps the
+   short names (Home, Intl, Join) 44px wide under the 6px padding at <=340px. Bar 56px tall: block 1 keeps its room */
+.chapter-bar a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px}
+/* Division chapter head: the footer's top hairline broken by the diamond (.footer::before values) */
+.sect-head.rl-div-head{position:relative;padding-top:38px;border-top:1px solid var(--border)}
+.sect-head.rl-div-head::before{position:absolute;top:-4.5px;left:50%;margin:0 0 0 -4px;background:var(--bg);opacity:1}
+.rl-div-head .sect-sub{max-width:640px;margin-left:auto;margin-right:auto;text-wrap:balance}
+/* International's sub-line wraps one line longer in Inter than in the fallback font, so before Inter arrives it holds
+   Inter's line count (lines x 1.6em, the 14/1.6 type) and the map below does not jump when the font swaps in.
+   Measured in Chrome, 26 Nov 2026, every width 300-1500px: Inter 3 lines from 514px, 4 at 394-513, 5 at 339-393, 6 below */
+#reach .rl-div-head .sect-sub{min-height:calc(3 * 1.6em)}
+@media(max-width:513px){#reach .rl-div-head .sect-sub{min-height:calc(4 * 1.6em)}}
+@media(max-width:393px){#reach .rl-div-head .sect-sub{min-height:calc(5 * 1.6em)}}
+@media(max-width:338px){#reach .rl-div-head .sect-sub{min-height:calc(6 * 1.6em)}}
+@media(max-width:768px){.sect-head.rl-div-head{padding-top:28px}}
+#main > .map-section:first-child{padding-top:0}   /* International: its chapter head at the same height as the other two */
+/* The triptych: three columns between 1px --border rules (Home's impact row and the Initiatives facts), one ruled row
+   each at <=768px. Cell type: Explore index, Explore title, the stat figure, the stat label, Explore text and "go" */
+.rl-tri{list-style:none;margin:0 auto;padding:0;max-width:860px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.rl-tri-home{max-width:1160px}
+.rl-tri-cell{display:flex;min-width:0}
+.rl-tri-cell + .rl-tri-cell{border-left:1px solid var(--border)}
+.rl-tri-in{flex:1;display:flex;flex-direction:column;align-items:center;gap:10px;padding:24px 22px 22px;text-align:center}
+a.rl-tri-in{color:var(--text);text-decoration:none}
+a.rl-tri-in:hover{background:var(--card)}
+.rl-tri-ix{font-family:var(--mono);font-size:10px;letter-spacing:2.5px;color:var(--text2)}
+.rl-tri-title{font-family:var(--cinzel);font-size:20px;font-weight:600;letter-spacing:1px;line-height:1.3;color:var(--text)}
+.rl-tri-fig{font-family:var(--cinzel);font-size:46px;font-weight:700;letter-spacing:1px;line-height:1.2;color:var(--text)}
+.rl-tri-k{font-size:12px;font-weight:600;line-height:1.6;letter-spacing:2.5px;text-transform:uppercase;color:var(--text2)}
+.rl-tri-text{font-size:14px;line-height:1.6;color:var(--text2);text-wrap:pretty}
+.rl-tri-go{margin-top:auto;padding-top:6px;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:1.8px;text-transform:uppercase;color:var(--text)}
+@media(max-width:768px){
+  .rl-tri{grid-template-columns:minmax(0,1fr)}
+  .rl-tri-cell + .rl-tri-cell{border-left:0;border-top:1px solid var(--border)}
+  .rl-tri-in{padding:20px 12px 18px}
+  .rl-tri-fig{font-size:28px}
+}
+@media screen and (prefers-reduced-motion:no-preference){a.rl-tri-in{transition:background-color .25s var(--rl-ease)}}
+/* Home: three Explore cards (About, Events, Get Involved), one column at <=768px */
+.rl-explore.rl-explore-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:768px){.rl-explore.rl-explore-3{grid-template-columns:minmax(0,1fr);gap:12px}}
+/* The Foundry: The Standard callout (goal-card surface and padding, 16px radius, 1px --border, no shadow) */
+.rl-callout{max-width:640px;margin:0 auto;padding:26px 28px;background:var(--card);border:1px solid var(--border);border-radius:16px;text-align:center}
+.rl-callout-t{font-family:var(--cinzel);font-size:24px;font-weight:600;letter-spacing:1px;line-height:1.3;color:var(--text);text-wrap:balance}
+.rl-callout-p{margin-top:14px;font-size:15px;line-height:1.75;color:var(--text-dim);text-wrap:pretty}
+.rl-callout-sos{margin-top:20px;padding-top:16px;border-top:1px solid var(--border);font-size:14px;line-height:1.6;color:var(--text)}
+@media(max-width:768px){.rl-callout{padding:20px}.rl-callout-t{font-size:20px}}
+/* The Foundry: Running Now (the Initiatives parts), the next date, links in the .rl-init-privacy type */
+.rl-fdy-now > .rl-init-list > .rl-init-cols{margin-top:0}
+.rl-fdy-when{font-size:16px;font-weight:600;line-height:1.6;color:var(--text)}
+.rl-fdy-what{margin-top:4px;font-size:15px;line-height:1.7;color:var(--text-dim);text-wrap:pretty}
+.rl-fdy-cr{margin-top:var(--gap-major);padding-top:var(--gap-major);border-top:1px solid var(--border)}
+.rl-fdy-link{margin-top:4px;font-size:14px;line-height:1.6}
+.rl-fdy-now .rl-fdy-link{margin-top:16px}
+.rl-fdy-link a,.rl-callout-sos a,.rl-rules a{color:var(--text);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+@media(hover:none){.rl-fdy-link a,.rl-callout-sos a{display:inline-flex;align-items:center;min-height:44px}.rl-fdy-link,.rl-fdy-now .rl-fdy-link{margin-top:0}}
+.rl-fdy-any .about-copy p{margin-bottom:0}

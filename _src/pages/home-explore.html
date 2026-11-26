@@ -1,44 +1,59 @@
-<!-- Home: one bordered card per area of the site (22 Oct 2026, when the single page became pages).
-     Card text reuses the site's own wording; Quiet Battles keeps its approved sub-line word for word.
-     29 Oct 2026 (UI upgrade surface A): each card comes in with the site's scroll reveal (.rl-sr on the <li>, never on
-     the card, which has a hover/focus lift of its own), and N°05 links the Initiatives page. N°05 spans the whole row
-     at every width, so no row is ever left half full: 4 + 1 on desktop, 2 + 2 + 1 on tablets, one column on phones.
-     Its text is from Joe's brief (28 Oct 2026): The Clothes Run, free, clothes and shoes, London and Surrey. -->
+<!-- Home: the three divisions (Joe, 25–26 Nov 2026: C:\Users\joedr\.claude\tools\rl-foundry\SITE-SPEC.md) as a hairline
+     triptych, then one bordered card for each of the other pages. Quiet Battles keeps its approved sub-line word for word;
+     International's words say the work abroad is PAST (Guatemala February to April 2026, one-off; Arizona one week in
+     April 2026); The Foundry's are its Running Now list. Every other card's text is the site's own wording.
+     The triptych is .rl-tri (site.css block H), shared with The Foundry's pillars; NOT .stats-section, which main.js and
+     v7.js read as About's counters. Each <li> comes in with the site's scroll reveal (.rl-sr on the <li>, never on the
+     link or the card, which has a hover/focus lift of its own). -->
+<section class="chapter rl-div-sec" id="divisions" aria-labelledby="divisions-title">
+  <div class="sect-head">
+    <span class="sect-eyebrow">Divisions</span>
+    <div class="sect-title" id="divisions-title">What We Do</div>
+  </div>
+  <ul class="rl-tri rl-tri-home" role="list">
+    <li class="rl-tri-cell rl-sr"><a class="rl-tri-in" href="quiet-battles.html">
+      <span class="rl-tri-ix" aria-hidden="true">CH. 01</span>
+      <span class="rl-tri-title">Quiet Battles</span>
+      <span class="rl-tri-text">Our mental health and suicide prevention work, running alongside everything else we do.</span>
+      <span class="rl-tri-go" aria-hidden="true">Quiet Battles &rarr;</span>
+    </a></li>
+    <li class="rl-tri-cell rl-sr"><a class="rl-tri-in" href="work.html">
+      <span class="rl-tri-ix" aria-hidden="true">CH. 02</span>
+      <span class="rl-tri-title">International</span>
+      <span class="rl-tri-text">Where we’ve worked abroad: Guatemala from February to April 2026, and one week in Arizona in April 2026. Also the world’s current disaster alerts: places where help is needed, not Rising Light projects.</span>
+      <span class="rl-tri-go" aria-hidden="true">International &rarr;</span>
+    </a></li>
+    <li class="rl-tri-cell rl-sr"><a class="rl-tri-in" href="foundry.html">
+      <span class="rl-tri-ix" aria-hidden="true">CH. 03</span>
+      <span class="rl-tri-title">The Foundry</span>
+      <span class="rl-tri-text">Our new community initiative in London and Surrey: The Clothes Run, food shares and winter kits.</span>
+      <span class="rl-tri-go" aria-hidden="true">The Foundry &rarr;</span>
+    </a></li>
+  </ul>
+</section>
 <section class="chapter rl-explore-sec" id="explore" aria-labelledby="explore-title">
   <div class="sect-head">
     <span class="sect-eyebrow">Explore</span>
     <div class="sect-title" id="explore-title">Find Your Way</div>
   </div>
-  <ul class="rl-explore" role="list">
+  <ul class="rl-explore rl-explore-3" role="list">
     <li class="rl-sr"><a class="rl-ex" href="about.html">
       <span class="rl-ex-ix" aria-hidden="true">N&deg;01</span>
       <span class="rl-ex-title">About</span>
       <span class="rl-ex-text">Who we are, the story in numbers, our milestones and the funds used so far.</span>
       <span class="rl-ex-go" aria-hidden="true">About &rarr;</span>
     </a></li>
-    <li class="rl-sr"><a class="rl-ex" href="work.html">
-      <span class="rl-ex-ix" aria-hidden="true">N&deg;02</span>
-      <span class="rl-ex-title">Our Work</span>
-      <span class="rl-ex-text">Where we’ve worked: London, Arizona and Guatemala. Also the world’s current disaster alerts: places where help is needed, not Rising Light projects.</span>
-      <span class="rl-ex-go" aria-hidden="true">Our work &rarr;</span>
-    </a></li>
     <li class="rl-sr"><a class="rl-ex" href="events.html">
-      <span class="rl-ex-ix" aria-hidden="true">N&deg;03</span>
+      <span class="rl-ex-ix" aria-hidden="true">N&deg;02</span>
       <span class="rl-ex-title">Events</span>
       <span class="rl-ex-text">The work in motion: our events, the 2026 goal and the calendar.</span>
       <span class="rl-ex-go" aria-hidden="true">Events &rarr;</span>
     </a></li>
-    <li class="rl-sr"><a class="rl-ex" href="quiet-battles.html">
-      <span class="rl-ex-ix" aria-hidden="true">N&deg;04</span>
-      <span class="rl-ex-title">Quiet Battles</span>
-      <span class="rl-ex-text">Our mental health and suicide prevention work, running alongside everything else we do.</span>
-      <span class="rl-ex-go" aria-hidden="true">Quiet Battles &rarr;</span>
-    </a></li>
-    <li class="rl-sr rl-ex-wide"><a class="rl-ex" href="initiatives.html">
-      <span class="rl-ex-ix" aria-hidden="true">N&deg;05</span>
-      <span class="rl-ex-title">Initiatives</span>
-      <span class="rl-ex-text">The Clothes Run: free collections of the clothes and shoes you no longer wear, in London and Surrey.</span>
-      <span class="rl-ex-go" aria-hidden="true">Initiatives &rarr;</span>
+    <li class="rl-sr"><a class="rl-ex" href="get-involved.html">
+      <span class="rl-ex-ix" aria-hidden="true">N&deg;03</span>
+      <span class="rl-ex-title">Get Involved</span>
+      <span class="rl-ex-text">Volunteer with us or send a message. We'd love to hear from you.</span>
+      <span class="rl-ex-go" aria-hidden="true">Get involved &rarr;</span>
     </a></li>
   </ul>
 </section>

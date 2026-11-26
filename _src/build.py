@@ -18,17 +18,20 @@ BRAND = 'Rising Light UK'
 # The pages. 'parts' are fragments in _src/pages, joined in order inside <main>.
 PAGES = [
     dict(file='index.html', key='home', title=BRAND + ' — Compassion Has No Borders',
-         desc='Rising Light UK — Compassion Has No Borders. A grassroots humanitarian initiative helping people and animals '
-              'across borders, with projects in the UK and past work in Guatemala and Arizona (USA). Volunteer, partner, or follow our work.',
-         og_desc='A grassroots initiative helping people and animals across borders — projects in the UK and past work in Guatemala and Arizona. Volunteer, partner, or follow our work.',
-         tw_desc='A grassroots initiative helping people and animals across borders — projects in the UK and past work in Guatemala and Arizona.',
+         desc='Rising Light UK — Compassion Has No Borders. A grassroots humanitarian initiative born in London, in three divisions: '
+              'Quiet Battles (mental health and suicide prevention), International (past work in Guatemala and Arizona, USA) and '
+              'The Foundry (community work in London and Surrey). Volunteer, partner, or follow our work.',
+         og_desc='A grassroots initiative in three divisions: Quiet Battles, International (past work in Guatemala and Arizona) and The Foundry, our community work in London and Surrey.',
+         tw_desc='A grassroots initiative in three divisions: Quiet Battles, International and The Foundry, our community work in London and Surrey.',
          parts=['_hero', 'home-explore', '_ig'], jsonld=True),
     dict(file='about.html', key='about', title='About — ' + BRAND,
          desc='Who Rising Light UK is: a grassroots humanitarian initiative born in London, what it has done so far and how its work is funded.',
          parts=['about-intro', '_story', '_partners', '_impact']),   # _story: the timeline; _partners: hidden until partners agree
-    dict(file='work.html', key='work', title='Our Work — ' + BRAND,
-         desc='Where Rising Light UK works and has worked (London, Arizona and Guatemala) and the world’s current Orange and Red disaster alerts '
-              'from the Global Disaster Awareness and Coordination System (GDACS).',
+    # International (26 Nov 2026): the file keeps its name (old links, the GDACS globe); its words say the work abroad is past
+    dict(file='work.html', key='work', title='International — ' + BRAND,
+         desc='Where Rising Light UK has worked abroad: Guatemala (February to April 2026) and one week in Arizona, USA (April 2026). '
+              'Our work now is in London and Surrey. Also the world’s current Orange and Red disaster alerts from the Global Disaster '
+              'Awareness and Coordination System (GDACS).',
          parts=['_reach', '_globe'], scripts=['globe']),
     dict(file='events.html', key='events', title='Events — ' + BRAND,
          desc='Rising Light UK’s events, its 2026 goal and the events calendar.',
@@ -36,11 +39,15 @@ PAGES = [
     dict(file='quiet-battles.html', key='qb', title='Quiet Battles — ' + BRAND,
          desc='Quiet Battles: Rising Light UK’s mental health and suicide prevention work, with UK crisis numbers on the page.',
          parts=['_qb']),
-    # Initiatives (29 Oct 2026, UI upgrade surface F): footer link only, never the masthead or the phone bar (Joe's brief)
-    dict(file='initiatives.html', key='initiatives', title='Initiatives — ' + BRAND,
-         desc='The Clothes Run: Rising Light UK collects the clothes and shoes you no longer wear, free, in London and Surrey, '
-              'and takes them to a charity clothing bank. How to book, what the banks ask for, and why.',
-         parts=['initiatives']),
+    # The Foundry (26 Nov 2026, SITE-SPEC.md): division 03, the local work; The Clothes Run moved in from Initiatives
+    dict(file='foundry.html', key='foundry', title='The Foundry — ' + BRAND,
+         desc='The Foundry, Rising Light UK’s new community initiative: neighbour-to-neighbour support in London and Surrey. '
+              'Aid, Share and Resilience; The Clothes Run, food shares and winter kits; and how to start The Foundry where you live.',
+         parts=['foundry']),
+    # Initiatives (29 Oct 2026) became a forwarder to The Foundry (26 Nov 2026): noindex, out of the sitemap
+    dict(file='initiatives.html', key='initiatives', title='Initiatives are now part of The Foundry — ' + BRAND,
+         desc='The Clothes Run and Rising Light UK’s other local work are now on The Foundry page.',
+         parts=['initiatives'], robots='noindex,follow', sitemap=False, canonical='foundry.html', forward='foundry.html#clothes-run'),
     dict(file='get-involved.html', key='join', title='Get Involved — ' + BRAND,
          desc='Volunteer, partner with or contact Rising Light UK, and answers to common questions.',
          parts=['_give', '_faq']),
@@ -60,17 +67,22 @@ PAGES = [
 ]
 
 # Navigation: (page key, href, masthead label, phone-bar label). Home is the wordmark on desktop.
+# Since 26 Nov 2026 (SITE-SPEC.md) both lead with the three divisions; a (number, name) label gets its number as
+# .mast-n, and a hairline (.mast-sep) parts the divisions from the other pages. The phone bar is Home · Quiet · Intl ·
+# Foundry · Join (About and Events: masthead and footer). The visible "Intl" is aria-hidden and screen readers get the
+# whole word from an .rl-vh "International" (a split "Intl" + "ernational" is read as two words, and misspelt).
 NAV = [
     ('home', './', None, 'Home'),
-    ('about', 'about.html', 'About', 'About'),
-    ('work', 'work.html', 'Our Work', 'Work'),
-    ('events', 'events.html', 'Events', 'Events'),
-    ('qb', 'quiet-battles.html', 'Quiet Battles', 'Quiet'),
+    ('qb', 'quiet-battles.html', ('01', 'Quiet Battles'), 'Quiet'),
+    ('work', 'work.html', ('02', 'International'), '<span aria-hidden="true">Intl</span><span class="rl-vh">International</span>'),
+    ('foundry', 'foundry.html', ('03', 'The Foundry'), 'Foundry'),
+    ('about', 'about.html', 'About', None),
+    ('events', 'events.html', 'Events', None),
     ('join', 'get-involved.html', 'Get Involved', 'Join'),
 ]
-FOOTER_NAV = [('home', './', 'Home'), ('about', 'about.html', 'About'), ('work', 'work.html', 'Our Work'),
-              ('events', 'events.html', 'Events'), ('qb', 'quiet-battles.html', 'Quiet Battles'),
-              ('initiatives', 'initiatives.html', 'Initiatives'),
+NAV_SEP_BEFORE = 'about'
+FOOTER_NAV = [('home', './', 'Home'), ('qb', 'quiet-battles.html', 'Quiet Battles'), ('work', 'work.html', 'International'),
+              ('foundry', 'foundry.html', 'The Foundry'), ('about', 'about.html', 'About'), ('events', 'events.html', 'Events'),
               ('join', 'get-involved.html', 'Get Involved'), ('contact', 'get-involved.html#contact', 'Contact'),
               ('privacy', 'privacy.html', 'Privacy'), ('safeguarding', 'safeguarding.html', 'Safeguarding'),
               ('accessibility', 'accessibility.html', 'Accessibility')]
@@ -114,9 +126,17 @@ def nav_html(cur):
     mast, phone, foot = [], [], []
     for key, href, label, short in NAV:
         here = ' class="active" aria-current="page"' if key == cur else ''
-        if label:
-            mast.append('      <a href="%s"%s>%s</a>' % (href, ' aria-current="page"' if key == cur else '', label))
-        phone.append('  <a href="%s"%s>%s</a>' % (href, here, short))
+        at = ' aria-current="page"' if key == cur else ''
+        if key == NAV_SEP_BEFORE:
+            mast.append('      <span class="mast-sep" aria-hidden="true"></span>')
+        if isinstance(label, tuple):
+            # number (from 1200px), full name, and the phone bar's short name (769-959px only): site.css block H
+            mast.append('      <a href="%s"%s><span class="mast-n" aria-hidden="true">%s </span><span class="mast-l">%s</span>'
+                        '<span class="mast-s">%s</span></a>' % (href, at, label[0], label[1], short))
+        elif label:
+            mast.append('      <a href="%s"%s>%s</a>' % (href, at, label))
+        if short:
+            phone.append('  <a href="%s"%s>%s</a>' % (href, here, short))
     for key, href, label in FOOTER_NAV:
         foot.append('      <a href="%s"%s>%s</a>' % (href, ' aria-current="page"' if key == cur else '', label))
     return '\n'.join(mast), '\n'.join(phone), '\n'.join(foot)
@@ -201,7 +221,7 @@ def fill_impact(text, figures):
 
 
 def reach_places():
-    """Our Work's list of places under the Reach map (29 Oct 2026, UI upgrade surface C), written from the SAME data
+    """International's (work.html) list of places under the Reach map (29 Oct 2026, UI upgrade surface C), written from the SAME data
     as the map's node buttons and card, so the two can never disagree: each place's name from LOCATIONS (label) and
     its coordinates and card text from MAP_INFO (co, body) in assets/js/main.js, in that order. Change a place THERE,
     then build. Plain text only (escaped here). A source that no longer parses stops the build."""
@@ -212,7 +232,7 @@ def reach_places():
     rows = re.findall(r"\{co:'([^'\\]*)',\s*tag:'[^'\\]*',\s*body:'([^'\\]*)'\}", info.group(1)) if info else []
     if not labels or len(labels) != len(rows):
         sys.exit('build: LOCATIONS / MAP_INFO in assets/js/main.js no longer parse into matching places '
-                 '(the Our Work place list reads them)')
+                 '(the International place list reads them)')
     items = []
     for label, (co, body) in zip(labels, rows):
         items.append('      <li class="rl-place rl-sr">\n'
@@ -263,7 +283,8 @@ def build():
         head = head_t
         for k, v in (('{{TITLE}}', p['title']), ('{{OG_TITLE}}', p['title']),
                      ('{{OG_DESC}}', p.get('og_desc', p['desc'])), ('{{TW_DESC}}', p.get('tw_desc', p['desc'])), ('{{DESC}}', p['desc']),
-                     ('{{ROBOTS}}', p.get('robots', 'index,follow')), ('{{URL}}', page_url(p))):
+                     ('{{ROBOTS}}', p.get('robots', 'index,follow')),
+                     ('{{URL}}', SITE + p['canonical'] if p.get('canonical') else page_url(p))):
             head = head.replace(k, html.escape(v, quote=True))
         jsonld = ''
         if p.get('jsonld'):
@@ -273,6 +294,22 @@ def build():
         head = head.replace('<!--SITE_CSS-->', '<link rel="stylesheet" href="assets/css/site.css?v=%s">' % css_v)
         if p.get('base'):
             head = head.replace('<meta charset="UTF-8">', '<meta charset="UTF-8">\n<base href="%s">' % BASE_PATH, 1)
+        anchor = '<link rel="preconnect" href="https://fonts.googleapis.com">'
+        if p.get('forward'):
+            # A moved page (initiatives.html -> foundry.html#clothes-run, 26 Nov 2026): forward before any stylesheet,
+            # keeping the address's own #section when it has one; location.replace adds no back-button step, and
+            # without JavaScript the <noscript> refresh does it (the page's own link is the last fallback).
+            to, _, frag = p['forward'].partition('#')
+            fwd = ('<script>location.replace(%s+(location.hash.length>1?location.hash:%s));</script>\n'
+                   '<noscript><meta http-equiv="refresh" content="0; url=%s"></noscript>\n'
+                   % (json.dumps(to), json.dumps('#' + frag if frag else ''), html.escape(p['forward'], quote=True)))
+            assert head.count(anchor) == 1
+            head = head.replace(anchor, fwd + anchor)
+            # it paints nothing when it works, so it loads no web fonts (a font request cut off by the forward is a
+            # failed request); the no-script fallback text uses the stylesheet's fallback families
+            fonts = re.search(r'<link rel="preconnect" href="https://fonts\.googleapis\.com">\n.*?display=swap" rel="stylesheet">\n', head, re.S)
+            assert fonts and fonts.group(0).count('<link') == 3
+            head = head.replace(fonts.group(0), '')
         if f == 'index.html':
             # Old single-page links (/#events, /#get-involved, shared posts, the Instagram bio) land on
             # the page that now holds that section. Runs before any stylesheet, so nothing flashes,
@@ -284,7 +321,6 @@ def build():
             redirect = ('<!-- Old single-page links: send /#section to the page that now holds it -->\n'
                         '<script>(function(){var m=%s;var h=location.hash.slice(1);if(m.hasOwnProperty(h))location.replace(m[h]);})();</script>\n'
                         % json.dumps(m, separators=(',', ':')))
-            anchor = '<link rel="preconnect" href="https://fonts.googleapis.com">'
             assert head.count(anchor) == 1
             head = head.replace(anchor, redirect + anchor)
         top = top_t.replace('<!--MAST_NAV-->', mast).replace('<!--PHONE_NAV-->', phone)
@@ -297,8 +333,10 @@ def build():
         if p.get('base'):
             doc_body = doc_body.replace('<a class="skip-link" href="#main">Skip to content</a>',
                 '<a class="skip-link" href="#main" onclick="var m=document.getElementById(\'main\');if(m){m.focus();m.scrollIntoView();}return false;">Skip to content</a>', 1)
-        scripts = ''.join('<script src="assets/js/%s.js?v=%s"></script>\n' % (s, ver('assets/js/%s.js' % s))
-                          for s in SCRIPTS if s != 'globe' or 'globe' in p.get('scripts', []))
+        # a forwarder (p['forward']) loads no scripts: with JavaScript it has already moved on (a script still loading
+        # is cut off by the forward, a failed request), and without JavaScript none would run
+        scripts = '' if p.get('forward') else ''.join('<script src="assets/js/%s.js?v=%s"></script>\n' % (s, ver('assets/js/%s.js' % s))
+                                                  for s in SCRIPTS if s != 'globe' or 'globe' in p.get('scripts', []))
         # editor notes in the partials stay in _src/ too: the published page carries only the build banner
         head = re.sub(COMMENT, '', head, flags=re.S)
         doc_body = re.sub(COMMENT, '', doc_body, flags=re.S)
