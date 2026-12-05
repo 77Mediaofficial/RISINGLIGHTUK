@@ -1,5 +1,6 @@
   <!-- ═══ CH. 01 — QUIET BATTLES (division 01 since 26 Nov 2026; was CH. 06 on the old single page) ═══════════════════════════════════════════
-       Rising Light's mental health & suicide prevention branch, sitting
+       Rising Light's mental health branch (A+ rebuild, 4 Dec 2026: the site no longer says "suicide prevention",
+       which the page does not describe; it says what we do: listen and get people to trained help), sitting
        alongside the international work. Paper ground (the events band just
        closed) and deliberately quieter than the aid chapters — restraint is
        the brand.
@@ -14,17 +15,23 @@
           was REMOVED: the charity entered administration on 7 Sep 2026 and its
           administrators say "HopeLine24/7 is no longer operating". ── -->
   <section class="chapter qb" id="quiet-battles" aria-labelledby="qb-title">
-    <div class="sect-head rl-div-head">
-      <span class="sect-eyebrow">CH. 01</span>
-      <div class="sect-title qb-lockup" id="qb-title">Quiet Battles<span class="qb-lockup-sub"> Rising Light UK</span></div>
-      <p class="sect-sub">Our mental health and suicide prevention work, running alongside everything else we do.</p>
+    <!-- Division title card (A+ rebuild, design pack 12.3.1): the same card as International and The Foundry; the old
+         uppercase lockup and its "Rising Light UK" sub-line are retired. The summary is the approved sub-line without "and
+         suicide prevention" (A+ upgrade 4b, 4 Dec 2026: the page describes listening and signposting, not prevention). -->
+    <div class="rl-title-card">
+      <p class="rl-tc-n" aria-hidden="true">01</p>
+      <h1 class="rl-tc-h1" id="qb-title">Quiet Battles</h1>
+      <p class="rl-tc-sum">Our mental health work, running alongside everything else we do.</p>
+      <!-- a phone reaches the numbers in one tap (fix pass, findings 21 and 43); at 1024 px and up the panel is beside -->
+      <p class="qb-jump"><a href="#help">Need to talk now? Crisis numbers below</a></p>
     </div>
 
-    <p class="qb-lede">Some of the people we visit are fighting something nobody can see. Quiet Battles is the part of Rising Light UK that says so out loud — and makes sure that no one we meet has to work out where to turn on their own.</p>
+    <div class="qb-intro">
+    <p class="qb-lede">Some of the people we meet are fighting something nobody can see. Quiet Battles is the part of Rising Light UK that says so out loud — and makes sure that no one we meet has to work out where to turn on their own.</p>
 
     <div class="qb-scope">
       <div class="qb-col">
-        <p class="qb-col-head qb-yes">What we do</p>
+        <h2 class="qb-col-head qb-yes">What we do</h2>
         <ul class="qb-list">
           <li>Listen, without flinching</li>
           <li>Sit with you while you make the call</li>
@@ -32,7 +39,7 @@
         </ul>
       </div>
       <div class="qb-col">
-        <p class="qb-col-head">What we don't</p>
+        <h2 class="qb-col-head">What we don't</h2>
         <ul class="qb-list qb-list-no">
           <li>Diagnose</li>
           <li>Counsel</li>
@@ -41,39 +48,49 @@
       </div>
     </div>
     <p class="qb-note">We're volunteers, not clinicians. That's the promise, and it's the whole promise.</p>
-
-    <div class="qb-crisis" id="help" role="region" aria-label="Crisis support numbers">
-      <p class="qb-crisis-head">If today is hard</p>
-      <ul class="qb-lines">
-        <li class="qb-line">
-          <span class="qb-who">Samaritans</span>
-          <a class="qb-num" href="tel:116123">116 123</a>
-          <span class="qb-when">24/7 · Free from any phone · No credit needed</span>
-        </li>
-        <li class="qb-line">
-          <span class="qb-who">Shout</span>
-          <a class="qb-num" href="sms:85258">Text 85258</a>
-          <span class="qb-when">24/7 · Text the word SHOUT · No call needed</span>
-        </li>
-        <li class="qb-line">
-          <span class="qb-who">CALM</span>
-          <a class="qb-num" href="tel:0800585858">0800 58 58 58</a>
-          <span class="qb-when">5pm to midnight, every day of the year</span>
-        </li>
-        <li class="qb-line">
-          <span class="qb-who">NHS urgent mental health</span>
-          <a class="qb-num" href="tel:111">111 → option 2</a>
-          <span class="qb-when">24/7 · England</span>
-        </li>
-        <li class="qb-line">
-          <span class="qb-who">If life is in danger now</span>
-          <a class="qb-num" href="tel:999">999</a>
-          <span class="qb-when">Or go straight to Accident &amp; Emergency</span>
-        </li>
-      </ul>
-      <p class="qb-crisis-foot">You don't have to be in crisis to call any of these. Wanting to talk is enough.</p>
     </div>
 
-    <p class="qb-outro">Quiet Battles goes out on the same rounds as everything else we do. <a href="#get-involved">Come with us</a>.</p>
+    <!-- A+ rebuild, upgrade 1 (4 Dec 2026): each service is ONE link, the whole row (name, number, hours), at least
+         64px tall and the card's full width, keeping its tel:/sms: href. Fix pass (finding 20): no aria-label; the name is
+         all of the visible text in reading order, with a visually hidden "Call" / "Text" where the row does not say it.
+         Numbers and hours
+         re-verified on each service's own site on 4 Dec 2026 (Samaritans, Shout, CALM, nhs.uk, West London NHS Trust
+         for 111 option 2's hours and ages). The hours lines are sentence case. CSS: site.css block A+2. -->
+    <div class="qb-crisis" id="help" role="region" aria-labelledby="qb-help-title">
+      <h2 class="qb-crisis-head" id="qb-help-title">If today is hard</h2>
+      <ul class="qb-lines" role="list">
+        <li class="qb-line"><a class="qb-row" href="tel:116123">
+          <span class="qb-who"><span class="rl-vh">Call </span>Samaritans</span>
+          <span class="qb-num">116 123</span>
+          <span class="qb-when">Free, 24 hours a day, from any phone. No credit needed.</span>
+        </a></li>
+        <li class="qb-line"><a class="qb-row" href="sms:85258">
+          <span class="qb-who">Shout</span>
+          <span class="qb-num">Text 85258</span>
+          <span class="qb-when">Text the word SHOUT. Free, 24 hours a day. No call needed.</span>
+        </a></li>
+        <li class="qb-line"><a class="qb-row" href="tel:0800585858">
+          <span class="qb-who"><span class="rl-vh">Call </span>CALM</span>
+          <span class="qb-num">0800 58 58 58</span>
+          <span class="qb-when">Free, 5pm to midnight, every day.</span>
+        </a></li>
+        <li class="qb-line"><a class="qb-row" href="tel:111">
+          <span class="qb-who"><span class="rl-vh">Call </span>NHS urgent mental health</span>
+          <span class="qb-num">111, then option 2</span>
+          <span class="qb-when">24 hours a day, all ages, in England.</span>
+        </a></li>
+        <li class="qb-line"><a class="qb-row" href="tel:999">
+          <span class="qb-who">If life is in danger now</span>
+          <span class="qb-num"><span class="rl-vh">call </span>999</span>
+          <span class="qb-when">Or go straight to A&amp;E (Accident and Emergency).</span>
+        </a></li>
+      </ul>
+      <p class="qb-crisis-foot">You don't have to be in crisis to call any of these. Wanting to talk is enough.</p>
+      <!-- the date is CRISIS_CHECKED in _src/build.py (finding 50): change it at every re-verification, never otherwise -->
+      <p class="qb-checked">Numbers checked with each service on {{CRISIS_CHECKED}}.</p>
+    </div>
+
+    <!-- finding 44: no "rounds" (no dated record of regular rounds); the title card's own words. Joe may say more. -->
+    <p class="qb-outro">Quiet Battles runs alongside everything else we do. <a href="get-involved.html?for=quiet-battles">Come with us</a>.</p>
 
   </section>

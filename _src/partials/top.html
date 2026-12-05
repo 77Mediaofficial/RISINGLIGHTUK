@@ -2,9 +2,8 @@
 <!-- Pre-paint boot (parser-blocking, runs before first paint):
      1. theme: DARK by default (19 Oct 2026); a visitor who chose light on the toggle gets light, before first paint
      2. scroll-to-top on a fresh visit or reload (not on Back/Forward, not when the address has a #section)
-     3. arm the hero (hidden) and reveal it only once the display font is ready,
-        so the big Cinzel headline never flickers from a fallback serif — one
-        clean top-down fade, guaranteed to reveal via a hard timeout. -->
+     (A+ rebuild, upgrade 2, 4 Dec 2026: the Home hero is no longer armed hidden and revealed by script; it paints
+     at full opacity from the HTML.) -->
 <script>try{
   var _b=document.body;
   var _lt=false;try{_lt=localStorage.getItem('rl_theme')==='light';}catch(e){}
@@ -15,36 +14,30 @@
      and automatic on Back/Forward. */
   var _nav='';try{var _ne=performance.getEntriesByType('navigation')[0];_nav=_ne?_ne.type:'';}catch(e){}
   if('scrollRestoration' in history){history.scrollRestoration=_nav==='back_forward'?'auto':'manual';}
-  _b.classList.add('hero-armed');
-  var _shown=false,_reveal=function(){if(_shown)return;_shown=true;_b.classList.add('hero-in');};
-  if(document.fonts&&document.fonts.ready){document.fonts.ready.then(_reveal);}
-  setTimeout(_reveal,900);
   /* back to the top on load, as before, but never under a reader who has already started scrolling
      (on a phone load can land seconds late, mid-scroll), and as a jump, not a smooth glide (16 Oct 2026) */
   var _rlHeld=false,_rlHold=function(){_rlHeld=true;};
   ['touchstart','wheel','keydown','mousedown'].forEach(function(t){window.addEventListener(t,_rlHold,{passive:true,capture:true});});
   var _rlTop=function(){if(_rlHeld||location.hash||_nav==='back_forward')return;var _h=document.documentElement,_sb=_h.style.scrollBehavior;_h.style.scrollBehavior='auto';window.scrollTo(0,0);_h.style.scrollBehavior=_sb;};
-  window.addEventListener('load',function(){_reveal();_rlTop();});
+  window.addEventListener('load',_rlTop);
   window.addEventListener('pageshow',function(e){if(e&&e.persisted)return;_rlTop();}); /* a page restored from the back/forward cache keeps its place */
-}catch(e){document.body.classList.add('hero-in');}</script>
+}catch(e){}</script>
 
-<!-- Scroll ink reveal on the hero mission line. Words are wrapped in spans at
-     boot (aria-label keeps the full sentence for screen readers); a passive
-     scroll listener maps the first half-viewport of scroll onto word count.
-
-<!-- Search Spotlight Overlay (Upgrade 8) -->
-<div id="search-spotlight"></div>
 <a class="skip-link" href="#main">Skip to content</a>
 
-<!-- Masthead — sticky editorial nav (wordmark · section links · theme toggle) -->
+<!-- Masthead (A+ rebuild, Joe's decisions of 4 Dec 2026; design pack 12.3.2; site.css block A+1): the Cinzel wordmark,
+     the one mark and the way home; the three divisions, About and one "Get involved" (the build writes MAST_NAV); the
+     theme toggle. Opaque, a 1px rule, no blur, no shadow, no scroll-dependent change. Below 900px only the wordmark
+     and the toggle stay here: the phone bar below carries the pages. -->
 <header class="masthead" id="masthead">
   <div class="masthead-in">
-    <a class="mast-brand" href="./" aria-label="Rising Light UK — home">Rising Light</a>
-    <nav class="mast-nav" aria-label="Pages">
+    <a class="mast-brand" href="./" aria-label="Rising Light, home">Rising Light</a>
+    <nav class="mast-nav" aria-label="Main">
 <!--MAST_NAV-->
     </nav>
     <div class="mast-end">
-    <a class="mast-join" id="mast-join" href="get-involved.html">Join us</a>
+    <!-- 900-979 px only (fix pass, finding 6): About does not fit the row there, so this opens the same Menu -->
+    <button type="button" class="mast-menu rl-menu-open" aria-haspopup="dialog" aria-expanded="false" aria-controls="rl-menu">Menu</button>
     <button class="theme-toggle" onclick="toggleTheme()" id="theme-toggle" aria-label="Toggle dark mode" aria-pressed="true">
       <svg class="tt-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
       <svg class="tt-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"/></svg>
@@ -53,10 +46,37 @@
   </div>
 </header>
 
-<!-- Phone page bar — fixed bottom pill nav; the build marks the current page (aria-current) -->
-<nav class="chapter-bar show" id="chapter-bar" aria-label="Pages">
+<!-- Phone bar (below 900px; design pack 12.3.2): a full-width solid strip on the bottom edge, on screen from the first
+     screen (Joe, 12 Oct 2026). The three divisions, Get involved (the build writes PHONE_NAV and marks the current
+     page) and Menu, which opens the dialog below (the Menu code in assets/js/base.js). Without JavaScript the Menu button is hidden:
+     the footer lists every page. -->
+<nav class="rl-bar" id="chapter-bar" aria-label="Pages">
+  <ul class="rl-bar-list" role="list">
 <!--PHONE_NAV-->
+    <li class="rl-bar-menu-li"><button type="button" class="rl-bar-menu rl-menu-open" id="rl-menu-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="rl-menu"><span>Menu</span></button></li>
+  </ul>
 </nav>
+
+<!-- Menu: a native modal dialog (the page behind is inert, focus stays inside, Esc closes; base.js returns focus to
+     the Menu button on close). The crisis numbers first (fix pass, finding 21: on a small phone they were below the
+     fold), then every page large, then the policies smaller. -->
+<dialog class="rl-menu" id="rl-menu" aria-labelledby="rl-menu-title">
+  <div class="rl-menu-in">
+    <div class="rl-menu-top">
+      <p class="rl-menu-title" id="rl-menu-title">Menu</p>
+      <button type="button" class="rl-menu-close" id="rl-menu-close" aria-label="Close menu"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+    </div>
+    <p class="rl-menu-help"><a href="quiet-battles.html#help">Need help now: crisis numbers on Quiet Battles</a></p>
+    <nav class="rl-menu-nav" aria-label="Every page">
+      <ul class="rl-menu-list" role="list">
+<!--MENU_NAV-->
+      </ul>
+      <ul class="rl-menu-small" role="list">
+<!--MENU_SMALL-->
+      </ul>
+    </nav>
+  </div>
+</dialog>
 
 <!-- Admin status bar (only visible when in admin mode) -->
 <div class="admin-bar" id="admin-bar">

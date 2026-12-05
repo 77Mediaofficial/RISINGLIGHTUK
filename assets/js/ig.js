@@ -31,19 +31,21 @@
   var BADGE = '<svg class="rl-ig-badge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>';
 
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
-  function card(img,link,cap,alt,fr,noScrim){
+  /* A+ rebuild (upgrade 4a, 4 Dec 2026): nothing is drawn over the artwork. The image sits in a 1px-bordered frame;
+     the Instagram mark and the caption are a line under it (CSS block A+2). The scrim flag and frame labels are
+     retired; the arguments stay so the feed path below is unchanged. */
+  function card(img,link,cap,alt){
     cap=cap||''; var short=cap.slice(0,110); alt=alt||short||'Rising Light UK on Instagram';
     return '<span role="listitem" class="rl-ig-li"><a class="rl-ig-card" href="'+esc(link||IG)+'" target="_blank" rel="noopener noreferrer" aria-label="'+(cap?'Instagram post: '+esc(short):'View Instagram post')+' (opens Instagram in a new tab)">'
-      +'<img loading="lazy" decoding="async" src="'+esc(img)+'" alt="'+esc(alt)+'">'+BADGE
-      +(fr?'<span class="rl-ig-fr" aria-hidden="true">'+esc(fr)+'</span>':'')
-      +(cap&&!noScrim?'<span class="rl-ig-ov"><span class="rl-ig-cap">'+esc(cap)+'</span></span>':'')
+      +'<span class="rl-ig-frame"><img loading="lazy" decoding="async" src="'+esc(img)+'" alt="'+esc(alt)+'"></span>'
+      +'<span class="rl-ig-meta">'+BADGE+'<span class="rl-ig-cap">'+esc(cap||'View on Instagram')+'</span></span>'
       +'</a></span>';
   }
   function show(html){ if(!html){section.hidden=true;return;} grid.innerHTML=html; section.hidden=false; }
 
   function showCurated(){
     if(RL_IG_POSTS&&RL_IG_POSTS.length){
-      var html=''; RL_IG_POSTS.slice(0,COUNT).forEach(function(p,i){ if(p&&p.img) html+=card(p.img,p.link,p.caption,p.alt,'FR.'+('0'+(i+1)).slice(-2),p.scrim===false); });
+      var html=''; RL_IG_POSTS.slice(0,COUNT).forEach(function(p,i){ if(p&&p.img) html+=card(p.img,p.link,p.caption,p.alt); });
       show(html);
     } else { section.hidden=true; }
   }
@@ -56,7 +58,7 @@
     var pickImg=function(p){var s=p.sizes;if(s){var z=s.medium||s.small||s.large||s.full;if(z&&z.mediaUrl)return z.mediaUrl;}return p.thumbnailUrl||p.mediaUrl||'';};
     var capOf=function(p){if(p.prunedCaption)return p.prunedCaption;if(typeof p.caption==='string')return p.caption;if(p.caption&&p.caption.text)return p.caption.text;return '';};
     fetch(RL_IG_FEED,{mode:'cors'}).then(function(r){if(!r.ok)throw 0;return r.json();})
-      .then(function(d){var posts=Array.isArray(d)?d:(d.posts||d.data||[]),h='';posts.slice(0,COUNT).forEach(function(p,i){var u=pickImg(p);if(u)h+=card(u,p.permalink,capOf(p),p.altText,'FR.'+('0'+(i+1)).slice(-2));});if(h)show(h);else showCurated();})
+      .then(function(d){var posts=Array.isArray(d)?d:(d.posts||d.data||[]),h='';posts.slice(0,COUNT).forEach(function(p,i){var u=pickImg(p);if(u)h+=card(u,p.permalink,capOf(p),p.altText);});if(h)show(h);else showCurated();})
       .catch(showCurated);
     return;
   }

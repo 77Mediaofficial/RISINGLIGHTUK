@@ -1,18 +1,23 @@
   <!-- CH. 03 — Momentum: goal thermometer + events calendar, two-up on desktop -->
   <section class="chapter mom-empty" id="momentum" aria-label="Goal and calendar">
+    <!-- Fix pass (findings 8, 9, 48): the figures are printed by the build ({{IMPACT_LIVES_TEXT}} from the same source as
+         Home and About, {{GOAL}} from RL_GOAL in assets/js/v7.js), so nothing counts up from 0. The label says what the
+         320 counts: people helped in person since November 2025 (it includes the 17 December 2025 hand-out). Joe set 500;
+         whether that goal is for 2026 alone is his to confirm (then the label and a 2026-only figure, from him). -->
     <div class="sect-head">
-      <span class="sect-eyebrow">CH. 03 — Momentum</span>
-      <div class="sect-title">The Work in Motion</div>
+      <span class="sect-eyebrow">Momentum</span>
+      <div class="sect-title">Goal</div>
     </div>
     <div class="ledger-grid">
       <!-- v7: Impact tracker — goal thermometer + 12-month activity heatmap -->
       <div class="goal-card" id="goal-card">
         <div class="goal-head">
-          <div class="goal-title">2026 Goal · Lives Touched</div>
-          <div class="goal-nums"><span id="goal-now">0</span> <span class="goal-of">/ <span id="goal-target">500</span></span></div>
+          <div class="goal-title">Goal · people helped in person</div>
+          <div class="goal-nums"><data id="goal-now" value="{{IMPACT_LIVES}}" data-v="{{IMPACT_LIVES}}">{{IMPACT_LIVES_TEXT}}</data> <span class="goal-of">/ <span id="goal-target">{{GOAL_TEXT}}</span></span></div>
         </div>
-        <div class="goal-track"><div class="goal-fill" id="goal-fill"></div></div>
-        <div class="goal-foot"><span>Every event lifts this bar</span><span class="goal-pct" id="goal-pct">0%</span></div>
+        <div class="goal-track"><div class="goal-fill" id="goal-fill" style="width:{{GOAL_PCT}}%"></div></div>
+        <div class="goal-foot"><span>Every event lifts this bar</span><span class="goal-pct" id="goal-pct">{{GOAL_PCT}}% of goal</span></div>
+        <p class="goal-asof">Counted since November 2025 · {{IMPACT_ASOF}}</p>
         <div class="heat-wrap">
           <div class="heat-title">Momentum · Events per month</div>
           <div class="mom-grid" id="mom-grid"></div>
@@ -34,4 +39,6 @@
         <div class="cal-detail" id="cal-detail"></div>
       </div>
     </div>
+    <!-- the page's onward row (fix pass, finding 10): one primary action, then the text link -->
+    <p class="rl-onward"><a class="rl-act" href="get-involved.html">Get involved <span aria-hidden="true">&rarr;</span></a><a class="rl-link" href="about.html#story">Our story on About</a></p>
   </section>

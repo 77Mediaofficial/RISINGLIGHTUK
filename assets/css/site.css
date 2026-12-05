@@ -1,14 +1,29 @@
 /* Rising Light UK: site stylesheet. Split from the single-page index.html on 22 Oct 2026;
    the blocks keep their original order, so the cascade is unchanged. */
+/* ── block A+0: fonts (A+ rebuild, upgrade 10, Dec 2026; design pack 12.3.7) ─────────────────────────────────────────
+   Self-hosted: the latin variable files Google Fonts served, cut to the site's characters and weights by
+   _src/tools/subset_fonts.py (fix pass, Dec 2026; sources in _src/fonts/; SIL Open Font License), one file per family
+   covering every weight in use (Inter 300-700, Cinzel 400-700, JetBrains Mono 400-700). All three are preloaded. Inter and Cinzel are preloaded in the head. Each family has a
+   metric-matched local fallback (size-adjust plus ascent and descent overrides, measured on the site's own text), so
+   the swap from fallback to web font moves nothing; regular and bold fallbacks are separate faces because Arial Bold
+   and Georgia Bold are wider than their regulars. */
+@font-face{font-family:'Inter';src:url(../fonts/inter-latin.woff2) format('woff2');font-weight:300 700;font-style:normal;font-display:swap}
+@font-face{font-family:'Cinzel';src:url(../fonts/cinzel-latin.woff2) format('woff2');font-weight:400 700;font-style:normal;font-display:swap}
+@font-face{font-family:'JetBrains Mono';src:url(../fonts/jetbrains-mono-latin.woff2) format('woff2');font-weight:400 700;font-style:normal;font-display:swap}
+@font-face{font-family:'Inter Fallback';src:local('Arial'),local('ArialMT');font-weight:100 550;size-adjust:106.8%;ascent-override:90.7%;descent-override:22.6%;line-gap-override:0%}
+@font-face{font-family:'Inter Fallback';src:local('Arial Bold'),local('Arial-BoldMT');font-weight:551 900;size-adjust:101.2%;ascent-override:95.7%;descent-override:23.8%;line-gap-override:0%}
+@font-face{font-family:'Cinzel Fallback';src:local('Georgia');font-weight:100 550;size-adjust:120.8%;ascent-override:80.8%;descent-override:30.8%;line-gap-override:0%}
+@font-face{font-family:'Cinzel Fallback';src:local('Georgia Bold'),local('Georgia-Bold');font-weight:551 900;size-adjust:107.2%;ascent-override:91.1%;descent-override:34.7%;line-gap-override:0%}
+@font-face{font-family:'JetBrains Mono Fallback';src:local('Courier New'),local('CourierNewPSMT');font-weight:100 900;size-adjust:100%;ascent-override:102%;descent-override:30%;line-gap-override:0%}
 /* ── block 1: main stylesheet (was <head>) ── */
 *{margin:0;padding:0;box-sizing:border-box}
 :root{
   /* 77 Media "Cinematic Editorial Noir" design-system palette (exact swatches).
      Paper/ink + warm neutral greys; surfaces step paper -> ink-soft -> surface. */
   --bg:#FFFFFF;--card:#ECECE9;--text:#15140F;--text-dim:#3A382F;--text2:#6B685E;--text3:#706C5E; /* text3 darkened #837F70→#706C5E: 4.6:1 AA on paper */
-  --border:rgba(21,20,15,0.14);--accent:#15140F;--accent-hover:#2E2B25;--font:'Inter',system-ui,sans-serif;
-  --cinzel:'Cinzel',serif;
-  --mono:'JetBrains Mono',monospace;
+  --border:rgba(21,20,15,0.14);--accent:#15140F;--accent-hover:#2E2B25;--font:'Inter','Inter Fallback',system-ui,sans-serif;
+  --cinzel:'Cinzel','Cinzel Fallback',serif;
+  --mono:'JetBrains Mono','JetBrains Mono Fallback',monospace;
   /* The accent for moments of state/life (chapter eyebrows, active chips, CTAs, goal fill).
      Owner call 12 Oct 2026: the green theme is REMOVED sitewide, so the accent is the ink
      itself (pure monochrome). Was Alpine green #2C7343 (before that Glaslyn petrol). */
@@ -73,31 +88,8 @@ html:has(> body.dark){scrollbar-color:#2B2B2A #000000}
 
 /* ── CHAPTER RAIL — slim fixed wayfinder on wide screens; numbered ticks,
       the current chapter reads solid. Shares the chapter-bar's scroll spy. ── */
-.ch-rail{
-  position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:60;
-  display:none;flex-direction:column;gap:16px;align-items:flex-end;
-}
-@media(min-width:1320px){.ch-rail{display:flex}}
-.ch-rail a{
-  display:flex;align-items:center;justify-content:flex-end;gap:8px;text-decoration:none;
-  font-family:var(--mono);font-size:9.5px;font-weight:600;letter-spacing:1.5px;
-  color:var(--text3);transition:color .25s;
-}
 /* dot sits at the fixed right edge (::after so it renders last in the row) */
-.ch-rail a::after{
-  content:'';width:5px;height:5px;border-radius:50%;flex:0 0 auto;
-  border:1px solid var(--text3);background:transparent;transition:all .25s;
-}
 /* label collapses to zero width when idle so the numbers stay aligned */
-.ch-rail a span{
-  max-width:0;overflow:hidden;white-space:nowrap;opacity:0;
-  text-transform:uppercase;
-  transition:max-width .3s cubic-bezier(0.22,1,0.36,1),opacity .25s;
-}
-.ch-rail a:hover span,.ch-rail a.active span{max-width:110px;opacity:1}
-.ch-rail a:hover{color:var(--text)}
-.ch-rail a.active{color:var(--text)}
-.ch-rail a.active::after{background:var(--text);border-color:var(--text)}
 .header{text-align:center;margin-bottom:var(--gap-major);position:relative;isolation:isolate}
 /* Hero backdrop — a faint grid that fades out toward the edges */
 .header::before{
@@ -109,34 +101,21 @@ html:has(> body.dark){scrollbar-color:#2B2B2A #000000}
   -webkit-mask-image:radial-gradient(ellipse 56% 58% at 50% 42%,#000 0%,transparent 72%);
   mask-image:radial-gradient(ellipse 56% 58% at 50% 42%,#000 0%,transparent 72%);
 }
-.title{font-family:var(--cinzel);font-size:56px;font-weight:700;margin-bottom:12px;letter-spacing:2px;color:var(--text)}
+.title{font-family:var(--cinzel);font-size:3.5rem;font-weight:700;margin-bottom:12px;letter-spacing:2px;color:var(--text)}
 
 /* Title logo — single image used for both modes via CSS filter.
    The source image is white-on-transparent. Default state (light mode)
    inverts it to black for visibility on the off-white background.
    Dark mode removes the filter so it stays white. */
-.title-logo{
-  display:block;
-  margin:0 auto 26px;
-  max-width:96px; /* crest, not headline — the live-type h1 below carries the hero */
-  height:auto;
-  filter:invert(1);
-  transition:filter 0.25s;
-  -webkit-user-drag:none;
-  user-select:none;
-}
-body.dark .title-logo{filter:none}
-@media(max-width:768px){.title-logo{max-width:84px}}
 
 /* Hero kicker — mono dateline above the headline */
 /* Hero headline — the tagline set as real display type (and the page's h1) */
 .hero-h1{
   font-family:var(--cinzel);font-weight:700;
-  font-size:clamp(40px,7vw,72px);line-height:1.08;letter-spacing:2px;
+  font-size:clamp(2.5rem,7vw,4.5rem);line-height:1.08;letter-spacing:2px;
   color:var(--text);margin:0 auto;max-width:900px;
 }
 /* Mobile scroll cue — hairline + label, shown only on the phone opening frame */
-.hero-cue{display:none}
 
 /* Mission overview — STATEMENT LEDE + CAPTION (2026-08 rework).
    The first paragraph reads like a film's opening line: larger, lighter,
@@ -152,20 +131,18 @@ body.dark .title-logo{filter:none}
 }
 .overview p{margin-bottom:0}
 .overview p:first-child{
-  font-size:clamp(17px,2.1vw,22px);
+  font-size:clamp(1.0625rem,2.1vw,1.375rem);
   line-height:1.7;font-weight:300;letter-spacing:.1px;
   color:var(--text-dim);
 }
 .overview p:last-child{
   max-width:520px;margin:22px auto 0;
-  font-size:13.5px;line-height:1.75;color:var(--text3);
+  font-size:0.8438rem;line-height:1.75;color:var(--text3);
 }
 /* Scroll ink reveal (21st.dev "Text Reveal", vanilla port): the grassroots
    line rests at its usual dim grey and inks to full text colour word by word
    as the reader scrolls off the hero. Colour-only transition — no transforms,
    no rAF loop, nothing the compositor has to re-blur. */
-.overview p:last-child .rw{transition:color .45s ease}
-.overview p:last-child .rw.lit{color:var(--text)}
 /* short editorial rule between statement and caption */
 .overview p:last-child::before{
   content:'';display:block;width:26px;height:1px;
@@ -173,65 +150,40 @@ body.dark .title-logo{filter:none}
 }
 @media(max-width:768px){
   .overview{margin-top:24px;padding:0 12px}
-  .overview p:first-child{font-size:16.5px}
-  .overview p:last-child{font-size:13px}
+  .overview p:first-child{font-size:1.0312rem}
+  .overview p:last-child{font-size:0.8125rem}
 }
 /* Impact ledger — three numbers on the paper, separated by hairlines.
    No boxes, no hover-lift: an editorial ruled strip, not SaaS stat cards. */
 .stats-section{display:grid;grid-template-columns:repeat(3,1fr);max-width:860px;margin:0 auto}
 .stat-card{padding:20px 14px 14px;text-align:center;border-left:1px solid var(--border)}
 .stat-card:first-child{border-left:none}
-.stat-ix{font-family:var(--mono);font-size:10px;letter-spacing:2.5px;color:var(--text3);margin-bottom:14px}
-.stat-number{font-family:var(--cinzel);font-size:46px;font-weight:700;margin-bottom:8px;letter-spacing:1px}
-.stat-label{font-size:12px;color:var(--text2);text-transform:uppercase;letter-spacing:2.5px;font-weight:600}
+.stat-number{font-family:var(--cinzel);font-size:2.875rem;font-weight:700;margin-bottom:8px;letter-spacing:1px}
+.stat-label{font-size:0.75rem;color:var(--text2);text-transform:uppercase;letter-spacing:2.5px;font-weight:600}
 /* the date the three figures were last checked (owner call 13 Oct 2026) */
-.stats-asof{margin:16px 0 0;text-align:center;font-family:var(--mono);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text3)}
+.stats-asof{margin:16px 0 0;text-align:center;font-family:var(--mono);font-size:0.625rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--text3)}
 
 /* ── MILESTONE BADGES — expedition-patch roundels, hairline mono ── */
 .badge-head{
-  font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:4px;
+  font-family:var(--mono);font-size:0.625rem;font-weight:600;letter-spacing:4px;
   text-transform:uppercase;color:var(--text3);text-align:center;margin:44px 0 22px;
 }
-.badge-wall{
-  list-style:none;margin:0 auto;padding:0 20px;max-width:860px;
-  display:flex;flex-wrap:wrap;justify-content:center;gap:26px 30px;
-}
-.badge{width:108px;text-align:center}
-.badge-medal{display:block;width:82px;height:82px;margin:0 auto 10px;color:var(--text)}
-.badge-medal circle,.badge-medal path,.badge-medal line{stroke:currentColor;fill:none}
-.badge-name{
-  font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:1.8px;
-  text-transform:uppercase;color:var(--text);line-height:1.5;
-}
-.badge-sub{
-  font-family:var(--mono);font-size:8.5px;font-weight:500;letter-spacing:1.2px;
-  text-transform:uppercase;color:var(--text3);margin-top:2px;line-height:1.5;
-}
 /* not-yet-earned: dashed ring, dimmed — the ring dash is set in the SVG */
-.badge.pending .badge-medal{opacity:.48} /* dim the roundel only: dimming the whole badge put its name under AA (13 Oct 2026) */
+ /* dim the roundel only: dimming the whole badge put its name under AA (13 Oct 2026) */
 /* Phones: no lone badge (Joe, 18 Oct 2026). Since one badge came off (Joe, 29 Oct 2026) there are three, so all
    three sit on ONE centred row at every width from 320px: 92px badges with 70px medals, 16px apart and no side
    padding (308px) up to 480px, stepping down at ≤374px (the globe's breakpoint) to 80px badges with 64px medals
    (272px, inside a 320px phone's 284px). Names and subs still break only between words. A fourth badge would
    wrap alone again: change this rule with the list (RL_BADGES in assets/js/v7.js). */
-@media(max-width:480px){
-  .badge{width:92px}
-  .badge-medal{width:70px;height:70px}
-  .badge-wall{gap:20px 16px;padding:0}
-}
-@media(max-width:374px){
-  .badge{width:80px}
-  .badge-medal{width:64px;height:64px}
-}
 
 /* ── FUNDS USED — one figure in the same ledger language as the stats above:
    Cinzel number, uppercase label, mono note, and the outlined accent tag the
    site already uses for its filter chip. Edit the figure in the HTML. ── */
 .funds-ledger{max-width:420px;margin:0 auto;padding:0 20px;text-align:center}
-.funds-amount{font-family:var(--cinzel);font-size:46px;font-weight:700;letter-spacing:1px;margin-bottom:8px;font-variant-numeric:lining-nums}
-.funds-note{font-family:var(--mono);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text3);margin-top:10px}
-.funds-tag{display:inline-block;margin-top:16px;padding:7px 16px;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent-2);border:1px solid var(--accent-2);border-radius:20px}
-@media(max-width:768px){.funds-amount{font-size:28px}}
+.funds-amount{font-family:var(--cinzel);font-size:2.875rem;font-weight:700;letter-spacing:1px;margin-bottom:8px;font-variant-numeric:lining-nums}
+.funds-note{font-family:var(--mono);font-size:0.625rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--text3);margin-top:10px}
+.funds-tag{display:inline-block;margin-top:16px;padding:7px 16px;font-family:var(--mono);font-size:0.6875rem;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent-2);border:1px solid var(--accent-2);border-radius:20px}
+@media(max-width:768px){.funds-amount{font-size:1.75rem}}
 
 /* ── CHAPTER SYSTEM — one film-credit header pattern for every section ── */
 .chapter{margin-bottom:var(--gap-major)}
@@ -241,45 +193,41 @@ body.dark .title-logo{filter:none}
   border:1px solid var(--text3);transform:rotate(45deg);opacity:.55;
 }
 .sect-eyebrow{
-  display:block;font-family:var(--mono);font-size:10.5px;font-weight:500;
+  display:block;font-family:var(--mono);font-size:0.6562rem;font-weight:500;
   letter-spacing:4px;color:var(--text3);text-transform:uppercase;margin-bottom:12px;
 }
-.sect-title{font-family:var(--cinzel);font-size:30px;font-weight:600;letter-spacing:2px;color:var(--text)}
-.sect-sub{font-size:14px;color:var(--text2);margin-top:10px}
+.sect-title{font-family:var(--cinzel);font-size:1.875rem;font-weight:600;letter-spacing:2px;color:var(--text)}
+.sect-sub{font-size:0.875rem;color:var(--text2);margin-top:10px}
 /* Goal + calendar pair into one two-up ledger movement on desktop */
 /* CH.03: the goal card and the calendar card stack, one above the other, at every width, and are the same
    box (Joe 18 Oct 2026): one column, so the same width, capped at the width each card had side by side
    ((1160px chapter - 24px gap) / 2 = 568px), and equal rows, so the taller card sets both heights */
 .ledger-grid{display:grid;gap:24px;grid-template-columns:minmax(0,1fr);grid-auto-rows:1fr;max-width:calc((1160px - 24px) / 2);margin-left:auto;margin-right:auto}
 @media(max-width:768px){
-  .sect-title{font-size:22px}
+  .sect-title{font-size:1.375rem}
   .sect-head{margin-bottom:28px}
 }
-.search-container{max-width:600px;margin:0 auto 40px;position:relative}
-.search-input{width:100%;padding:16px 50px 16px 20px;border:1px solid var(--border);border-radius:12px;font-size:15px;font-family:var(--font);background:var(--card);transition:all 0.2s}
+.search-input{width:100%;padding:16px 50px 16px 20px;border:1px solid var(--border);border-radius:12px;font-size:0.9375rem;font-family:var(--font);background:var(--card);transition:all 0.2s}
 .search-input:focus{outline:none;border-color:var(--text);box-shadow:0 0 0 3px rgba(0,0,0,0.05)}
-.search-icon{position:absolute;right:18px;top:50%;transform:translateY(-50%);color:var(--text3);font-size:20px}
-.filter-tabs{display:flex;gap:12px;justify-content:center;margin-bottom:40px;flex-wrap:wrap}
-.filter-tab{padding:10px 20px;border:1px solid var(--border);border-radius:10px;background:var(--card);font-size:14px;font-weight:600;transition:all 0.4s cubic-bezier(0.22,1,0.36,1);color:var(--text2)}
+.filter-tab{padding:10px 20px;border:1px solid var(--border);border-radius:10px;background:var(--card);font-size:0.875rem;font-weight:600;transition:all 0.4s cubic-bezier(0.22,1,0.36,1);color:var(--text2)}
 .filter-tab:hover{background:var(--hover-bg);border-color:var(--text)}
 .filter-tab.active{background:var(--text);color:var(--bg);border-color:var(--text)}
 .events-header{margin-bottom:var(--gap-minor)}
 .events-header .sect-head{margin-bottom:0}
-.events-count{display:inline-block;margin-top:14px;font-size:12.5px;color:var(--text2);background:var(--card);padding:7px 15px;border-radius:20px;font-weight:600;border:1px solid var(--border);font-family:var(--mono)}
+.events-count{display:inline-block;margin-top:14px;font-size:0.7812rem;color:var(--text2);background:var(--card);padding:7px 15px;border-radius:20px;font-weight:600;border:1px solid var(--border);font-family:var(--mono)}
 /* Reset control for the map's country filter — the chip bar that used to
    hold "All Countries" is gone, so without this a filtered list is a trap. */
-.filter-clear{display:none;margin:12px auto 0;padding:9px 18px;font-family:var(--mono);font-size:11px;letter-spacing:1.5px;text-transform:uppercase;font-weight:600;color:var(--accent-2);background:transparent;border:1px solid var(--accent-2);border-radius:20px;cursor:pointer;transition:background .25s,color .25s}
+.filter-clear{display:none;margin:12px auto 0;padding:9px 18px;font-family:var(--mono);font-size:0.6875rem;letter-spacing:1.5px;text-transform:uppercase;font-weight:600;color:var(--accent-2);background:transparent;border:1px solid var(--accent-2);border-radius:20px;cursor:pointer;transition:background .25s,color .25s}
 .filter-clear.on{display:block;width:max-content}
 .filter-clear:hover{background:var(--accent-2);color:var(--bg)}
 .events-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:24px;margin-bottom:80px;transition:opacity 0.25s ease,transform 0.25s cubic-bezier(0.22,1,0.36,1)}
 .event-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:28px;transition:all 0.4s cubic-bezier(0.22,1,0.36,1);position:relative}
 .event-card:hover{transform:translateY(-6px) scale(1.02);box-shadow:0 20px 60px rgba(0,0,0,0.14),0 8px 20px rgba(0,0,0,0.08);border-color:rgba(128,128,128,0.4)}
-.event-badge{position:absolute;top:16px;right:16px;background:var(--text);color:var(--bg);font-size:11px;font-weight:700;padding:6px 12px;border-radius:6px;text-transform:uppercase;letter-spacing:0.5px}
+.event-badge{position:absolute;top:16px;right:16px;background:var(--text);color:var(--bg);font-size:0.6875rem;font-weight:700;padding:6px 12px;border-radius:6px;text-transform:uppercase;letter-spacing:0.5px}
 
-.event-name{font-size:18px;font-weight:700;margin-bottom:8px;line-height:1.3}
-.event-meta{font-size:14px;color:var(--text2);margin-bottom:4px;display:flex;align-items:center;gap:8px}
+.event-name{font-size:1.125rem;font-weight:700;margin-bottom:8px;line-height:1.3}
 .event-actions{display:flex;gap:8px;margin-top:20px}
-.btn{padding:12px 24px;border:none;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;transition:all 0.4s cubic-bezier(0.22,1,0.36,1);font-family:var(--font)}
+.btn{padding:12px 24px;border:none;border-radius:10px;font-size:0.875rem;font-weight:600;cursor:pointer;transition:all 0.4s cubic-bezier(0.22,1,0.36,1);font-family:var(--font)}
 .btn-primary{background:var(--text);color:var(--bg);flex:1}
 .btn-primary:hover{background:var(--accent-hover)}
 .btn-delete{background:transparent;color:#DC2626;border:1px solid var(--border);padding:10px 16px}
@@ -288,24 +236,24 @@ body.dark .title-logo{filter:none}
 .btn-replace:hover{background:var(--hover-bg2);border-color:var(--accent)}
 .upload-section{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:32px;margin-bottom:60px}
 .upload-header{text-align:center;margin-bottom:24px}
-.upload-header h2{font-family:var(--cinzel);font-size:24px;font-weight:600;margin-bottom:8px}
-.upload-header p{font-size:14px;color:var(--text2)}
+.upload-header h2{font-family:var(--cinzel);font-size:1.5rem;font-weight:600;margin-bottom:8px}
+.upload-header p{font-size:0.875rem;color:var(--text2)}
 .upload-zone{background:var(--upload-bg);border:2px dashed var(--border);border-radius:12px;padding:50px 20px;text-align:center;cursor:pointer;transition:all 0.2s}
 .upload-zone:hover{border-color:var(--accent);background:var(--hover-bg2)}
 .upload-zone.dragover{border-color:var(--accent);background:var(--hover-bg2);border-style:solid}
-.upload-icon{font-size:48px;margin-bottom:16px}
-.upload-title{font-size:18px;font-weight:700;margin-bottom:8px}
-.upload-hint{font-size:14px;color:var(--text2)}
+.upload-icon{font-size:3rem;margin-bottom:16px}
+.upload-title{font-size:1.125rem;font-weight:700;margin-bottom:8px}
+.upload-hint{font-size:0.875rem;color:var(--text2)}
 #file-input{display:none}
-.upload-status{margin-top:16px;font-size:13px;color:var(--text2);font-weight:600;padding:12px;border-radius:8px;background:var(--hover-bg2)}
+.upload-status{margin-top:16px;font-size:0.8125rem;color:var(--text2);font-weight:600;padding:12px;border-radius:8px;background:var(--hover-bg2)}
 .upload-status.success{color:#15803D;background:#F0FDF4}
 .upload-status.error{color:#DC2626;background:#FEF2F2}
 .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.75);z-index:1000;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(16px);transition:opacity 0.4s cubic-bezier(0.22,1,0.36,1)}
 .modal.active{display:flex}
 .modal-content{background:rgba(250,249,246,0.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:20px;width:100%;max-width:950px;max-height:92vh;max-height:92svh;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 32px 80px rgba(0,0,0,0.25),0 0 0 1px rgba(255,255,255,0.5) inset,0 2px 0 rgba(255,255,255,0.7) inset;border:1px solid rgba(255,255,255,0.3);transform:translateY(0);transition:transform 0.4s cubic-bezier(0.22,1,0.36,1)}
 .modal-header{padding:24px 28px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
-.modal-title{font-size:20px;font-weight:700}
-.modal-close{background:var(--card);border:none;width:36px;height:36px;border-radius:8px;font-size:20px;cursor:pointer;color:var(--text);transition:all 0.2s;display:flex;align-items:center;justify-content:center}
+.modal-title{font-size:1.25rem;font-weight:700}
+.modal-close{background:var(--card);border:none;width:36px;height:36px;border-radius:8px;font-size:1.25rem;cursor:pointer;color:var(--text);transition:all 0.2s;display:flex;align-items:center;justify-content:center}
 .modal-close:hover{background:var(--hover-bg)}
 .modal-body{flex:1;overflow:auto;-webkit-overflow-scrolling:touch}
 .pdf-container{width:100%;height:100%;overflow:hidden;background:var(--pdf-viewer-bg)}
@@ -316,11 +264,11 @@ body.dark .title-logo{filter:none}
 .pdf-controls{display:flex;align-items:center;justify-content:center;gap:12px;padding:16px;background:var(--card);border-bottom:1px solid var(--border)}
 /* Slide bar (range input) for scrubbing through pages */
 .pdf-sliderbar{padding:12px 20px;background:var(--card);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:14px}
-.pdf-sliderbar .pdf-sliderbar-icon{font-size:13px;color:var(--text3);flex-shrink:0}
+.pdf-sliderbar .pdf-sliderbar-icon{font-size:0.8125rem;color:var(--text3);flex-shrink:0}
 .pdf-slider{flex:1;width:100%;accent-color:var(--accent);cursor:pointer;height:4px}
-.pdf-controls button{background:var(--text);color:var(--bg);border:none;padding:8px 16px;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer}
+.pdf-controls button{background:var(--text);color:var(--bg);border:none;padding:8px 16px;border-radius:8px;font-size:0.875rem;font-weight:600;cursor:pointer}
 .pdf-controls button:disabled{background:#ccc;cursor:not-allowed}
-.pdf-page-info{font-size:14px;font-weight:600}
+.pdf-page-info{font-size:0.875rem;font-weight:600}
 /* End-credits footer — the page ends like a film, not just stops.
    Top hairline broken by a diamond, Cinzel masthead, role–name credit rows,
    mono catalogue line to close. */
@@ -329,43 +277,30 @@ body.dark .title-logo{filter:none}
   content:'';position:absolute;top:-4.5px;left:50%;width:7px;height:7px;margin-left:-4px;
   background:var(--bg);border:1px solid var(--text3);transform:rotate(45deg);
 }
-.footer-org{font-family:var(--cinzel);font-size:17px;font-weight:700;color:var(--text);letter-spacing:3px;text-transform:uppercase;margin-bottom:8px}
-.credits-tag{font-family:var(--mono);font-size:9.5px;color:var(--text3);letter-spacing:3px;text-transform:uppercase;margin-bottom:26px}
+.footer-org{font-family:var(--cinzel);font-size:1.0625rem;font-weight:700;color:var(--text);letter-spacing:3px;text-transform:uppercase;margin-bottom:8px}
 .credits{display:flex;flex-direction:column;gap:9px;margin:0 0 28px}
 .credits-row{display:grid;grid-template-columns:1fr 1fr;column-gap:26px;align-items:baseline}
-.credits-row dt{font-family:var(--mono);font-size:9.5px;letter-spacing:2.5px;color:var(--text3);text-transform:uppercase;text-align:right}
-.credits-row dd{margin:0;font-size:13px;color:var(--text-dim);text-align:left}
+.credits-row dt{font-family:var(--mono);font-size:0.5938rem;letter-spacing:2.5px;color:var(--text3);text-transform:uppercase;text-align:right}
+.credits-row dd{margin:0;font-size:0.8125rem;color:var(--text-dim);text-align:left}
 .credits-row dd a{color:var(--text-dim);text-decoration:none;border-bottom:1px solid var(--border);transition:color .25s,border-color .25s}
 /* ── PRIVACY — one line under each Send button, and the plain-English note that opens in
    the footer (native <details>, so it works with no JS and with keyboard/screen readers). ── */
-.give-privacy{margin:12px 0 0;font-size:12px;line-height:1.5;color:var(--text-dim);text-align:center}
+.give-privacy{margin:12px 0 0;font-size:0.75rem;line-height:1.5;color:var(--text-dim);text-align:center}
 .give-urgent{margin-top:6px}
 .give-privacy a{color:var(--text);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
-.privacy-note{max-width:560px;margin:26px auto 22px;padding:0 20px;text-align:left}
-.privacy-note summary{
-  cursor:pointer;list-style:none;text-align:center;padding:10px 0;
-  font-family:var(--mono);font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:var(--text2);
-}
-.privacy-note summary::-webkit-details-marker{display:none}
-.privacy-note summary::after{content:" +";content:" +" / ""}
-.privacy-note[open] summary::after{content:" \2212";content:" \2212" / ""}
-.privacy-note summary:hover{color:var(--text)}
 .privacy-body{border-top:1px solid var(--border);padding-top:14px}
-.privacy-body p{margin:0 0 10px;font-size:13px;line-height:1.6;color:var(--text-dim)}
+.privacy-body p{margin:0 0 10px;font-size:0.8125rem;line-height:1.6;color:var(--text-dim)}
 .privacy-body strong{color:var(--text);font-weight:600}
 .privacy-body a{color:var(--text);text-decoration-thickness:1px;text-underline-offset:3px}
 .privacy-body a[href^="mailto"]{white-space:nowrap} /* never split the address at its hyphen */
 .credits-row dd a:hover{color:var(--text);border-color:var(--text2)}
-.credits-end{font-family:var(--mono);font-size:9px;letter-spacing:2.5px;color:var(--text3);text-transform:uppercase;opacity:.75}
-.loading{text-align:center;padding:60px;color:var(--text2);font-size:15px}
+.loading{text-align:center;padding:60px;color:var(--text2);font-size:0.9375rem}
 .empty{text-align:center;padding:100px 20px;color:var(--text3)}
-.empty-icon{font-size:72px;margin-bottom:20px;opacity:0.3}
-.empty-title{font-size:20px;font-weight:600;margin-bottom:8px;color:var(--text2)}
 @media(max-width:768px){
   .container{padding:40px 16px}
-  .title{font-size:36px}
+  .title{font-size:2.25rem}
   .upload-zone{padding:40px 16px}
-  .stat-number{font-size:28px}
+  .stat-number{font-size:1.75rem}
   .events-grid{grid-template-columns:1fr}
 }
 
@@ -379,9 +314,6 @@ body.dark .title-logo{filter:none}
 .map-dots{display:block;width:100%;height:auto}
 .map-overlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .map-arc{fill:none;stroke:var(--text);stroke-width:1.1;stroke-dasharray:5 5;opacity:.45;stroke-linecap:round}
-.map-compass line,.map-compass circle{stroke:var(--text);fill:none}
-.map-compass .mc-dot{fill:var(--text);stroke:none}
-.map-compass text{fill:var(--text);font-family:var(--mono);font-size:9px;font-weight:700}
 
 /* Location nodes — real buttons, absolutely positioned by JS in stage % */
 .map-node{
@@ -404,14 +336,12 @@ body.dark .title-logo{filter:none}
 /* mono label + coordinates on a paper chip (the "halo" trick); the CH.05 globe's pin label shares it */
 .map-node-tag,.glb-pin-tag{
   position:absolute;left:50%;transform:translateX(-50%);top:100%;margin-top:2px;
-  font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:1.6px;
+  font-family:var(--mono);font-size:0.6562rem;font-weight:600;letter-spacing:1.6px;
   color:var(--text);white-space:nowrap;background:var(--bg);
   padding:2px 6px;border-radius:4px;line-height:1.5;
 }
-.map-node-co{display:block;font-size:8.5px;font-weight:500;letter-spacing:.8px;color:var(--text3)}
 /* per-node label placement so tags never collide */
 .map-node.tag-up .map-node-tag{top:auto;bottom:100%;margin:0 0 2px}
-.map-node.tag-left .map-node-tag{left:auto;right:100%;top:50%;transform:translateY(-50%);margin:0 6px 0 0;text-align:right}
 
 /* Info card — one shared card, opened by the nodes */
 .map-card{
@@ -420,18 +350,16 @@ body.dark .title-logo{filter:none}
   padding:16px 18px;box-shadow:0 14px 40px rgba(0,0,0,.16);
 }
 .map-card[hidden]{display:none}
-.map-card-title{font-family:var(--cinzel);font-size:16px;font-weight:700;letter-spacing:.5px}
-.map-card-co{font-family:var(--mono);font-size:10.5px;letter-spacing:1.2px;color:var(--text3);margin:4px 0 10px}
-.map-card-body{font-size:13px;line-height:1.55;color:var(--text2);margin:0 0 12px}
+.map-card-title{font-family:var(--cinzel);font-size:1rem;font-weight:700;letter-spacing:.5px}
+.map-card-body{font-size:0.8125rem;line-height:1.55;color:var(--text2);margin:0 0 12px}
 .map-card-link{
-  font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;
+  font-family:var(--mono);font-size:0.6562rem;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;
   background:none;border:1px solid var(--border);border-radius:8px;color:var(--text);
   padding:7px 11px;cursor:pointer;transition:border-color .2s,background .2s;
 }
 .map-card-link:hover{border-color:var(--text);background:var(--hover-bg)}
 @media(max-width:768px){
-  .map-node-tag{font-size:9.5px;letter-spacing:1.2px}
-  .map-node-co{font-size:8px}
+  .map-node-tag{font-size:0.5938rem;letter-spacing:1.2px}
 }
 @media(max-width:640px){
   /* full-world view on a phone puts Arizona and Guatemala ~25px apart —
@@ -444,7 +372,7 @@ body.dark .title-logo{filter:none}
 }
 .map-legend{
   display:none;margin-top:14px;text-align:center;
-  font-family:var(--mono);font-size:9.5px;font-weight:600;letter-spacing:2px;
+  font-family:var(--mono);font-size:0.5938rem;font-weight:600;letter-spacing:2px;
   text-transform:uppercase;color:var(--text3);
 }
 
@@ -481,23 +409,17 @@ body.dark .title-logo{filter:none}
   border-bottom:1px solid transparent;
   transition:background .4s cubic-bezier(0.22,1,0.36,1),border-color .4s cubic-bezier(0.22,1,0.36,1),box-shadow .4s cubic-bezier(0.22,1,0.36,1);
 }
-.masthead.scrolled{
-  background:rgba(250,249,246,0.85);
-  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
-  border-bottom-color:var(--border);
-}
-body.dark .masthead.scrolled{background:rgba(16,15,11,0.82)}
 .masthead-in{
   max-width:1200px;margin:0 auto;height:var(--rl-mast-h);padding:0 20px; /* 56px, 52px at ≤768: block 7 */
   display:flex;align-items:center;justify-content:space-between;gap:18px;
 }
 .mast-brand{
-  font-family:var(--cinzel);font-size:15px;font-weight:700;letter-spacing:3px;
+  font-family:var(--cinzel);font-size:0.9375rem;font-weight:700;letter-spacing:3px;
   color:var(--text);text-decoration:none;white-space:nowrap;
 }
 .mast-nav{display:flex;align-items:center;gap:22px}
 .mast-nav a{
-  font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;
+  font-size:0.6875rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;
   color:var(--text2);text-decoration:none;transition:color .25s;
 }
 .mast-nav a:hover{color:var(--text)}
@@ -507,14 +429,12 @@ body.dark .masthead.scrolled{background:rgba(16,15,11,0.82)}
    screen. Phones use the chapter bar's Join, which now shows from the first screen. ── */
 .mast-end{display:flex;align-items:center;gap:12px;flex-shrink:0}
 .mast-join{
-  font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;
+  font-family:var(--mono);font-size:0.6875rem;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;
   background:var(--text);color:var(--bg);text-decoration:none;
   padding:9px 16px;border-radius:999px;white-space:nowrap;
   transition:opacity .3s cubic-bezier(0.22,1,0.36,1),transform .3s cubic-bezier(0.22,1,0.36,1),visibility .3s,background .2s;
 }
 .mast-join:hover{background:var(--accent-hover)}
-.mast-join.away{opacity:0;transform:translateY(-6px);visibility:hidden;pointer-events:none}
-.mast-join.away:focus-visible{opacity:1;transform:none;visibility:visible;pointer-events:auto}
 /* the brand + 7-link nav + pill + toggle row only fits from ~979px (review, 12 Oct): below that
    the pill would push the theme toggle off-screen, so tablets keep the nav's Get Involved */
 @media(max-width:1023px){.mast-join{display:none}}
@@ -560,7 +480,7 @@ body.dark .tt-sun{opacity:1;transform:none}
 body.dark .chapter-bar{background:rgba(23,21,15,0.88);box-shadow:0 10px 30px rgba(0,0,0,0.5),inset 0 1px 0 var(--edge-light)}
 .chapter-bar.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
 .chapter-bar a{
-  font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:1.2px;
+  font-family:var(--mono);font-size:0.625rem;font-weight:500;letter-spacing:1.2px;
   text-transform:uppercase;color:var(--text2);text-decoration:none;
   padding:9px 12px;border-radius:999px;white-space:nowrap;flex:none;
   transition:background .3s,color .3s;
@@ -596,7 +516,7 @@ body.dark .ticker-wrap{
 }
 .ticker-content,.ticker-label{position:relative;z-index:2}
 .ticker-label{
-  font-size:10px;font-weight:700;letter-spacing:2px;color:var(--text3);
+  font-size:0.625rem;font-weight:700;letter-spacing:2px;color:var(--text3);
   text-transform:uppercase;flex-shrink:0;font-family:var(--mono);
 }
 .ticker-label::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent-2);margin-right:6px;animation:tickerPulse 1.6s infinite;vertical-align:middle}
@@ -606,7 +526,7 @@ body.dark .ticker-wrap{
   -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
   mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
 }
-.ticker-track{position:absolute;white-space:nowrap;animation:tickerSlide 30s linear infinite;font-size:13px;color:var(--text2)}
+.ticker-track{position:absolute;white-space:nowrap;animation:tickerSlide 30s linear infinite;font-size:0.8125rem;color:var(--text2)}
 /* let people actually read the item that caught their eye */
 .ticker-wrap:hover .ticker-track,.ticker-wrap:focus-within .ticker-track{animation-play-state:paused}
 .ticker-item{display:inline-block;margin-right:50px}
@@ -618,12 +538,11 @@ body.dark .ticker-wrap{
 .country-filters{display:flex;gap:8px;justify-content:center;margin-bottom:32px;flex-wrap:wrap}
 .country-chip{
   padding:8px 16px;border:1px solid var(--border);border-radius:99px;
-  background:var(--card);cursor:pointer;font-size:13px;font-weight:500;
+  background:var(--card);cursor:pointer;font-size:0.8125rem;font-weight:500;
   transition:all 0.2s;color:var(--text2);display:inline-flex;align-items:center;gap:8px;
 }
 .country-chip:hover{border-color:var(--text);color:var(--text)}
 .country-chip.active{background:var(--accent-2);color:var(--bg);border-color:var(--accent-2)}
-.country-flag{font-size:16px}
 
 /* ── SHARE BUTTONS ── */
 .event-share{
@@ -631,7 +550,7 @@ body.dark .ticker-wrap{
 }
 .share-btn{
   flex:1;padding:8px;background:transparent;border:1px solid var(--border);
-  border-radius:8px;cursor:pointer;font-size:13px;color:var(--text2);
+  border-radius:8px;cursor:pointer;font-size:0.8125rem;color:var(--text2);
   transition:all 0.15s;font-family:var(--font);font-weight:500;
 }
 .share-btn:hover{background:var(--hover-bg);color:var(--text);border-color:var(--text2)}
@@ -647,25 +566,14 @@ body.admin .btn-replace{display:inline-flex}
 .admin-bar{
   position:fixed;bottom:20px;left:20px;z-index:50;
   background:var(--text);color:var(--bg);
-  padding:8px 14px;border-radius:8px;font-size:12px;font-weight:600;
+  padding:8px 14px;border-radius:8px;font-size:0.75rem;font-weight:600;
   display:none;align-items:center;gap:10px;box-shadow:0 4px 12px rgba(0,0,0,0.2);
 }
 body.admin .admin-bar{display:inline-flex}
-.admin-bar button{background:transparent;border:1px solid currentColor;color:inherit;padding:3px 8px;border-radius:4px;font-size:11px;cursor:pointer;font-family:inherit}
+.admin-bar button{background:transparent;border:1px solid currentColor;color:inherit;padding:3px 8px;border-radius:4px;font-size:0.6875rem;cursor:pointer;font-family:inherit}
 
 /* Subtle admin entry button — small lock icon, low-contrast.
    Hides automatically when already in admin mode (since admin-bar takes its place). */
-.admin-entry{
-  position:fixed;bottom:20px;left:20px;z-index:49;
-  width:32px;height:32px;border-radius:50%;
-  background:transparent;border:1px solid var(--border);
-  color:var(--text3);cursor:pointer;
-  display:flex;align-items:center;justify-content:center;
-  font-size:13px;opacity:0.4;transition:opacity 0.2s,border-color 0.2s;
-  font-family:inherit;
-}
-.admin-entry:hover{opacity:1;border-color:var(--text2);color:var(--text2)}
-body.admin .admin-entry{display:none}
 /* Breathing room on phones: the floating Daily-Brief pill collides with the
    sticky wordmark up top, and the chapter-bar owns the bottom — there's no clean
    float for it on a phone. So on phones it TUCKS into the masthead as a compact
@@ -676,7 +584,7 @@ body.admin .admin-entry{display:none}
     top:8px!important;left:auto!important;right:64px!important;bottom:auto!important;
     width:36px;height:36px;padding:0!important;border-radius:50%!important;
     display:inline-flex!important;align-items:center;justify-content:center;
-    font-size:15px!important;line-height:1;z-index:210!important;
+    font-size:0.9375rem!important;line-height:1;z-index:210!important;
   }
   .brief-fab .brief-label{display:none}
 }
@@ -739,15 +647,15 @@ body.dark .modal-content {
 .brief-close {
   position: absolute; top: 16px; right: 20px;
   background: transparent; border: none;
-  font-size: 28px; color: var(--text2); cursor: pointer;
+  font-size: 1.75rem; color: var(--text2); cursor: pointer;
 }
 
 .brief-greeting {
-  font-family: var(--cinzel); font-size: 32px;
+  font-family: var(--cinzel); font-size: 2rem;
   margin-bottom: 4px; letter-spacing: 1px;
 }
 .brief-date {
-  font-size: 12px; color: var(--text3);
+  font-size: 0.75rem; color: var(--text3);
   letter-spacing: 3px; text-transform: uppercase;
   margin-bottom: 28px;
 }
@@ -759,7 +667,7 @@ body.dark .modal-content {
 }
 .brief-section:last-child { border-bottom: 0; }
 .brief-section h3 {
-  font-family: var(--cinzel); font-size: 14px;
+  font-family: var(--cinzel); font-size: 0.875rem;
   letter-spacing: 3px; text-transform: uppercase;
   margin-bottom: 14px; color: var(--text2);
 }
@@ -775,17 +683,17 @@ body.dark .modal-content {
   border-radius: 12px;
 }
 .brief-stat-num {
-  font-family: var(--cinzel); font-size: 28px;
+  font-family: var(--cinzel); font-size: 1.75rem;
   font-weight: 600; line-height: 1; letter-spacing: 0.5px;
 }
 .brief-stat-lbl {
-  font-size: 10px; letter-spacing: 1.5px;
+  font-size: 0.625rem; letter-spacing: 1.5px;
   color: var(--text3); text-transform: uppercase;
   margin-top: 4px;
 }
 
 .brief-line {
-  padding: 8px 0; font-size: 14px;
+  padding: 8px 0; font-size: 0.875rem;
   color: var(--text2); line-height: 1.6;
 }
 .brief-line strong { color: var(--text); }
@@ -793,7 +701,7 @@ body.dark .modal-content {
 .brief-print {
   background: var(--accent); color: var(--bg);
   border: none; padding: 10px 22px;
-  font-family: var(--font); font-size: 13px;
+  font-family: var(--font); font-size: 0.8125rem;
   font-weight: 600; cursor: pointer;
   border-radius: 8px; margin-right: 8px;
   transition: opacity 0.2s;
@@ -806,7 +714,7 @@ body.dark .modal-content {
   width: 56px; height: 56px;
   background: var(--accent); color: var(--bg);
   border: none; border-radius: 50%;
-  font-family: var(--cinzel); font-size: 28px;
+  font-family: var(--cinzel); font-size: 1.75rem;
   font-weight: 600; cursor: pointer;
   z-index: 90;
   box-shadow: 0 8px 24px rgba(0,0,0,0.25);
@@ -839,7 +747,7 @@ body.dark .qc-fab:hover { box-shadow: 0 12px 32px rgba(255,255,255,0.15); }
   pointer-events: auto; visibility: visible;
 }
 .qc-title {
-  font-family: var(--cinzel); font-size: 15px;
+  font-family: var(--cinzel); font-size: 0.9375rem;
   font-weight: 600; letter-spacing: 1px;
   margin-bottom: 12px;
 }
@@ -849,7 +757,7 @@ body.dark .qc-fab:hover { box-shadow: 0 12px 32px rgba(255,255,255,0.15); }
   border: 1px solid var(--border);
   border-radius: 8px;
   padding: 10px 12px;
-  font-family: var(--font); font-size: 13px;
+  font-family: var(--font); font-size: 0.8125rem;
   color: var(--text); resize: vertical;
   outline: none; transition: border-color 0.15s;
 }
@@ -859,13 +767,13 @@ body.dark .qc-fab:hover { box-shadow: 0 12px 32px rgba(255,255,255,0.15); }
   margin-top: 10px;
 }
 .qc-hint {
-  font-size: 10px; letter-spacing: 1.5px;
+  font-size: 0.625rem; letter-spacing: 1.5px;
   color: var(--text3); text-transform: uppercase; font-family: var(--mono);
 }
 .qc-save {
   background: var(--accent); color: var(--bg);
   border: none; padding: 6px 14px;
-  font-size: 11px; font-weight: 600;
+  font-size: 0.6875rem; font-weight: 600;
   letter-spacing: 1.5px; text-transform: uppercase;
   border-radius: 6px; cursor: pointer;
 }
@@ -875,48 +783,21 @@ body.dark .qc-fab:hover { box-shadow: 0 12px 32px rgba(255,255,255,0.15); }
   max-height: 140px; overflow-y: auto;
 }
 .qc-recent-item {
-  padding: 6px 0; font-size: 12px;
+  padding: 6px 0; font-size: 0.75rem;
   color: var(--text2); line-height: 1.5;
   border-bottom: 1px dashed var(--border);
 }
 .qc-recent-item:last-child { border-bottom: 0; }
 .qc-recent-time {
-  font-size: 9.5px; color: var(--text3);
+  font-size: 0.5938rem; color: var(--text3);
   letter-spacing: 0.5px; margin-left: 8px;
 }
 
 /* Skeleton loaders */
-.skel {
-  background: linear-gradient(90deg,
-    rgba(0,0,0,0.05) 0%,
-    rgba(0,0,0,0.1) 50%,
-    rgba(0,0,0,0.05) 100%);
-  background-size: 200% 100%;
-  animation: skelShimmer 1.4s ease-in-out infinite;
-  border-radius: 4px;
-}
-body.dark .skel {
-  background: linear-gradient(90deg,
-    rgba(255,255,255,0.05) 0%,
-    rgba(255,255,255,0.1) 50%,
-    rgba(255,255,255,0.05) 100%);
-  background-size: 200% 100%;
-}
 @keyframes skelShimmer {
   0% { background-position: 200% 0; }
   100% { background-position: -200% 0; }
 }
-.skel-card {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 24px;
-  margin-bottom: 16px;
-}
-.skel-line { height: 14px; margin-bottom: 10px; }
-.skel-line.tall { height: 32px; margin-bottom: 16px; }
-.skel-line.short { width: 50%; }
-.skel-line.medium { width: 75%; }
 
 /* Keyboard help */
 .kbd-help-overlay {
@@ -944,17 +825,17 @@ body.dark .kbd-help-panel {
   border: 1px solid rgba(255,255,255,0.08);
 }
 .kbd-help-title {
-  font-family: var(--cinzel); font-size: 22px;
+  font-family: var(--cinzel); font-size: 1.375rem;
   margin-bottom: 4px;
 }
 .kbd-help-sub {
-  font-size: 11px; letter-spacing: 2px;
+  font-size: 0.6875rem; letter-spacing: 2px;
   color: var(--text3); text-transform: uppercase;
   margin-bottom: 22px;
 }
 .kbd-row {
   display: flex; justify-content: space-between;
-  padding: 8px 0; font-size: 13px;
+  padding: 8px 0; font-size: 0.8125rem;
   color: var(--text2);
   border-bottom: 1px dashed var(--border);
 }
@@ -963,20 +844,11 @@ body.dark .kbd-help-panel {
   display: inline-block; padding: 3px 8px;
   background: var(--card); border: 1px solid var(--border);
   border-radius: 4px; font-family: var(--mono);
-  font-size: 11px; color: var(--text);
+  font-size: 0.6875rem; color: var(--text);
   margin-left: 4px;
 }
 
 /* Confetti */
-.confetti-overlay {
-  position: fixed; inset: 0;
-  pointer-events: none; z-index: 800;
-  overflow: hidden;
-}
-.confetti-piece {
-  position: absolute; width: 10px; height: 14px;
-  will-change: transform, opacity;
-}
 
 /* Search highlight — a neutral ink wash (green removed 12 Oct 2026; the raw yellow highlighter is retired) */
 .search-highlight {
@@ -1028,53 +900,16 @@ body.dark .search-highlight { background: rgba(250,249,246,0.22); }
 @keyframes heroRise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 /* Held hidden until the reveal fires (covers the gap before the animation is
    assigned, and any moment fonts are still loading). */
-body.hero-armed:not(.hero-in) .title-logo,
-body.hero-armed:not(.hero-in) .hero-h1,
-body.hero-armed:not(.hero-in) .overview,
-body.hero-armed:not(.hero-in) .hero-cta,
-body.hero-armed:not(.hero-in) .hero-cue{opacity:0}
 /* One clean top-down fade-rise per element, in order (keyframes are
    deterministic here where transitions fought the pre-existing filter rule). */
-body.hero-in .title-logo{animation:heroRise .6s cubic-bezier(0.22,1,0.36,1) 0s both}
-body.hero-in .hero-h1{animation:heroRise .6s cubic-bezier(0.22,1,0.36,1) .18s both}
-body.hero-in .overview{animation:heroRise .7s cubic-bezier(0.22,1,0.36,1) .32s both}
-body.hero-in .hero-cta{animation:heroRise .7s cubic-bezier(0.22,1,0.36,1) .46s both}
-body.hero-in .hero-cue{animation:heroRise .7s cubic-bezier(0.22,1,0.36,1) .44s both}
 
 
 
 /* ═══════════════════════════════════════════════════
    UPGRADE 8: Spotlight Search UI
    ═══════════════════════════════════════════════════ */
-#search-spotlight {
-  position: fixed;
-  inset: 0;
-  background: rgba(0,0,0,0);
-  backdrop-filter: blur(0px);
-  z-index: 400;
-  pointer-events: none;
-  transition: background 0.4s cubic-bezier(0.22,1,0.36,1),
-              backdrop-filter 0.4s cubic-bezier(0.22,1,0.36,1);
-}
-#search-spotlight.active {
-  background: rgba(0,0,0,0.7);
-  backdrop-filter: blur(8px);
-  pointer-events: auto;
-}
-.search-container {
-  position: relative;
-  z-index: 410;
-}
 .search-input {
   transition: all 0.4s cubic-bezier(0.22,1,0.36,1) !important;
-}
-.search-container.spotlit .search-input {
-  box-shadow: 0 0 0 3px rgba(0,0,0,0.15), 0 20px 60px rgba(0,0,0,0.2) !important;
-  border-color: var(--text) !important;
-  transform: scale(1.02);
-}
-body.dark .search-container.spotlit .search-input {
-  box-shadow: 0 0 0 3px rgba(255,255,255,0.15), 0 20px 60px rgba(0,0,0,0.5) !important;
 }
 
 /* Ensure modal overlays appear above spotlight */
@@ -1104,9 +939,6 @@ body.dark .search-container.spotlit .search-input {
   transition: all 0.4s cubic-bezier(0.22,1,0.36,1) !important;
   cursor:pointer;
 }
-.title-logo {
-  transition: filter 0.4s cubic-bezier(0.22,1,0.36,1) !important;
-}
 /* (stat cards de-carded into the hairline ledger — no hover-lift anymore) */
 
 /* ════════════════════════════════════════════════════════════════════
@@ -1124,9 +956,9 @@ body.dark .search-container.spotlit .search-input {
   padding:26px 28px;position:relative;overflow:hidden; /* spacing owned by .ledger-grid */
 }
 .goal-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
-.goal-title{font-size:13px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--text2)}
-.goal-nums{font-family:var(--cinzel);font-size:22px;font-weight:700;letter-spacing:.5px}
-.goal-nums .goal-of{color:var(--text3);font-size:14px;font-weight:600}
+.goal-title{font-size:0.8125rem;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--text2)}
+.goal-nums{font-family:var(--cinzel);font-size:1.375rem;font-weight:700;letter-spacing:.5px}
+.goal-nums .goal-of{color:var(--text3);font-size:0.875rem;font-weight:600}
 .goal-track{height:10px;border-radius:99px;background:var(--hover-bg2);overflow:hidden}
 /* Smooth on phones (16 Oct 2026). The fill is laid at its final width at once and slides in on the
    compositor (transform:translateX from fully left of the track) instead of animating width, which was
@@ -1157,21 +989,17 @@ body.dark .goal-fill::after{
 /* the count-up holds this box at the final number's width (script), so the head never re-wraps */
 #goal-now{display:inline-block;text-align:right}
 @media (prefers-reduced-motion:reduce){.goal-fill{transition:none}}
-.goal-foot{display:flex;justify-content:space-between;gap:10px;font-size:11.5px;color:var(--text3);margin-top:8px;letter-spacing:.4px}
+.goal-foot{display:flex;justify-content:space-between;gap:10px;font-size:0.7188rem;color:var(--text3);margin-top:8px;letter-spacing:.4px}
 .goal-pct{font-family:var(--mono)}
 .heat-wrap{margin-top:22px;padding-top:20px;border-top:1px solid var(--border)}
-.heat-title{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--text3);margin-bottom:12px}
-.heat-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:6px}
-.heat-cell{height:26px;border-radius:6px;background:var(--text);transition:opacity .6s,transform .2s}
-.heat-cell:hover{transform:scale(1.12)}
-.heat-month{font-size:9.5px;text-align:center;color:var(--text3);margin-top:5px;letter-spacing:.5px;font-family:var(--mono)}
+.heat-title{font-size:0.6875rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--text3);margin-bottom:12px}
 
 /* v7.7 Daily Brief — by-country bars */
-.brief-cbar-row{display:flex;align-items:center;gap:10px;margin-bottom:9px;font-size:13.5px}
+.brief-cbar-row{display:flex;align-items:center;gap:10px;margin-bottom:9px;font-size:0.8438rem}
 .brief-cbar-label{min-width:120px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .brief-cbar-track{flex:1;height:6px;border-radius:99px;background:var(--hover-bg2);overflow:hidden}
 .brief-cbar-fill{height:100%;width:0;background:var(--text);border-radius:99px;transition:width .9s cubic-bezier(0.22,1,0.36,1)}
-.brief-cbar-n{font-family:var(--cinzel);font-weight:700;font-size:14px;min-width:20px;text-align:right}
+.brief-cbar-n{font-family:var(--cinzel);font-weight:700;font-size:0.875rem;min-width:20px;text-align:right}
 
 /* v7.8 Scroll reveal: moved to block 7 (motion foundation, end of file) on 29 Oct 2026 */
 
@@ -1181,7 +1009,7 @@ body.dark .goal-fill::after{
 .back-top{
   position:fixed;bottom:24px;left:24px;width:46px;height:46px;border-radius:50%;
   background:var(--card);border:1px solid var(--border);color:var(--text);
-  font-size:18px;display:flex;align-items:center;justify-content:center;cursor:pointer;
+  font-size:1.125rem;display:flex;align-items:center;justify-content:center;cursor:pointer;
   opacity:0;visibility:hidden;transform:translateY(12px);
   transition:all .35s cubic-bezier(0.22,1,0.36,1);z-index:900;
   box-shadow:0 8px 24px rgba(0,0,0,0.12);
@@ -1194,7 +1022,7 @@ body.dark .back-top{box-shadow:0 8px 24px rgba(0,0,0,0.5)}
 .toast-wrap{position:fixed;bottom:28px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;z-index:4000;pointer-events:none}
 .toast{
   background:var(--text);color:var(--bg);padding:11px 20px;border-radius:99px;
-  font-size:13.5px;font-weight:600;box-shadow:0 12px 32px rgba(0,0,0,0.22);
+  font-size:0.8438rem;font-weight:600;box-shadow:0 12px 32px rgba(0,0,0,0.22);
   opacity:0;transform:translateY(14px);transition:all .35s cubic-bezier(0.22,1,0.36,1);
 }
 .toast.in{opacity:1;transform:none}
@@ -1256,14 +1084,14 @@ body.dark .back-top{box-shadow:0 8px 24px rgba(0,0,0,0.5)}
 /* ── Events Calendar (Momentum) — set a date per PDF, see it land here ── */
 .cal-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:26px 28px;position:relative;isolation:isolate}
 .cal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:20px}
-.cal-title{font-size:13px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--text2)}
+.cal-title{font-size:0.8125rem;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--text2)}
 .cal-nav{display:flex;align-items:center;gap:10px}
-.cal-month{font-family:var(--cinzel);font-size:16px;font-weight:700;letter-spacing:.5px;min-width:158px;text-align:center}
-.cal-btn{width:32px;height:32px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text);cursor:pointer;font-size:16px;line-height:1;display:flex;align-items:center;justify-content:center;transition:all .25s cubic-bezier(0.22,1,0.36,1)}
+.cal-month{font-family:var(--cinzel);font-size:1rem;font-weight:700;letter-spacing:.5px;min-width:158px;text-align:center}
+.cal-btn{width:32px;height:32px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text);cursor:pointer;font-size:1rem;line-height:1;display:flex;align-items:center;justify-content:center;transition:all .25s cubic-bezier(0.22,1,0.36,1)}
 .cal-btn:hover{background:var(--hover-bg);border-color:var(--text2)}
 .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;max-width:480px;margin:0 auto}
-.cal-dow{font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--text3);text-align:center;padding-bottom:4px;font-family:var(--mono)}
-.cal-cell{aspect-ratio:1;border-radius:8px;border:1px solid transparent;display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--text2);font-family:var(--mono);transition:all .25s cubic-bezier(0.22,1,0.36,1)}
+.cal-dow{font-size:0.625rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--text3);text-align:center;padding-bottom:4px;font-family:var(--mono)}
+.cal-cell{aspect-ratio:1;border-radius:8px;border:1px solid transparent;display:flex;align-items:center;justify-content:center;font-size:0.8125rem;color:var(--text2);font-family:var(--mono);transition:all .25s cubic-bezier(0.22,1,0.36,1)}
 .cal-cell.cal-pad{opacity:0}
 .cal-cell.cal-today{border-color:var(--border);color:var(--text);font-weight:700}
 .cal-cell.cal-has{cursor:pointer;background:var(--text);color:var(--bg);font-weight:700}
@@ -1271,45 +1099,44 @@ body.dark .back-top{box-shadow:0 8px 24px rgba(0,0,0,0.5)}
 /* Momentum — 18-month overview; a month block lights up when it holds events */
 .mom-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
 .mom-block{position:relative;border:1px solid var(--border);border-radius:12px;background:var(--bg);color:var(--text2);padding:14px 10px;min-height:74px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-align:center;transition:all .3s cubic-bezier(0.22,1,0.36,1)}
-.mom-m{font-family:var(--cinzel);font-size:15px;font-weight:700;letter-spacing:.5px;line-height:1}
-.mom-y{font-family:var(--mono);font-size:10px;color:var(--text3);letter-spacing:1px}
+.mom-m{font-family:var(--cinzel);font-size:0.9375rem;font-weight:700;letter-spacing:.5px;line-height:1}
+.mom-y{font-family:var(--mono);font-size:0.625rem;color:var(--text3);letter-spacing:1px}
 .mom-block.cal-current{border-color:var(--text2)}
 .mom-block.cal-current .mom-m{color:var(--text)}
 .mom-block.cal-has{cursor:pointer;background:var(--text);border-color:var(--text);color:var(--bg);box-shadow:0 10px 30px rgba(0,0,0,0.18)}
 .mom-block.cal-has .mom-y{color:rgba(255,255,255,0.6)}
 body.dark .mom-block.cal-has .mom-y{color:rgba(0,0,0,0.55)}
 .mom-block.cal-has:hover{transform:translateY(-3px);box-shadow:0 16px 42px rgba(0,0,0,0.26)}
-.mom-n{position:absolute;top:7px;right:8px;font-family:var(--mono);font-size:10px;font-weight:700;background:var(--bg);color:var(--text);border-radius:99px;min-width:16px;height:16px;display:flex;align-items:center;justify-content:center;padding:0 4px}
+.mom-n{position:absolute;top:7px;right:8px;font-family:var(--mono);font-size:0.625rem;font-weight:700;background:var(--bg);color:var(--text);border-radius:99px;min-width:16px;height:16px;display:flex;align-items:center;justify-content:center;padding:0 4px}
 .cal-detail{margin-top:16px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;justify-content:center}
 .cal-detail:empty{display:none}
-.cal-detail-day{font-family:var(--mono);font-size:11px;color:var(--text3);letter-spacing:.5px;margin-right:2px}
-.cal-detail-ev{background:var(--bg);border:1px solid var(--border);color:var(--text);border-radius:99px;padding:7px 14px;font-size:12.5px;font-weight:600;cursor:pointer;transition:all .25s cubic-bezier(0.22,1,0.36,1);font-family:var(--font)}
+.cal-detail-day{font-family:var(--mono);font-size:0.6875rem;color:var(--text3);letter-spacing:.5px;margin-right:2px}
+.cal-detail-ev{background:var(--bg);border:1px solid var(--border);color:var(--text);border-radius:99px;padding:7px 14px;font-size:0.7812rem;font-weight:600;cursor:pointer;transition:all .25s cubic-bezier(0.22,1,0.36,1);font-family:var(--font)}
 .cal-detail-ev:hover{background:var(--text);color:var(--bg);border-color:var(--text)}
 /* Admin-only Manage Events panel — its own .admin-section card, shown on sign-in */
 .manage-section{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:32px;margin-bottom:60px}
 .manage-row{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--border);flex-wrap:wrap}
 .manage-row:last-child{border-bottom:none}
-.manage-name{flex:1;min-width:170px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);padding:9px 12px;font-size:14px;font-family:var(--font)}
+.manage-name{flex:1;min-width:170px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);padding:9px 12px;font-size:0.875rem;font-family:var(--font)}
 .manage-name:focus{outline:none;border-color:var(--text)}
-.manage-date{border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);padding:8px 10px;font-family:var(--mono);font-size:12.5px;cursor:pointer;color-scheme:light}
+.manage-date{border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);padding:8px 10px;font-family:var(--mono);font-size:0.7812rem;cursor:pointer;color-scheme:light}
 body.dark .manage-date{color-scheme:dark}
 .manage-date:focus{outline:none;border-color:var(--text)}
-.manage-empty{font-size:14px;color:var(--text3);padding:8px 0}
+.manage-empty{font-size:0.875rem;color:var(--text3);padding:8px 0}
 /* Impact-numbers editor (admin) — reuses the manage-row/manage-name furniture */
 .admin-only{display:none}
 body.admin .admin-only{display:inline-flex}
 /* "Edit numbers" button sits under the chapter title, centred with it */
-.stat-edit-btn{margin-top:16px;align-items:center;justify-content:center;font-size:12px;
+.stat-edit-btn{margin-top:16px;align-items:center;justify-content:center;font-size:0.75rem;
   letter-spacing:.06em;text-transform:uppercase;padding:8px 16px}
-.stat-edit-lbl{flex:0 0 140px;font-size:13.5px;color:var(--text2);font-family:var(--font)}
-.stat-edit-hint{font-size:12.5px;color:var(--text2);flex-basis:100%;margin-top:14px;line-height:1.55}
-.stat-edit-hint code{font-family:var(--mono);font-size:11.5px;background:var(--bg);border:1px solid var(--border);border-radius:4px;padding:1px 5px}
-.stat-edit-code{font-family:var(--mono);font-size:12px;line-height:1.6;background:var(--bg);border:1px solid var(--border);
+.stat-edit-lbl{flex:0 0 140px;font-size:0.8438rem;color:var(--text2);font-family:var(--font)}
+.stat-edit-hint{font-size:0.7812rem;color:var(--text2);flex-basis:100%;margin-top:14px;line-height:1.55}
+.stat-edit-hint code{font-family:var(--mono);font-size:0.7188rem;background:var(--bg);border:1px solid var(--border);border-radius:4px;padding:1px 5px}
+.stat-edit-code{font-family:var(--mono);font-size:0.75rem;line-height:1.6;background:var(--bg);border:1px solid var(--border);
   border-radius:8px;padding:14px 16px;margin-top:10px;overflow-x:auto;white-space:pre;user-select:all;color:var(--text)}
 .manage-row.stat-edit-actions{justify-content:flex-end;gap:10px;border-bottom:none;padding-top:18px}
 @media(max-width:560px){.stat-edit-lbl{flex-basis:100%}}
-.cal-empty{font-size:12.5px;color:var(--text3);padding:6px 0}
-@media(max-width:768px){.cal-card{padding:22px 18px}.cal-cell{font-size:12px}.mom-grid{grid-template-columns:repeat(4,1fr);gap:8px}.mom-block{min-height:64px;padding:10px 6px}.mom-m{font-size:13px}}
+@media(max-width:768px){.cal-card{padding:22px 18px}.cal-cell{font-size:0.75rem}.mom-grid{grid-template-columns:repeat(4,1fr);gap:8px}.mom-block{min-height:64px;padding:10px 6px}.mom-m{font-size:0.8125rem}}
 @media(max-width:430px){.mom-grid{grid-template-columns:repeat(3,1fr)}}
 /* ── CH.05 globe (14 Oct 2026; live GDACS alerts 15 Oct 2026) ─────────────────
    Current Orange and Red disaster alerts from GDACS (Global Disaster Awareness and
@@ -1357,47 +1184,20 @@ body.admin .admin-only{display:inline-flex}
    (z-index 1 after .glb-hit; pointer-events none, so it never takes a pin's or the sphere's input).
    Only the readout's text changes, from the animation-frame callback, at most ~10 times a second, in
    fixed-width boxes (no layout shift). Hidden with the rest of the stage under glb-hold / glb-nogl */
-.glb-hud{position:absolute;inset:0;z-index:1;pointer-events:none}
-.glb-hud-c{position:absolute;width:18px;height:18px;border:0 solid var(--text3)}
-.glb-hud-tl{top:0;left:0;border-top-width:1px;border-left-width:1px}
-.glb-hud-tr{top:0;right:0;border-top-width:1px;border-right-width:1px}
-.glb-hud-bl{bottom:0;left:0;border-bottom-width:1px;border-left-width:1px}
-.glb-hud-br{bottom:0;right:0;border-bottom-width:1px;border-right-width:1px}
 /* crosshair: four 12px ticks around a 48px gap, so a chosen pin (ring 36px at most, hit area 44px) sits
    clear inside it; each pair of ticks is one 1px line drawn by its two side borders (no gradient) */
-.glb-hud-x{position:absolute;left:50%;top:50%;width:72px;height:72px;margin:-36px 0 0 -36px}
-.glb-hud-x::before,.glb-hud-x::after{content:'';position:absolute;box-sizing:border-box;border:0 solid var(--text3)}
-.glb-hud-x::before{left:0;top:36px;width:72px;height:1px;border-left-width:12px;border-right-width:12px}
-.glb-hud-x::after{top:0;left:36px;width:1px;height:72px;border-top-width:12px;border-bottom-width:12px}
 /* the readout sits on a --bg chip (the map labels' halo trick), so it stays AA if the zoomed sphere's
    edge passes under it; mono, right-aligned in fixed boxes: 7 and 8 characters ("90.0° N", "180.0° W") */
-.glb-hud-read{
-  position:absolute;top:12px;left:12px;padding:2px 6px;border-radius:4px;background:var(--bg);
-  font-family:var(--mono);line-height:1.6;white-space:nowrap;
-  opacity:0;transition:opacity .6s cubic-bezier(.22,1,.36,1);
-}
-.glb-stage.glb-live .glb-hud-read{opacity:1}
-.glb-hud-k{display:block;font-size:10px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;color:var(--text3)}
-.glb-hud-v{display:block;font-size:10.5px;font-weight:500;letter-spacing:.8px;color:var(--text);font-variant-numeric:tabular-nums}
 /* contain:strict makes each box its own layout root, so a rewrite lays out that box alone (2 objects,
    partial) instead of the whole page (12, full); the explicit height (the 1.6 line) and top alignment
    keep every rect where it was (a contained box has no baseline) */
 .glb-hud-lat,.glb-hud-lng{display:inline-block;text-align:right;contain:strict;height:1.6em;vertical-align:top}
 .glb-hud-lat{width:calc(7 * (1ch + .8px))}
 .glb-hud-lng{width:calc(8 * (1ch + .8px))}
-.glb-hud-sep{margin:0 4px;color:var(--text3)}
-.glb-hud-compass{position:absolute;left:12px;bottom:12px;width:34px;height:48px;overflow:visible;opacity:.75}
-.glb-hud-compass line,.glb-hud-compass circle{stroke:var(--text);fill:none}
-.glb-hud-compass .mc-dot{fill:var(--text);stroke:none}
-.glb-hud-compass text{fill:var(--text);font-family:var(--mono);font-size:9px;font-weight:600}
 /* phones: smaller brackets; the readout drops its label and stacks latitude over longitude so it
    stays outside the resting sphere on a 284px stage (320 phones) */
 @media(max-width:480px){
-  .glb-hud-c{width:14px;height:14px}
-  .glb-hud-read{top:8px;left:8px}
-  .glb-hud-k,.glb-hud-sep{display:none}
   .glb-hud-lat,.glb-hud-lng{display:block;width:calc(8 * (1ch + .8px))} /* one width, so N/S sits over E/W */
-  .glb-hud-compass{left:8px;bottom:8px}
 }
 .glb-pin{
   position:absolute;left:0;top:0;width:44px;height:44px;margin:-22px 0 0 -22px;padding:0;
@@ -1446,7 +1246,7 @@ body.admin .admin-only{display:inline-flex}
 .glb-pin.glb-dim .glb-pin-tag{opacity:0} /* a pin faded under 60% would composite its label below AA 4.5:1 (light < .58, dark < .47) */
 .glb-side{display:flex;flex-direction:column;gap:20px;width:100%;max-width:520px;margin:0 auto;min-width:0}
 /* one line above the list: loading / how many / none / unavailable (role=status, polite) */
-.glb-status{margin:0;font-size:14px;line-height:1.6;color:var(--text2)}
+.glb-status{margin:0;font-size:0.875rem;line-height:1.6;color:var(--text2)}
 .glb-status a,.glb-credit a{color:var(--text);text-decoration:underline;text-underline-offset:2px}
 .glb-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 /* the feed status strip (18 Oct 2026), above the status line: feed state, source, when the DATA last
@@ -1458,7 +1258,7 @@ body.admin .admin-only{display:inline-flex}
 .glb-bar{container-type:inline-size;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:10px 0}
 .glb-bar-in{
   display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"feed feed" "upd upd" "cad count";
-  column-gap:12px;row-gap:2px;font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:1.2px;
+  column-gap:12px;row-gap:2px;font-family:var(--mono);font-size:0.625rem;font-weight:500;letter-spacing:1.2px;
   line-height:1.6;text-transform:uppercase;color:var(--text3);font-variant-numeric:tabular-nums;
 }
 .glb-bar-feed{grid-area:feed;display:flex;align-items:center;min-width:0;white-space:nowrap}
@@ -1507,7 +1307,7 @@ body.admin .admin-only{display:inline-flex}
 .glb-res .glb-list.glb-few::after,.glb-res .glb-list.glb-fit::after{
   content:'No other current alerts';content:'No other current alerts' / '';
   flex:1 1 0;min-height:0;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:0 16px;
-  border:1px dashed var(--border);border-radius:12px;font-size:13px;line-height:1.55;color:var(--text3);text-align:center;
+  border:1px dashed var(--border);border-radius:12px;font-size:0.8125rem;line-height:1.55;color:var(--text3);text-align:center;
 } /* dashed: an empty slot, not one more (solid-bordered, pressable) alert */
 @media(min-width:960px){.glb-res .glb-list.glb-fit:not(.glb-few)::after{content:none}} /* four fill the room there */
 /* the slot only takes room the rows leave (flex-basis 0, no padding), so it never pushes anything down.
@@ -1530,7 +1330,7 @@ body.admin .admin-only{display:inline-flex}
    country line below get the row's full width (18 Oct 2026; the date stays last in reading order) */
 .glb-item-main{flex:1 1 auto;min-width:0;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px}
 .glb-item-kicker,.glb-item-date{
-  font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;
+  font-family:var(--mono);font-size:0.625rem;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;
   line-height:1.6;color:var(--text3);
 }
 .glb-item-kicker{display:block;min-width:0}
@@ -1545,14 +1345,14 @@ body.admin .admin-only{display:inline-flex}
    now three lines, so rows are 89 tall wherever the title fits one line */
 .glb-item-ix{font-variant-numeric:tabular-nums}
 .glb-item-alert::before{content:'·';content:'·' / '';margin:0 6px;font-weight:500;color:var(--text3)}
-.glb-item-code{font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:1.2px;color:var(--text)}
+.glb-item-code{font-family:var(--mono);font-size:0.625rem;font-weight:600;letter-spacing:1.2px;color:var(--text)}
 .glb-item-code+.glb-item-type::before,.glb-item-country::before{content:'·';content:'·' / '';margin:0 6px}
 .glb-item-date{grid-row:1;grid-column:2;white-space:nowrap}
 .glb-item-name,.glb-item-where{grid-column:1 / -1}
 /* overflow-wrap here and on the card text: a word with no spaces (odd or hostile data) wraps inside
    its border instead of spilling past it */
-.glb-item-name{display:block;margin-top:2px;font-size:15px;font-weight:600;line-height:1.4;color:var(--text);overflow-wrap:anywhere}
-.glb-item-where{display:block;font-size:13px;line-height:1.55;color:var(--text2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.glb-item-name{display:block;margin-top:2px;font-size:0.9375rem;font-weight:600;line-height:1.4;color:var(--text);overflow-wrap:anywhere}
+.glb-item-where{display:block;font-size:0.8125rem;line-height:1.55;color:var(--text2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .glb-item[aria-pressed="true"] .glb-item-kicker,.glb-item[aria-pressed="true"] .glb-item-alert,
 .glb-item[aria-pressed="true"] .glb-item-date,.glb-item[aria-pressed="true"] .glb-item-name,
 .glb-item[aria-pressed="true"] .glb-item-where,.glb-item[aria-pressed="true"] .glb-item-code,
@@ -1590,19 +1390,19 @@ body.admin .admin-only{display:inline-flex}
 .glb-card{min-width:0}
 .glb-card:empty{margin-top:-20px} /* no card yet: take back the column's gap so the credit sits under the list */
 .glb-card.on{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:16px 18px;text-align:left}
-.glb-card-title{font-family:var(--cinzel);font-size:22px;font-weight:600;letter-spacing:1px;line-height:1.25;color:var(--text);overflow-wrap:anywhere}
+.glb-card-title{font-family:var(--cinzel);font-size:1.375rem;font-weight:600;letter-spacing:1px;line-height:1.25;color:var(--text);overflow-wrap:anywhere}
 /* the data sheet (18 Oct 2026): aligned mono label / value rows between hairlines. Both columns share an
    18px line so the 10px labels and 11px values sit on (near) one baseline; long values wrap in place */
 .glb-spec{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:16px;margin:12px 0 0;border-top:1px solid var(--border)}
 .glb-spec dt,.glb-spec dd{margin:0;padding:6px 0;border-bottom:1px solid var(--border);font-family:var(--mono);line-height:18px}
-.glb-spec dt{font-size:10px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;color:var(--text3);white-space:nowrap}
-.glb-spec dd{font-size:11px;font-weight:400;letter-spacing:.5px;color:var(--text);overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
-.glb-card-body{font-size:14px;line-height:1.6;color:var(--text2);margin:12px 0;overflow-wrap:anywhere}
-.glb-card-note{font-size:12.5px;line-height:1.6;color:var(--text3);margin:0 0 14px}
+.glb-spec dt{font-size:0.625rem;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;color:var(--text3);white-space:nowrap}
+.glb-spec dd{font-size:0.6875rem;font-weight:400;letter-spacing:.5px;color:var(--text);overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.glb-card-body{font-size:0.875rem;line-height:1.6;color:var(--text2);margin:12px 0;overflow-wrap:anywhere}
+.glb-card-note{font-size:0.7812rem;line-height:1.6;color:var(--text3);margin:0 0 14px}
 /* the shared .map-card-link asks for Mono 700, which is not loaded: 600 here (pack 3.1) */
 .glb-card .map-card-link{font-weight:600;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
 /* the source credit under the list (GDACS terms: credit, "filtered and simplified", official authorities) */
-.glb-credit{margin:0;font-size:12.5px;line-height:1.6;color:var(--text3)}
+.glb-credit{margin:0;font-size:0.7812rem;line-height:1.6;color:var(--text3)}
 /* the "Updated" stamp has its own line, held from the first paint, so it arrives without moving anything */
 .glb-updated{display:block;min-height:1.6em}
 /* touch: the card's report link gets the house 44px thumb target (TOUCH ERGONOMICS);
@@ -1633,7 +1433,6 @@ body.admin .admin-only{display:inline-flex}
       top of the chapter bar.
    3. Touch: 44px calendar arrows and roomier event chips. The (hover:none) rule
       lost to the later base .cal-btn / .cal-detail-ev rules (measured 32x32). */
-.credits-end{opacity:1}
 @media(max-width:768px){.back-top{display:none}}
 @media (hover:none){
   .cal-btn{width:44px;height:44px}
@@ -1653,12 +1452,12 @@ body.admin .admin-only{display:inline-flex}
   .give-section{max-width:900px;margin:0 auto 80px;padding:0 4px}
   .give-grid{display:grid;grid-template-columns:1fr;gap:20px;max-width:560px;margin:0 auto} /* single column: Volunteer card stacks above Contact Us */
   .give-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:26px;display:flex;flex-direction:column;gap:12px}
-  .give-card-title{font-family:var(--cinzel);font-size:18px;font-weight:700;letter-spacing:.5px;margin:0 0 4px}
+  .give-card-title{font-family:var(--cinzel);font-size:1.125rem;font-weight:700;letter-spacing:.5px;margin:0 0 4px}
   .give-field{display:flex;flex-direction:column;gap:6px}
-  .give-field>span{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--text2)}
-  .give-field input,.give-field textarea{width:100%;padding:12px 14px;border:1.5px solid var(--text3);border-radius:10px;font-size:16px;font-family:var(--font);background:var(--bg);color:var(--text);outline:none;transition:border-color .2s;resize:vertical}
+  .give-field>span{font-size:0.6875rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--text2)}
+  .give-field input,.give-field textarea{width:100%;padding:12px 14px;border:1.5px solid var(--text3);border-radius:10px;font-size:1rem;font-family:var(--font);background:var(--bg);color:var(--text);outline:none;transition:border-color .2s;resize:vertical}
   .give-field input:focus,.give-field textarea:focus{border-color:var(--text)}
-  .give-btn{margin-top:6px;background:var(--text);color:var(--bg);border:none;border-radius:10px;padding:13px;font-size:13px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;cursor:pointer;font-family:var(--font);transition:transform .2s,opacity .2s;-webkit-tap-highlight-color:transparent}
+  .give-btn{margin-top:6px;background:var(--text);color:var(--bg);border:none;border-radius:10px;padding:13px;font-size:0.8125rem;font-weight:700;letter-spacing:.5px;text-transform:uppercase;cursor:pointer;font-family:var(--font);transition:transform .2s,opacity .2s;-webkit-tap-highlight-color:transparent}
   .give-btn:disabled{opacity:.55;cursor:default}
   /* spam honeypot — invisible to people, tempting to bots */
   .give-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none}
@@ -1677,23 +1476,20 @@ body.admin .admin-only{display:inline-flex}
        is what made mobile "load differently"; both are gone now.) */
     .header{margin-bottom:52px}
     .header::before{background-size:34px 34px}    /* keep the grid's density at phone scale */
-    .title-logo{max-width:78px;margin-bottom:22px}
     /* Fluid scale with real slack: the longest LINE ("Has No Borders") clears
        the box on every phone (320–480), even before Cinzel-700 swaps in. */
-    .hero-h1{font-size:clamp(26px,7.5vw,38px);letter-spacing:0}
-    .hero-cue{display:none}   /* desktop has no scroll cue — match it exactly */
+    .hero-h1{font-size:clamp(1.625rem,7.5vw,2.375rem);letter-spacing:0}
+       /* desktop has no scroll cue — match it exactly */
 
     .stat-card{padding:14px 8px 10px}
-    .stat-number{font-size:26px}
-    .stat-label{font-size:9.5px;letter-spacing:1.5px}
-    .stat-ix{font-size:9px;letter-spacing:2px;margin-bottom:10px}
+    .stat-number{font-size:1.625rem}
+    .stat-label{font-size:0.5938rem;letter-spacing:1.5px}
 
-    .upload-header h2{font-size:20px}
+    .upload-header h2{font-size:1.25rem}
 
     .events-grid{gap:16px;margin-bottom:52px}
     .event-card{padding:20px}
-    .event-name{font-size:16px}
-    .event-meta{font-size:13px}
+    .event-name{font-size:1rem}
 
     .map-section{padding:0 10px 4px}
 
@@ -1705,8 +1501,7 @@ body.admin .admin-only{display:inline-flex}
   }
   @media(max-width:480px){
     .container{padding:20px 18px 26px}
-    .title-logo{max-width:70px}
-    .stat-number{font-size:24px}
+    .stat-number{font-size:1.5rem}
     .event-card,.give-card{padding:18px}
   }
 /* ── block 3 (was inside the events band) ── */
@@ -1718,7 +1513,7 @@ body.admin .admin-only{display:inline-flex}
   .faq-item[open] .faq-a{animation:faqIn .35s cubic-bezier(.22,1,.36,1) both}
   @keyframes faqIn{from{opacity:0;transform:translateY(-6px)}}
   @media (prefers-reduced-motion:reduce){.faq-item[open] .faq-a{animation:none}}
-  .faq-q{list-style:none;cursor:pointer;padding:18px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px;font-weight:600;font-size:16px;color:var(--text)}
+  .faq-q{list-style:none;cursor:pointer;padding:18px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px;font-weight:600;font-size:1rem;color:var(--text)}
   .faq-q::-webkit-details-marker{display:none}
   .faq-q:focus-visible{outline-offset:-3px} /* inside the clipped card, so the ring shows (a11y audit 28 Oct 2026) */
   .rl-vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0} /* visually hidden; NOT .rl-sr, which is the scroll-reveal class */
@@ -1729,9 +1524,9 @@ body.admin .admin-only{display:inline-flex}
   .faq-ico::before{top:10px;left:3px;right:3px;height:2px}
   .faq-ico::after{left:10px;top:3px;bottom:3px;width:2px;transition:transform .3s cubic-bezier(.22,1,.36,1)}
   .faq-item[open] .faq-ico::after{transform:scaleY(0)}
-  .faq-a{padding:2px 22px 20px;color:var(--text2);font-size:15px;line-height:1.7}
+  .faq-a{padding:2px 22px 20px;color:var(--text2);font-size:0.9375rem;line-height:1.7}
   .faq-a a{color:var(--text);text-decoration:underline;text-underline-offset:2px}
-  @media(max-width:600px){.faq-section{margin-bottom:52px}.faq-q{padding:16px 18px;font-size:15px}.faq-a{padding:2px 18px 18px}}
+  @media(max-width:600px){.faq-section{margin-bottom:52px}.faq-q{padding:16px 18px;font-size:0.9375rem}.faq-a{padding:2px 18px 18px}}
 /* ── block 4: Quiet Battles (was inside CH.06) ── */
   /* ── CH.06 Quiet Battles ─────────────────────────────────────────────────
      Scoped to .qb so nothing here can leak into the aid chapters. The crisis
@@ -1747,37 +1542,26 @@ body.admin .admin-only{display:inline-flex}
      lockup — uppercase Cinzel over a tracked mono credit line, matching the
      identity sheet. The sub's colours are the AA-safe pair the crisis panel
      already uses, NOT --text3 (paper-tuned, too thin at 10.5px). */
-  .qb .qb-lockup{
-    text-transform:uppercase;font-weight:700;
-    font-size:clamp(30px,4.6vw,42px);letter-spacing:.09em;
-    display:flex;flex-direction:column;align-items:center;gap:9px;
-    line-height:1.15;
-  }
-  .qb .qb-lockup-sub{
-    font-family:var(--mono);font-size:10.5px;font-weight:600;
-    letter-spacing:.26em;text-transform:uppercase;color:#5F5C4C;
-  }
-  body.dark .qb .qb-lockup-sub{color:#A8A496}
   .qb .qb-lede{
     max-width:660px;margin:0 auto;padding:0 4px;text-align:center;
-    font-size:clamp(16px,1.7vw,18px);line-height:1.75;color:var(--text-dim);
+    font-size:clamp(1rem,1.7vw,1.125rem);line-height:1.75;color:var(--text-dim);
   }
   .qb .qb-scope{
     display:grid;grid-template-columns:1fr 1fr;gap:20px 34px;
     max-width:660px;margin:34px auto 0;padding:0 4px;
   }
   .qb .qb-col-head{
-    font-family:var(--mono);font-size:11px;font-weight:600;
+    font-family:var(--mono);font-size:0.6875rem;font-weight:600;
     letter-spacing:2px;text-transform:uppercase;color:var(--text3);
     padding-bottom:9px;border-bottom:1px solid var(--border);margin-bottom:12px;
   }
   .qb .qb-col-head.qb-yes{color:var(--accent-2);border-bottom-color:var(--accent-2)}
   .qb .qb-list{list-style:none;margin:0;padding:0;display:grid;gap:7px}
-  .qb .qb-list li{font-size:15px;line-height:1.55;color:var(--text-dim)}
+  .qb .qb-list li{font-size:0.9375rem;line-height:1.55;color:var(--text-dim)}
   .qb .qb-list-no li{color:var(--text3)}
   .qb .qb-note{
     max-width:660px;margin:26px auto 0;padding:0 4px;text-align:center;
-    font-size:14.5px;line-height:1.7;color:var(--text2);
+    font-size:0.9062rem;line-height:1.7;color:var(--text2);
   }
   /* the crisis panel — the site's own card surface */
   .qb .qb-crisis{
@@ -1792,7 +1576,7 @@ body.admin .admin-only{display:inline-flex}
      text gets headroom. */
   body.dark .qb .qb-crisis{--qb-muted:#A8A496}
   .qb .qb-crisis-head{
-    font-family:var(--mono);font-size:11px;font-weight:700;
+    font-family:var(--mono);font-size:0.6875rem;font-weight:700;
     letter-spacing:2.4px;text-transform:uppercase;
     color:var(--qb-muted);margin:0 0 4px;
   }
@@ -1802,9 +1586,9 @@ body.admin .admin-only{display:inline-flex}
     gap:2px 18px;padding:14px 0;
     border-top:1px solid var(--border);
   }
-  .qb .qb-who{font-size:15px;font-weight:600;line-height:1.35}
+  .qb .qb-who{font-size:0.9375rem;font-weight:600;line-height:1.35}
   .qb .qb-num{
-    font-family:var(--mono);font-weight:700;font-size:clamp(17px,2.4vw,21px);
+    font-family:var(--mono);font-weight:700;font-size:clamp(1.0625rem,2.4vw,1.3125rem);
     letter-spacing:-.2px;font-variant-numeric:tabular-nums;white-space:nowrap;
     text-align:right;color:inherit;text-decoration:none;
     border-bottom:1px solid transparent;transition:border-color .2s;
@@ -1812,17 +1596,17 @@ body.admin .admin-only{display:inline-flex}
   .qb .qb-num:hover,.qb .qb-num:focus-visible{border-bottom-color:currentColor}
   .qb .qb-when{
     grid-column:1/-1;
-    font-family:var(--mono);font-size:10.5px;font-weight:500;
+    font-family:var(--mono);font-size:0.6562rem;font-weight:500;
     letter-spacing:1.1px;text-transform:uppercase;color:var(--qb-muted);line-height:1.5;
   }
   .qb .qb-crisis-foot{
     margin:18px 0 0;padding-top:16px;
     border-top:1px solid var(--border);
-    font-size:14px;line-height:1.65;color:var(--qb-muted);
+    font-size:0.875rem;line-height:1.65;color:var(--qb-muted);
   }
   .qb .qb-outro{
     max-width:660px;margin:30px auto 0;padding:0 4px;text-align:center;
-    font-size:15px;line-height:1.7;color:var(--text2);
+    font-size:0.9375rem;line-height:1.7;color:var(--text2);
   }
   .qb .qb-outro a{color:var(--accent-2);text-decoration:underline;text-underline-offset:3px}
   @media(max-width:600px){
@@ -1839,7 +1623,7 @@ body.admin .admin-only{display:inline-flex}
   }
 /* ── block 5: Instagram strip + late refinements (was before </body>) ── */
 .rl-ig{max-width:1100px;margin:0 auto var(--gap-major);padding:0 20px 4px}
-.rl-ig-sub{font-size:14px;color:var(--text2);margin-top:10px}
+.rl-ig-sub{font-size:0.875rem;color:var(--text2);margin-top:10px}
 .rl-ig-sub a{color:var(--text);font-weight:600;text-decoration:none;border-bottom:1px solid var(--border)}
 .rl-ig-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .rl-ig-card{position:relative;aspect-ratio:3/4;border-radius:14px;overflow:hidden;background:var(--card);border:1px solid var(--border);display:block;text-decoration:none;-webkit-tap-highlight-color:transparent;transition:transform .25s cubic-bezier(.22,1,.36,1)}
@@ -1857,15 +1641,12 @@ body.dark .rl-ig-card img{filter:grayscale(.9) contrast(1.05) sepia(.07) brightn
 body.dark .rl-ig-card:hover img,body.dark .rl-ig-card:focus-visible img{filter:brightness(.95)}
 /* 13 Oct 2026: the caption scrim is solid under every caption line (up to 3), then fades — the old
    .66 → 0 ramp left the top line at 3.8:1 over a light photo. Functional scrim, not decoration. */
-.rl-ig-ov{position:absolute;inset:0;display:flex;align-items:flex-end;padding:12px;background:linear-gradient(to top,rgba(21,20,15,.86) 0%,rgba(21,20,15,.86) 32%,rgba(21,20,15,0) 68%);opacity:0;transition:opacity .25s}
-.rl-ig-card:hover .rl-ig-ov,.rl-ig-card:focus-visible .rl-ig-ov{opacity:1}
-.rl-ig-cap{color:#FAF9F6;font-size:12px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.rl-ig-cap{color:#FAF9F6;font-size:0.75rem;line-height:1.45;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 /* Corner marks sit on a small ink chip (13 Oct 2026): white-on-photo with only a text-shadow vanished
    over a light still (the frame number measured ~1:1 on the white image). The chip keeps them legible
    on any photo; the Instagram glyph gets the same chip so the two corners match. */
 .rl-ig-badge{position:absolute;top:8px;right:8px;width:29px;height:29px;padding:4px;box-sizing:border-box;border-radius:6px;background:rgba(21,20,15,.78);color:#FAF9F6;pointer-events:none}
 /* Frame marker — mono reel number in the corner of each still */
-.rl-ig-fr{position:absolute;top:10px;left:10px;font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:1.5px;line-height:1.3;color:#FAF9F6;background:rgba(21,20,15,.78);padding:3px 6px 3px 7px;border-radius:4px;pointer-events:none}
 .rl-ig-skel{aspect-ratio:3/4;border-radius:14px;border:1px solid var(--border);background:linear-gradient(100deg,var(--card) 28%,var(--hover-bg) 50%,var(--card) 72%);background-size:200% 100%;animation:rl-ig-shim 1.3s linear infinite}
 @keyframes rl-ig-shim{to{background-position:-200% 0}}
 /* Phones: swipeable film-strip (native scroll-snap, GPU-composited, zero JS) */
@@ -1890,9 +1671,6 @@ body.dark .rl-ig-card:hover img,body.dark .rl-ig-card:focus-visible img{filter:b
   .rl-ig-card,.rl-ig-skel{flex:0 0 68vw;scroll-snap-align:center}
 }
 /* Touch: the caption is hover-locked on desktop — surface it for thumbs */
-@media(hover:none){
-  .rl-ig-ov{opacity:1} /* same scrim as desktop (13 Oct 2026); only its visibility differs */
-}
 @media(prefers-reduced-motion:reduce){.rl-ig-card,.rl-ig-card img,.rl-ig-skel{transition:none;animation:none}}
 
 /* ── GLASLYN PETROL — the single colour accent (owner-chosen from 12 candidates,
@@ -1903,9 +1681,6 @@ body.dark .rl-ig-card:hover img,body.dark .rl-ig-card:focus-visible img{filter:b
 .map-arc{stroke:var(--accent-2);opacity:.55}
 .map-node-mark::before{background:var(--accent-2)}
 .map-node-mark::after{border-color:var(--accent-2)}
-.badge-snowdon .badge-medal{color:var(--accent-2)}
-.ch-rail a.active{color:var(--accent-2)}
-.ch-rail a.active::after{background:var(--accent-2);border-color:var(--accent-2)}
 .chapter-bar a.active{background:var(--accent-2);color:#FFFFFF}
 body.dark .chapter-bar a.active{color:#15140F}
 .filter-tab.active{background:var(--accent-2);border-color:var(--accent-2);color:#FFFFFF}
@@ -1919,7 +1694,6 @@ body.dark .filter-tab.active{color:#15140F}
 .sect-eyebrow{color:var(--accent-2)}
 .sect-head::before{border-color:var(--accent-2);opacity:.75}
 .footer::before{border-color:var(--accent-2)}
-.stat-ix{color:var(--accent-2)}
 .goal-pct{color:var(--accent-2)}
 .mast-nav a:hover{color:var(--accent-2)}
 .faq-a a{color:var(--accent-2)}
@@ -1940,7 +1714,7 @@ body.dark ::selection{color:#15140F}
 
 /* ── POST-AUDIT FIXES (2026-08-22 UX audit) ── */
 .hero-cta{display:inline-flex;align-items:center;gap:8px;margin-top:30px;
-  font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:2.2px;text-transform:uppercase;
+  font-family:var(--mono);font-size:0.75rem;font-weight:700;letter-spacing:2.2px;text-transform:uppercase;
   background:var(--accent-2);color:#FFFFFF;text-decoration:none;
   padding:15px 28px;border-radius:999px;transition:transform .2s,background .2s;}
 body.dark .hero-cta{color:#15140F}
@@ -1975,24 +1749,21 @@ body:not(.dark) .goal-card,body:not(.dark) .cal-card{--text3:#5F5C4C}
 .cal-grid{position:relative}
 .cal-grid.cal-enter::after{content:'';position:absolute;grid-column:1/-1;grid-row:2/8;inset:0;background:var(--card);pointer-events:none;animation:rl-cal-veil .24s ease-out both}
 @media(prefers-reduced-motion:reduce){.cal-grid.cal-enter::after{display:none}}
-@media(max-width:768px){.admin-entry{display:none}}
 @media(hover:none){
-  .masthead.scrolled{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--bg)}
-  body.dark .masthead.scrolled{background:var(--bg)}
   /* the chapter bar is now on screen for the whole scroll on phones (12 Oct 2026), so it
      drops its backdrop blur there too: a solid surface, same as the masthead above */
   .chapter-bar,body.dark .chapter-bar{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--bg)}
 }
 .map-legend-lead{margin-right:2px}
 .map-legend-btn{background:none;border:none;cursor:pointer;
-  font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+  font-family:var(--mono);font-size:0.6562rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;
   color:var(--accent-2);padding:14px 10px;margin:0 -2px;-webkit-tap-highlight-color:transparent}
 .map-legend-btn:active{opacity:.6}
 /* ── block 6: the site as separate pages (22 Oct 2026). Values from the Design Pack: ink
       accent, --border hairlines, 16px card radius, house easing, no shadows, no lifts. ── */
 /* skip link: hidden until a keyboard user tabs to it */
 .skip-link{position:absolute;left:12px;top:12px;z-index:1000;background:var(--text);color:var(--bg);
-  font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:1.8px;text-transform:uppercase;
+  font-family:var(--mono);font-size:0.6875rem;font-weight:600;letter-spacing:1.8px;text-transform:uppercase;
   text-decoration:none;padding:10px 16px;border-radius:999px;transform:translateY(-80px);
   transition:transform .2s cubic-bezier(0.22,1,0.36,1)}
 .skip-link:focus{transform:none}
@@ -2000,9 +1771,6 @@ body:not(.dark) .goal-card,body:not(.dark) .cal-card{--text3:#5F5C4C}
 /* current page: ink colour plus a 1px ink underline in the masthead; ink pill in the phone bar (existing .active) */
 .mast-nav a[aria-current="page"]{color:var(--text);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:7px}
 /* footer: every page, one line of small mono links under the credits */
-.footer-pages{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 20px;max-width:820px;margin:28px auto 22px}
-.footer-pages a{font-family:var(--mono);font-size:10.5px;letter-spacing:1.8px;text-transform:uppercase;color:var(--text2);text-decoration:none;transition:color .25s cubic-bezier(0.22,1,0.36,1)}
-.footer-pages a:hover,.footer-pages a[aria-current="page"]{color:var(--text)}
 /* Home: one bordered card per area of the site */
 .rl-explore{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;max-width:1160px;margin:0 auto}
 @media(max-width:1023px){.rl-explore{grid-template-columns:repeat(2,1fr)}}
@@ -2011,25 +1779,24 @@ body:not(.dark) .goal-card,body:not(.dark) .cal-card{--text3:#5F5C4C}
   border:1px solid var(--border);border-radius:16px;color:var(--text);text-decoration:none;
   box-shadow:inset 0 1px 0 var(--edge-light);transition:border-color .25s cubic-bezier(0.22,1,0.36,1)}
 .rl-ex:hover{border-color:var(--text2)}
-.rl-ex-ix{font-family:var(--mono);font-size:10px;letter-spacing:2.5px;color:var(--text2)}
-.rl-ex-title{font-family:var(--cinzel);font-size:20px;font-weight:600;letter-spacing:1px;line-height:1.3}
-.rl-ex-text{font-size:14px;line-height:1.6;color:var(--text2)}
-.rl-ex-go{margin-top:auto;padding-top:6px;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:1.8px;text-transform:uppercase;color:var(--text)}
+.rl-ex-title{font-family:var(--cinzel);font-size:1.25rem;font-weight:600;letter-spacing:1px;line-height:1.3}
+.rl-ex-text{font-size:0.875rem;line-height:1.6;color:var(--text2)}
+.rl-ex-go{margin-top:auto;padding-top:6px;font-family:var(--mono);font-size:0.6875rem;font-weight:600;letter-spacing:1.8px;text-transform:uppercase;color:var(--text)}
 @media(prefers-reduced-motion:reduce){.rl-ex,.skip-link,.footer-pages a{transition:none}}
 /* About */
 .about-copy{max-width:640px;margin:0 auto;text-align:center}
-.about-copy p{font-size:15px;line-height:1.75;color:var(--text-dim);margin:0 0 16px}
-.about-copy .about-lead{font-size:clamp(17px,2.1vw,21px);font-weight:300;line-height:1.65;color:var(--text)}
+.about-copy p{font-size:0.9375rem;line-height:1.75;color:var(--text-dim);margin:0 0 16px}
+.about-copy .about-lead{font-size:clamp(1.0625rem,2.1vw,1.3125rem);font-weight:300;line-height:1.65;color:var(--text)}
 .about-links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;margin-top:22px!important}
 .about-links a{color:var(--text);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 /* no separator dots: three underlined links with a gap never leave a dot hanging at a line end */
 /* Privacy page: the footer note's own styles, at reading size */
 .privacy-page .privacy-body{max-width:640px;margin:0 auto;text-align:left}
-.privacy-page .privacy-body p{font-size:14.5px;line-height:1.7;margin-bottom:14px}
+.privacy-page .privacy-body p{font-size:0.9062rem;line-height:1.7;margin-bottom:14px}
 /* 28 Oct 2026: the founder's name on About, and the one status line in the footer (official-pages-kit Branch D).
    Existing tokens and sizes only: strong = .privacy-body strong; the status line = .credits-row dd (13px, --text-dim). */
 .about-copy strong{color:var(--text);font-weight:600}
-.footer-status{max-width:640px;margin:22px auto 14px;font-size:13px;line-height:1.6;color:var(--text-dim);text-align:center}
+.footer-status{max-width:640px;margin:22px auto 14px;font-size:0.8125rem;line-height:1.6;color:var(--text-dim);text-align:center}
 /* Admin page: signed-out and signed-in states (body.admin is set by checkAdmin) */
 .admin-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;max-width:640px;margin:0 auto}
 .admin-actions .give-btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 20px;text-decoration:none;margin-top:0;line-height:1.2;min-height:46px;min-width:240px}
@@ -2041,7 +1808,7 @@ body.admin .admin-out{display:none!important}
 body:not(.admin) .brief-fab{display:none!important}
 /* 404: four links, no index numbers */
 .nf-links .rl-ex{min-height:120px}
-.empty-sub{font-size:14px;line-height:1.6;margin-top:8px;color:var(--text2)}
+.empty-sub{font-size:0.875rem;line-height:1.6;margin-top:8px;color:var(--text2)}
 .empty-sub a{color:var(--text);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 /* Our Work opens on the Reach map: its hero-to-map divider has no hero above it there */
 #main > .map-section:first-child::before{display:none}
@@ -2116,12 +1883,7 @@ html{scroll-padding-top:calc(var(--rl-mast-h) + 9px)}
       0.14s after the hero entrance and 75ms apart (--w = 0…3 in the markup), so the last word lands at 0.965s.
       It replaces the headline's single heroRise fade; the h1 is still held hidden until body.hero-in (block 4).
       Screen readers read the .rl-vh copy, never the split words. */
-.hero-words .w{display:inline-block}
 @keyframes rl-word{from{opacity:0;transform:translateY(.3em)}}
-@media screen and (prefers-reduced-motion:no-preference){
-  body.hero-in .hero-h1{animation:none}
-  body.hero-in .hero-words .w{animation:rl-word .6s var(--rl-ease) calc(.14s + var(--w,0) * 75ms) both}
-}
 /* 2. Backdrop: a static dot matrix in place of the hairline grid: 2.5px dots of the ink at 12% (color-mix of --text,
       so it follows the theme), 23px apart (17px at ≤768, half the old grid cells), in the old box. The functional
       mask is the old ellipse with a solid centre (to 20%), so the dots read behind the crest and headline and fade
@@ -2148,36 +1910,7 @@ html{scroll-padding-top:calc(var(--rl-mast-h) + 9px)}
       column gap. From 1024px the cells' side padding is 8px and the source line tracks 1px (12px and 1.2px below),
       so the £ cell's source fits its one line; when the funds month differs from the shared line's, the build adds
       it ("Estimated · self-funded · September 2026") and text-wrap:balance splits the two lines evenly. */
-.rl-impact{max-width:860px;margin:48px auto 0}
-.rl-imp-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
-.rl-imp{display:flex;flex-direction:column;align-items:center;gap:8px;padding:20px 12px 18px;text-align:center;
-  border-top:1px solid var(--border);border-bottom:1px solid var(--border);border-left:1px solid var(--border)}
-.rl-imp:first-child{border-left:0}
-.rl-imp-k{font-size:12px;font-weight:600;line-height:1.6;letter-spacing:2.5px;text-transform:uppercase;color:var(--text2)}
-.rl-imp-n{font-family:var(--cinzel);font-size:clamp(24px,3vw,30px);font-weight:700;line-height:1.2;letter-spacing:1px;
-  color:var(--text);font-variant-numeric:lining-nums tabular-nums}
-.rl-imp-fig{display:inline-block;position:relative}
-.rl-imp-fig::before{content:attr(data-final);visibility:hidden}
-.rl-imp-v{position:absolute;top:0;right:0;white-space:nowrap}
-.rl-imp-src{font-family:var(--mono);font-size:10px;line-height:1.6;letter-spacing:1.2px;text-transform:uppercase;color:var(--text3);text-wrap:balance}
-@media(min-width:1024px){.rl-imp{padding:20px 8px 18px}.rl-imp-src{letter-spacing:1px}}
-@media(max-width:1023px){
-  .rl-imp-list{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .rl-imp:nth-child(3){border-left:0}
-  .rl-imp:nth-child(n+3){border-top:0}
-}
-@media(min-width:561px) and (max-width:1023px){.rl-imp-list{grid-auto-rows:1fr}}   /* equal rows in the 2 x 2 (W4) */
-@media(max-width:768px){.rl-impact{margin-top:40px}}
-@media(max-width:560px){
-  .rl-imp-list{grid-template-columns:minmax(0,1fr)}
-  .rl-imp{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:'k n';align-items:center;
-    column-gap:16px;row-gap:2px;padding:14px 4px;text-align:left;border-left:0}
-  .rl-imp-funds{grid-template-areas:'k n' 's n'}   /* the one cell with a source line */
-  .rl-imp:nth-child(n+2){border-top:0}
-  .rl-imp-k{grid-area:k}
-  .rl-imp-n{grid-area:n}
-  .rl-imp-src{grid-area:s}
-}
+   /* equal rows in the 2 x 2 (W4) */
 /* 4. Explore cards: hover AND keyboard focus (:focus-visible, as .glb-item: a mouse press that ends off the card
       leaves it at rest) shift the border to --text2 (block 6) and lift the card 2px, no shadow (Joe's brief,
       28 Oct 2026; pack rule 4 said "no new lifts" before it). The lift is hover-capable screens only for the
@@ -2189,14 +1922,6 @@ html{scroll-padding-top:calc(var(--rl-mast-h) + 9px)}
   .rl-ex{transition:border-color .25s var(--rl-ease),transform .25s var(--rl-ease)}
   .rl-ex:focus-visible{transform:translateY(-2px)}
   @media(hover:hover){.rl-ex:hover{transform:translateY(-2px)}}
-}
-.rl-ex-wide{grid-column:1/-1}
-@media(min-width:1024px){
-  .rl-ex-wide .rl-ex{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:62px;row-gap:10px;align-items:start}
-  .rl-ex-wide .rl-ex-ix{grid-area:1/1}
-  .rl-ex-wide .rl-ex-title{grid-area:2/1}
-  .rl-ex-wide .rl-ex-text{grid-area:2/2/3/4}
-  .rl-ex-wide .rl-ex-go{grid-area:2/4;align-self:center;margin-top:0;padding-top:0}
 }
 
 /* ── block E+G: About story timeline and partners strip (29 Oct 2026, UI upgrade surfaces E and G; markup
@@ -2228,10 +1953,10 @@ html{scroll-padding-top:calc(var(--rl-mast-h) + 9px)}
 .rl-tl:has(+ .rl-tl-next)::before{border-left-style:dashed}
 .rl-tl-dot{position:absolute;z-index:1;left:1px;top:calc(var(--rl-tl-y) - 3.5px);width:7px;height:7px;background:var(--text);border:1px solid var(--text);transform:rotate(45deg)}
 .rl-tl-next .rl-tl-dot{background:var(--bg)}
-.rl-tl-when{font-family:var(--mono);font-size:11px;font-weight:500;line-height:18px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text2)}
-.rl-tl-what{margin-top:4px;font-size:15px;line-height:26px;color:var(--text-dim);text-wrap:pretty}
+.rl-tl-when{font-family:var(--mono);font-size:0.6875rem;font-weight:500;line-height:18px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text2)}
+.rl-tl-what{margin-top:4px;font-size:0.9375rem;line-height:26px;color:var(--text-dim);text-wrap:pretty}
 .rl-tl-next .rl-tl-when{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
-.rl-tl-tag{font-size:10px;font-weight:600;line-height:12px;color:var(--text);padding:2px 6px;border:1px solid var(--text);border-radius:4px}
+.rl-tl-tag{font-size:0.625rem;font-weight:600;line-height:12px;color:var(--text);padding:2px 6px;border:1px solid var(--text);border-radius:4px}
 .rl-tl-nw{white-space:nowrap}
 @media(min-width:769px){
   .rl-tl-list{--rl-tl-y:13px}
@@ -2258,14 +1983,6 @@ html{scroll-padding-top:calc(var(--rl-mast-h) + 9px)}
 .rl-partners[hidden]{display:none}
 .rl-partners:not(:has(.rl-pt)){display:none}
 .rl-pt-list{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;max-width:860px;margin:0 auto;padding:0 1px 1px 0}
-.rl-pt{flex:0 1 280px;display:flex;align-items:center;justify-content:center;min-height:72px;margin:0 -1px -1px 0;padding:16px 20px;
-  border:1px solid var(--border);text-align:center;font-size:13px;font-weight:600;line-height:1.5;letter-spacing:2px;text-transform:uppercase;color:var(--text2)}
-.rl-pt a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:var(--border);text-underline-offset:5px}
-.rl-pt a:hover{color:var(--text);text-decoration-color:var(--text2)}
-@media(max-width:480px){.rl-pt{flex-grow:1}}
-@media screen and (prefers-reduced-motion:no-preference){
-  .rl-pt a{transition:color .25s var(--rl-ease),text-decoration-color .25s var(--rl-ease)}
-}
 
 /* ── block F: Initiatives page (29 Oct 2026, UI upgrade surface F; markup _src/pages/initiatives.html). Pure mono
    tokens, borders not shadows, no new colours; every size is one the pack already uses (named beside it). Static by
@@ -2286,45 +2003,44 @@ html{scroll-padding-top:calc(var(--rl-mast-h) + 9px)}
 .rl-init-list{max-width:860px;margin:0 auto}
 .rl-init + .rl-init{margin-top:var(--gap-major);padding-top:var(--gap-major);border-top:1px solid var(--border)}
 .rl-init-head{max-width:640px;margin:0 auto;text-align:center}
-.rl-init-ix{font-family:var(--mono);font-size:10px;letter-spacing:2.5px;color:var(--text2)}
-.rl-init-title{margin-top:10px;font-family:var(--cinzel);font-size:24px;font-weight:600;letter-spacing:1px;line-height:1.3;color:var(--text);text-wrap:balance}
-.rl-init-lead{margin-top:14px;font-size:clamp(17px,2.1vw,21px);font-weight:300;line-height:1.65;color:var(--text);text-wrap:balance}
+.rl-init-title{margin-top:10px;font-family:var(--cinzel);font-size:1.5rem;font-weight:600;letter-spacing:1px;line-height:1.3;color:var(--text);text-wrap:balance}
+.rl-init-lead{margin-top:14px;font-size:clamp(1.0625rem,2.1vw,1.3125rem);font-weight:300;line-height:1.65;color:var(--text);text-wrap:balance}
 .rl-init-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:40px 0 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
 .rl-init-fact{display:flex;flex-direction:column;align-items:center;gap:8px;padding:20px 12px 18px;text-align:center}
 .rl-init-fact + .rl-init-fact{border-left:1px solid var(--border)}
-.rl-init-fact dt{font-size:12px;font-weight:600;line-height:1.6;letter-spacing:2.5px;text-transform:uppercase;color:var(--text2)}
-.rl-init-fact dd{margin:0;font-size:15px;line-height:1.6;color:var(--text);text-wrap:pretty}
+.rl-init-fact dt{font-size:0.75rem;font-weight:600;line-height:1.6;letter-spacing:2.5px;text-transform:uppercase;color:var(--text2)}
+.rl-init-fact dd{margin:0;font-size:0.9375rem;line-height:1.6;color:var(--text);text-wrap:pretty}
 .rl-init-cols{display:grid;grid-template-columns:minmax(0,1fr);gap:40px;margin-top:48px}
-.rl-init-h{margin-bottom:20px;padding-bottom:9px;border-bottom:1px solid var(--border);font-family:var(--cinzel);font-size:18px;font-weight:700;
+.rl-init-h{margin-bottom:20px;padding-bottom:9px;border-bottom:1px solid var(--border);font-family:var(--cinzel);font-size:1.125rem;font-weight:700;
   line-height:1.6;letter-spacing:.5px;color:var(--text)}
 .rl-steps{list-style:none;margin:0;padding:0;counter-reset:rl-step}
 .rl-step{position:relative;counter-increment:rl-step;min-height:32px;padding:0 0 24px 52px}
 .rl-step:last-child{padding-bottom:0}
 .rl-step::before{content:counter(rl-step,decimal-leading-zero);content:counter(rl-step,decimal-leading-zero) / '';
   position:absolute;z-index:1;left:0;top:0;display:flex;align-items:center;justify-content:center;width:32px;height:32px;
-  border:1px solid var(--text);border-radius:50%;background:var(--bg);font-family:var(--mono);font-size:12px;font-weight:600;
+  border:1px solid var(--text);border-radius:50%;background:var(--bg);font-family:var(--mono);font-size:0.75rem;font-weight:600;
   line-height:1;color:var(--text);font-variant-numeric:tabular-nums}
 .rl-step::after{content:'';position:absolute;left:15.5px;top:32px;bottom:0;border-left:1px solid var(--border)}
 .rl-step:last-child::after{content:none}
-.rl-step-t{font-size:16px;font-weight:600;line-height:32px;color:var(--text)}
-.rl-step-d{font-size:15px;line-height:1.7;color:var(--text-dim);text-wrap:pretty}
+.rl-step-t{font-size:1rem;font-weight:600;line-height:32px;color:var(--text)}
+.rl-step-d{font-size:0.9375rem;line-height:1.7;color:var(--text-dim);text-wrap:pretty}
 .rl-step-d a{color:var(--text);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 .rl-rules{list-style:none;margin:0;padding:0}
-.rl-rules li{display:flex;align-items:baseline;gap:14px;padding:12px 0;border-bottom:1px solid var(--border);font-size:15px;line-height:1.55;color:var(--text)}
+.rl-rules li{display:flex;align-items:baseline;gap:14px;padding:12px 0;border-bottom:1px solid var(--border);font-size:0.9375rem;line-height:1.55;color:var(--text)}
 .rl-rules li:first-child{padding-top:0}
 .rl-rules li::before{content:'';flex:none;width:7px;height:7px;border:1px solid var(--text);transform:rotate(45deg)}
-.rl-init-note{margin-top:16px;font-size:14.5px;line-height:1.7;color:var(--text2)}
-.rl-init-src{margin-top:6px;font-size:12.5px;line-height:1.6;color:var(--text3)}
+.rl-init-note{margin-top:16px;font-size:0.9062rem;line-height:1.7;color:var(--text2)}
+.rl-init-src{margin-top:6px;font-size:0.7812rem;line-height:1.6;color:var(--text3)}
 .rl-init-why{margin-top:48px}
 .rl-why{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:28px;align-items:baseline}
-.rl-why-n{font-family:var(--cinzel);font-size:46px;font-weight:700;line-height:1.2;letter-spacing:1px;color:var(--text);font-variant-numeric:lining-nums}
-.rl-why-t{font-size:clamp(17px,2.1vw,21px);font-weight:300;line-height:1.65;color:var(--text);text-wrap:pretty}
+.rl-why-n{font-family:var(--cinzel);font-size:2.875rem;font-weight:700;line-height:1.2;letter-spacing:1px;color:var(--text);font-variant-numeric:lining-nums}
+.rl-why-t{font-size:clamp(1.0625rem,2.1vw,1.3125rem);font-weight:300;line-height:1.65;color:var(--text);text-wrap:pretty}
 .rl-init-act{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:56px;text-align:center}
 .rl-init-cta{display:inline-flex;align-items:center;gap:8px;padding:15px 28px;border:1px solid transparent;border-radius:999px;
-  background:var(--text);color:var(--bg);font-size:14px;font-weight:600;line-height:1.4;text-decoration:none}
+  background:var(--text);color:var(--bg);font-size:0.875rem;font-weight:600;line-height:1.4;text-decoration:none}
 .rl-init-cta:hover{background:var(--accent-hover)}
-.rl-init-tab{font-size:12.5px;line-height:1.6;color:var(--text3)}
-.rl-init-privacy{margin-top:4px;font-size:14px;line-height:1.6}
+.rl-init-tab{font-size:0.7812rem;line-height:1.6;color:var(--text3)}
+.rl-init-privacy{margin-top:4px;font-size:0.875rem;line-height:1.6}
 .rl-init-privacy a,.rl-give-init a{color:var(--text);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 .rl-give-init a{white-space:nowrap} /* the name never breaks in two */
 .rl-give-init{margin-top:24px;text-align:center} /* Get Involved: after the forms, so the heading leads straight into them */
@@ -2332,12 +2048,12 @@ html{scroll-padding-top:calc(var(--rl-mast-h) + 9px)}
 @media(min-width:960px){.rl-init-cols{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:56px}}
 @media(max-width:959px){.rl-init-facts,.rl-init-cols,.rl-init-why{max-width:640px;margin-left:auto;margin-right:auto}}
 @media(max-width:768px){
-  .rl-init-title{font-size:20px}
+  .rl-init-title{font-size:1.25rem}
   .rl-init-facts{margin-top:28px}
   .rl-init-cols,.rl-init-why{margin-top:40px}
   .rl-init-act{margin-top:48px}
   .rl-why{column-gap:20px}
-  .rl-why-n{font-size:28px}
+  .rl-why-n{font-size:1.75rem}
 }
 @media(max-width:560px){
   .rl-init-facts{grid-template-columns:minmax(0,1fr)}
@@ -2381,13 +2097,12 @@ html{scroll-padding-top:calc(var(--rl-mast-h) + 9px)}
 .rl-place:first-child{border-radius:16px 0 0 16px}
 .rl-place:last-child{border-radius:0 16px 16px 0}
 .rl-place:only-child{border-radius:16px}
-.rl-place-name{grid-area:name;display:flex;align-items:center;gap:12px;margin:0;font-family:var(--cinzel);font-size:20px;font-weight:600;letter-spacing:1px;line-height:1.3;color:var(--text)}
+.rl-place-name{grid-area:name;display:flex;align-items:center;gap:12px;margin:0;font-family:var(--cinzel);font-size:1.25rem;font-weight:600;letter-spacing:1px;line-height:1.3;color:var(--text)}
 .rl-place-mark{position:relative;flex:none;width:20px;height:20px}
 .rl-place-mark::before,.rl-place-mark::after{content:'';position:absolute;border-radius:50%}
 .rl-place-mark::before{inset:7px;background:var(--text)}
 .rl-place-mark::after{inset:0;border:1px solid var(--text);opacity:.55}
-.rl-place-co{grid-area:co;margin:0;font-family:var(--mono);font-size:10.5px;line-height:1.6;letter-spacing:1.2px;color:var(--text2);font-variant-numeric:tabular-nums}
-.rl-place-text{grid-area:text;margin:0;font-size:14px;line-height:1.6;color:var(--text-dim);text-wrap:pretty}
+.rl-place-text{grid-area:text;margin:0;font-size:0.875rem;line-height:1.6;color:var(--text-dim);text-wrap:pretty}
 @media(max-width:768px){
   .rl-places{grid-template-columns:minmax(0,1fr);margin-top:28px}
   .rl-place + .rl-place{margin:-1px 0 0}
@@ -2427,7 +2142,7 @@ html{scroll-padding-top:calc(var(--rl-mast-h) + 9px)}
    5. FAQ: native <details>/<summary>, unchanged; the question keeps its inset ring (block 3) and gets the card's own
       corner radius, so the ring is not clipped at the rounded corners. ── */
 .give-row{display:flex;flex-direction:column}
-.give-err{margin:0;font-size:13px;font-weight:500;line-height:1.5;color:var(--text);text-wrap:pretty}
+.give-err{margin:0;font-size:0.8125rem;font-weight:500;line-height:1.5;color:var(--text);text-wrap:pretty}
 .give-err:not(:empty){margin-top:6px}
 .give-field input[aria-invalid="true"],.give-field textarea[aria-invalid="true"]{border-color:var(--text)}
 .give-btn:disabled{transform:none}
@@ -2457,71 +2172,798 @@ body .give-btn:disabled:hover{background:var(--accent-2)}
    Pure mono tokens and pack values only (named beside each); the only motion is block 7's scroll reveal and colour
    shifts, each off under reduced motion. ── */
 /* Masthead: the division number (Mono 500, the eyebrow's weight) and a hairline between the divisions and the rest */
-.mast-n{font-family:var(--mono);font-weight:500;color:var(--text3)}   /* its trailing space keeps the current-page underline whole */
-.mast-nav a[aria-current="page"] .mast-n,.mast-nav a:hover .mast-n{color:inherit}
+   /* its trailing space keeps the current-page underline whole */
 .mast-sep{flex:none;width:1px;height:14px;background:var(--border)}
 /* Masthead widths (measured in Chrome, 26 Nov 2026): a label never wraps. The numbered names fit beside the wordmark,
    Join and the toggle from 1200px; below that the link gap is 16px and the numbers step aside, and from 769 to 959px
    each division shows the phone bar's short name (Quiet, Intl, Foundry), so all six links stay in the masthead */
 .mast-nav a{white-space:nowrap}
-.mast-s{display:none}
-@media(max-width:1199px){.mast-nav{gap:16px}.mast-n{display:none}}
-@media(min-width:769px) and (max-width:959px){.mast-l{display:none}.mast-s{display:inline}}
+@media(max-width:1199px){.mast-nav{gap:16px}}
 /* Phone bar: every link a 44 x 44px touch target (WCAG 2.5.5; the .rl-init-privacy touch rule); min-width keeps the
    short names (Home, Intl, Join) 44px wide under the 6px padding at <=340px. Bar 56px tall: block 1 keeps its room */
 .chapter-bar a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px}
 /* Division chapter head: the footer's top hairline broken by the diamond (.footer::before values) */
-.sect-head.rl-div-head{position:relative;padding-top:38px;border-top:1px solid var(--border)}
-.sect-head.rl-div-head::before{position:absolute;top:-4.5px;left:50%;margin:0 0 0 -4px;background:var(--bg);opacity:1}
-.rl-div-head .sect-sub{max-width:640px;margin-left:auto;margin-right:auto;text-wrap:balance}
 /* International's sub-line wraps one line longer in Inter than in the fallback font, so before Inter arrives it holds
    Inter's line count (lines x 1.6em, the 14/1.6 type) and the map below does not jump when the font swaps in.
    Measured in Chrome, 26 Nov 2026, every width 300-1500px: Inter 3 lines from 514px, 4 at 394-513, 5 at 339-393, 6 below */
-#reach .rl-div-head .sect-sub{min-height:calc(3 * 1.6em)}
-@media(max-width:513px){#reach .rl-div-head .sect-sub{min-height:calc(4 * 1.6em)}}
-@media(max-width:393px){#reach .rl-div-head .sect-sub{min-height:calc(5 * 1.6em)}}
-@media(max-width:338px){#reach .rl-div-head .sect-sub{min-height:calc(6 * 1.6em)}}
-@media(max-width:768px){.sect-head.rl-div-head{padding-top:28px}}
 #main > .map-section:first-child{padding-top:0}   /* International: its chapter head at the same height as the other two */
 /* The triptych: three columns between 1px --border rules (Home's impact row and the Initiatives facts), one ruled row
    each at <=768px. Cell type: Explore index, Explore title, the stat figure, the stat label, Explore text and "go" */
 .rl-tri{list-style:none;margin:0 auto;padding:0;max-width:860px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
   border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
-.rl-tri-home{max-width:1160px}
 .rl-tri-cell{display:flex;min-width:0}
 .rl-tri-cell + .rl-tri-cell{border-left:1px solid var(--border)}
 .rl-tri-in{flex:1;display:flex;flex-direction:column;align-items:center;gap:10px;padding:24px 22px 22px;text-align:center}
 a.rl-tri-in{color:var(--text);text-decoration:none}
 a.rl-tri-in:hover{background:var(--card)}
-.rl-tri-ix{font-family:var(--mono);font-size:10px;letter-spacing:2.5px;color:var(--text2)}
-.rl-tri-title{font-family:var(--cinzel);font-size:20px;font-weight:600;letter-spacing:1px;line-height:1.3;color:var(--text)}
-.rl-tri-fig{font-family:var(--cinzel);font-size:46px;font-weight:700;letter-spacing:1px;line-height:1.2;color:var(--text)}
-.rl-tri-k{font-size:12px;font-weight:600;line-height:1.6;letter-spacing:2.5px;text-transform:uppercase;color:var(--text2)}
-.rl-tri-text{font-size:14px;line-height:1.6;color:var(--text2);text-wrap:pretty}
-.rl-tri-go{margin-top:auto;padding-top:6px;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:1.8px;text-transform:uppercase;color:var(--text)}
+.rl-tri-text{font-size:0.875rem;line-height:1.6;color:var(--text2);text-wrap:pretty}
 @media(max-width:768px){
   .rl-tri{grid-template-columns:minmax(0,1fr)}
   .rl-tri-cell + .rl-tri-cell{border-left:0;border-top:1px solid var(--border)}
   .rl-tri-in{padding:20px 12px 18px}
-  .rl-tri-fig{font-size:28px}
 }
 @media screen and (prefers-reduced-motion:no-preference){a.rl-tri-in{transition:background-color .25s var(--rl-ease)}}
 /* Home: three Explore cards (About, Events, Get Involved), one column at <=768px */
-.rl-explore.rl-explore-3{grid-template-columns:repeat(3,minmax(0,1fr))}
-@media(max-width:768px){.rl-explore.rl-explore-3{grid-template-columns:minmax(0,1fr);gap:12px}}
 /* The Foundry: The Standard callout (goal-card surface and padding, 16px radius, 1px --border, no shadow) */
 .rl-callout{max-width:640px;margin:0 auto;padding:26px 28px;background:var(--card);border:1px solid var(--border);border-radius:16px;text-align:center}
-.rl-callout-t{font-family:var(--cinzel);font-size:24px;font-weight:600;letter-spacing:1px;line-height:1.3;color:var(--text);text-wrap:balance}
-.rl-callout-p{margin-top:14px;font-size:15px;line-height:1.75;color:var(--text-dim);text-wrap:pretty}
-.rl-callout-sos{margin-top:20px;padding-top:16px;border-top:1px solid var(--border);font-size:14px;line-height:1.6;color:var(--text)}
-@media(max-width:768px){.rl-callout{padding:20px}.rl-callout-t{font-size:20px}}
+.rl-callout-t{font-family:var(--cinzel);font-size:1.5rem;font-weight:600;letter-spacing:1px;line-height:1.3;color:var(--text);text-wrap:balance}
+.rl-callout-p{margin-top:14px;font-size:0.9375rem;line-height:1.75;color:var(--text-dim);text-wrap:pretty}
+.rl-callout-sos{margin-top:20px;padding-top:16px;border-top:1px solid var(--border);font-size:0.875rem;line-height:1.6;color:var(--text)}
+@media(max-width:768px){.rl-callout{padding:20px}.rl-callout-t{font-size:1.25rem}}
 /* The Foundry: Running Now (the Initiatives parts), the next date, links in the .rl-init-privacy type */
 .rl-fdy-now > .rl-init-list > .rl-init-cols{margin-top:0}
-.rl-fdy-when{font-size:16px;font-weight:600;line-height:1.6;color:var(--text)}
-.rl-fdy-what{margin-top:4px;font-size:15px;line-height:1.7;color:var(--text-dim);text-wrap:pretty}
+.rl-fdy-when{font-size:1rem;font-weight:600;line-height:1.6;color:var(--text)}
+.rl-fdy-what{margin-top:4px;font-size:0.9375rem;line-height:1.7;color:var(--text-dim);text-wrap:pretty}
 .rl-fdy-cr{margin-top:var(--gap-major);padding-top:var(--gap-major);border-top:1px solid var(--border)}
-.rl-fdy-link{margin-top:4px;font-size:14px;line-height:1.6}
+.rl-fdy-link{margin-top:4px;font-size:0.875rem;line-height:1.6}
 .rl-fdy-now .rl-fdy-link{margin-top:16px}
 .rl-fdy-link a,.rl-callout-sos a,.rl-rules a{color:var(--text);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 @media(hover:none){.rl-fdy-link a,.rl-callout-sos a{display:inline-flex;align-items:center;min-height:44px}.rl-fdy-link,.rl-fdy-now .rl-fdy-link{margin-top:0}}
 .rl-fdy-any .about-copy p{margin-bottom:0}
+
+/* ── block A+1: foundation (A+ rebuild, Joe 4 Dec 2026: "FIX ALL I WANT IT TO BE A+"; design pack 12.3.1–12.3.3).
+   Upgrade 8: one seven-step type scale (labels, data, body, lead), real page titles, one numbering system and
+   contrast headroom. Upgrade 7: the navigation (an opaque masthead, the full-width phone bar, the Menu dialog, one
+   Cinzel wordmark). Upgrade 5: the footer. Appended after block H, so on equal specificity these rules win; every
+   value is in the pack first (section 10, rule 7). Pure mono tokens, borders not shadows, no new colour. ── */
+
+/* 1. Tokens. The scale: 12 / 14 / 16 / 21 / 30 / 48 / 80. Fluid ranges only ever run between two steps. */
+:root{
+  --fs-12:0.75rem;--fs-14:0.875rem;--fs-16:1rem;--fs-21:1.3125rem;--fs-30:1.875rem;--fs-48:3rem;--fs-80:5rem;
+  --tr-mono:.12em;--tr-label:.16em;--tr-nav:.2em;
+  --fs-h1-div:clamp(3rem,7vw,6.5rem);          /* division H1 (one word on one line at every width) */
+  --fs-h1:clamp(2.25rem,calc(4vw + 0.5rem),3.5rem);   /* utility-page H1: 56 at 1440, 49 at 1024 */
+  --fs-h2:clamp(1.3125rem,calc(1.5vw + 1rem),1.875rem);/* section H2: 30 from 934px */
+  --fs-sum:clamp(1.3125rem,calc(.5vw + 1.0625rem),1.5rem);/* division summary and leads */
+  --text2:#5F5C52;                            /* light: 6.69:1 on --bg, 5.65:1 on --card (was #6B685E) */
+  --rl-bar-h:0px;
+}
+body.dark{--text3:#9A9686}                    /* dark: 7.08:1 on --bg (was #837F70, 5.23:1) */
+@media(max-width:768px){:root{--fs-h1-div:clamp(2.125rem,10vw,3rem)}}
+/* card surfaces never carry the page's tertiary ink: light takes the scoped #5F5C4C (5.68:1 on --card),
+   dark takes --text2 (7.32:1 on --card) */
+.give-card,.rl-callout,.rl-ex,.rl-place,.faq-item,.event-card,.goal-card,.cal-card,.glb-card.on{--text3:#5F5C4C}
+body.dark .give-card,body.dark .rl-callout,body.dark .rl-ex,body.dark .rl-place,body.dark .faq-item,body.dark .event-card,
+body.dark .goal-card,body.dark .cal-card,body.dark .glb-card.on{--text3:var(--text2)}
+
+/* 2. Titles. Section H2: Cinzel 600 on the H2 range. Utility-page H1 (the build makes a page's first .sect-title its h1):
+      the H1 range, no diamond above it. Division pages open on the title card (3). */
+.sect-title{font-size:var(--fs-h2);line-height:1.3;letter-spacing:.06em}
+h1.sect-title{font-size:var(--fs-h1);line-height:1.15;letter-spacing:.04em;text-wrap:balance}
+.sect-head:has(> h1){margin-bottom:48px}
+.sect-head:has(> h1)::before{display:none}
+@media(max-width:768px){.sect-head:has(> h1){margin-bottom:32px}}
+.sect-sub{font-size:var(--fs-16);line-height:1.6}
+
+/* 3. Division title card: the numeral (data), the H1, the one-line summary, then a 1px rule. Centred like the rest of
+      the site (upgrade 12 owns the grid). */
+.rl-title-card{max-width:1160px;margin:0 auto 32px;padding:8px 0 32px;border-bottom:1px solid var(--border);text-align:center;container-type:inline-size}
+.rl-tc-n{margin:0 0 12px;font-family:var(--mono);font-size:var(--fs-12);font-weight:500;line-height:1.5;letter-spacing:var(--tr-mono);color:var(--text2)}
+/* the range, but never wider than the card: "International" is 8.3em wide, so 11.6cqi keeps it on one line inside
+   International's narrower 820px column and on a 320px phone (30.6px there) */
+.rl-tc-h1{margin:0;font-family:var(--cinzel);font-size:min(var(--fs-h1-div),11.6cqi);font-weight:600;line-height:1.05;letter-spacing:.02em;color:var(--text);text-wrap:balance}
+.rl-tc-sum{max-width:640px;margin:20px auto 0;font-size:var(--fs-sum);font-weight:300;line-height:1.5;color:var(--text-dim);text-wrap:balance}
+.rl-tc-body{max-width:640px;margin:0 auto 32px;text-align:center;font-size:var(--fs-16);line-height:1.6;color:var(--text2);text-wrap:pretty}
+@media(max-width:768px){.rl-title-card{padding-bottom:24px;margin-bottom:24px}.rl-tc-body{margin-bottom:24px}}
+/* International: before Inter arrives the paragraph under the card holds Inter's line count (1.6em lines), so the map
+   below does not move when the font swaps in (block H's rule for the old sub-line, re-measured in Chrome 4 Dec 2026
+   at every width 300-1500px: 3 lines from 498px, 4 at 399-497, 5 at 328-398, 6 below; the summary 2 lines below 342) */
+#reach .rl-tc-body{min-height:calc(3 * 1.6em)}
+@media(max-width:497px){#reach .rl-tc-body{min-height:calc(4 * 1.6em)}}
+@media(max-width:398px){#reach .rl-tc-body{min-height:calc(5 * 1.6em)}}
+@media(max-width:341px){#reach .rl-tc-sum{min-height:calc(2 * 1.5em)}}
+@media(max-width:327px){#reach .rl-tc-body{min-height:calc(6 * 1.6em)}}
+
+/* 4. Labels: Inter 600, 12px, uppercase, 0.16em. One style for every section eyebrow, stat and field label, card
+      title, credit label, "go" line and tag (the Mono 700* gap of pack 3.1 goes with the mono labels). */
+.sect-eyebrow,.stat-label,.badge-head,.badge-name,.funds-tag,.filter-clear,.credits-row dt,.map-legend,.map-legend-btn,
+.map-card-link,.ticker-label,.goal-title,.cal-title,.heat-title,.qb .qb-col-head,.qb .qb-crisis-head,.rl-ex-go,.rl-tri-go,
+.rl-imp-k,.rl-tri-k,.rl-init-fact dt,.give-field>span,.skip-link,.rl-tl-tag,.glb-more,.hero-cta,.event-badge{
+  font-family:var(--font);font-size:var(--fs-12);font-weight:600;letter-spacing:var(--tr-label);text-transform:uppercase}
+.sect-eyebrow{color:var(--text2);line-height:1.5}
+.give-btn{font-size:var(--fs-14);font-weight:600;letter-spacing:var(--tr-label)}
+.skip-link{display:inline-flex;align-items:center;min-height:44px;padding-top:0;padding-bottom:0}
+
+/* 5. Data: JetBrains Mono, 12px minimum, 0.12em. Dates, times, figures, coordinates, alert codes, the division
+      numerals. Line heights are pinned where a row's height is load-bearing (the globe list's 89px rows). */
+.stats-asof,.badge-sub,.funds-note,.events-count,.map-node-tag,.glb-pin-tag,.map-node-co,.map-card-co,.cal-dow,.mom-y,
+.mom-n,.heat-month,.cal-detail-day,.qb .qb-when,.rl-imp-src,.rl-tl-when,.rl-place-co,.rl-tri-ix,.glb-spec dt,.glb-spec dd{
+  font-size:var(--fs-12);letter-spacing:var(--tr-mono)}
+.glb-item-kicker,.glb-item-date{font-size:var(--fs-12);line-height:16px;letter-spacing:var(--tr-mono)}
+@media(max-width:430px){.glb-item-kicker,.glb-item-date{letter-spacing:.08em}}
+.glb-item-code{font-size:var(--fs-12);letter-spacing:var(--tr-mono)}
+.glb-item-where{font-size:var(--fs-14);line-height:20.15px}
+.glb-item-name{font-size:var(--fs-16);line-height:21px}
+
+/* 6. Body 16 and secondary 14. Reading text is 16; notes, captions, source lines and credit values are 14. */
+.faq-a,.faq-q,.privacy-page .privacy-body p,.qb .qb-list li,.qb .qb-outro,.qb .qb-note,.qb .qb-lede,.qb .qb-who,.rl-tl-what,
+.rl-step-d,.rl-rules li,.rl-init-fact dd,.rl-callout-p,.rl-fdy-what,.about-copy p,.rl-init-note{font-size:var(--fs-16)}
+.about-copy .about-lead,.rl-init-lead,.rl-why-t{font-size:var(--fs-sum);line-height:1.5}
+.credits-row dd,.footer-status,.give-privacy,.glb-credit,.glb-updated,.glb-card-note,.rl-init-tab,.rl-init-src,.map-card-body,
+.ticker-track,.give-err,.toast,.cal-detail-ev,.goal-foot,.share-btn,.rl-ig-cap,.rl-fdy-link,.rl-callout-sos,.empty-sub{font-size:var(--fs-14)}
+/* card and part titles: 21 (Cinzel); figures 48, 30 on phones */
+.give-card-title,.rl-ex-title,.rl-tri-title,.rl-callout-t,.rl-init-h,.rl-place-name,.glb-card-title{font-size:var(--fs-21)}
+.rl-init-title{font-size:var(--fs-h2)}
+.stat-number,.funds-amount,.rl-tri-fig,.rl-why-n{font-size:var(--fs-48)}
+@media(max-width:768px){.stat-number,.funds-amount,.rl-tri-fig,.rl-why-n{font-size:var(--fs-30)}.rl-callout-t{font-size:var(--fs-21)}}
+
+/* 7. Masthead (900px and up): opaque, a 1px rule at all times, no blur, no shadow, nothing that changes on scroll.
+      The wordmark; the divisions (ink), a divider, About (--text2) and one bordered "Get involved"; the toggle.
+      Each text link is 44px tall (13px block padding on an 18px line). */
+.masthead,.masthead.scrolled,body.dark .masthead.scrolled{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none;
+  border-bottom:1px solid var(--border);box-shadow:none;transition:none}
+.masthead-in{max-width:1240px;gap:24px}
+.mast-brand{display:inline-flex;align-items:center;min-height:44px;font-family:var(--cinzel);font-size:var(--fs-16);font-weight:700;
+  letter-spacing:.12em;color:var(--text);text-decoration:none;white-space:nowrap}
+.mast-nav{display:flex;align-items:center;gap:24px;margin-left:auto}
+.mast-list{list-style:none;margin:0;padding:0;display:flex;align-items:center;gap:28px}
+.mast-nav a{display:block;padding:13px 0;font-family:var(--font);font-size:var(--fs-12);font-weight:500;line-height:18px;
+  letter-spacing:var(--tr-nav);text-transform:uppercase;color:var(--text);text-decoration:none;white-space:nowrap;
+  text-decoration-thickness:1px;text-underline-offset:6px}
+.mast-nav .mast-about a{color:var(--text2)}
+.mast-nav a:hover{color:var(--text);text-decoration-line:underline;text-decoration-color:var(--text2)}
+.mast-nav a[aria-current="page"]{color:var(--text);text-decoration-line:underline;text-decoration-color:var(--text)}
+.mast-sep{flex:none;width:1px;height:16px;background:var(--border)}
+.mast-nav a.mast-join{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--text2);border-radius:4px;
+  background:transparent;color:var(--text);text-decoration:none;transition:none}
+.mast-nav a.mast-join:hover{background:var(--hover-bg);border-color:var(--text);text-decoration-line:none}
+.mast-end{gap:0}
+.theme-toggle{width:44px;height:44px}
+@media(prefers-reduced-motion:no-preference){.mast-nav a.mast-join{transition:background-color .2s var(--rl-ease),border-color .2s var(--rl-ease)}}
+@media(max-width:1099px){.mast-list{gap:20px}.mast-nav{gap:18px}.masthead-in{gap:16px}}
+@media(min-width:900px) and (max-width:979px){.mast-nav .mast-about{display:none}}
+@media(max-width:899px){.mast-nav{display:none}}
+
+/* 8. Phone bar (below 900px): a full-width solid strip on the bottom edge, 1px top rule, no radius, shadow or blur,
+      on screen from the first screen. Five items, each at least 44 x 44; the current page in ink with a 2px ink bar
+      on its top edge. The page, the scroll padding and the toasts clear it. */
+.rl-bar{display:none}
+@media(max-width:899px){
+  :root{--rl-bar-h:60px}
+  .rl-bar{display:block;position:fixed;left:0;right:0;bottom:0;z-index:950;background:var(--bg);border-top:1px solid var(--border);
+    padding:0 4px env(safe-area-inset-bottom,0px)}
+  .rl-bar-list{list-style:none;margin:0 auto;padding:0;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);
+    max-width:640px;height:var(--rl-bar-h)}
+  .rl-bar-list>li{display:flex;min-width:0}
+  .rl-bar a,.rl-bar-menu{flex:1;min-width:0;min-height:44px;display:flex;align-items:center;justify-content:center;margin:0;padding:4px 2px;
+    background:none;border:0;border-top:2px solid transparent;border-radius:0;font-family:var(--font);font-size:var(--fs-12);font-weight:500;
+    line-height:15px;letter-spacing:0;color:var(--text2);text-align:center;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .rl-bar a span,.rl-bar-menu span{display:block;max-width:100%;text-wrap:balance;hyphens:manual}
+  .rl-bar a[aria-current="page"]{color:var(--text);border-top-color:var(--text)}
+  .rl-bar a:active,.rl-bar-menu:active{background:var(--hover-bg)}
+  html:not(.js) .rl-bar-menu-li{display:none}
+  body{padding-bottom:calc(var(--rl-bar-h) + env(safe-area-inset-bottom,0px))}
+  body .footer{padding-bottom:32px}
+  html{scroll-padding-bottom:calc(var(--rl-bar-h) + 12px + env(safe-area-inset-bottom,0px))}
+  body .toast-wrap{bottom:calc(var(--rl-bar-h) + 12px + env(safe-area-inset-bottom,0px))}
+  .back-top{display:none}
+}
+@media(prefers-reduced-motion:no-preference){.rl-bar a,.rl-bar-menu{transition:color .2s var(--rl-ease),background-color .2s var(--rl-ease)}}
+/* zoom (400%) and short landscape screens: neither bar stays pinned, so neither covers the page */
+@media(max-height:520px){.masthead,.rl-bar{position:static}body{padding-bottom:0}}
+@media(forced-colors:active){
+  .mast-nav a[aria-current="page"],.rl-bar a[aria-current="page"],.rl-menu-list a[aria-current="page"]{outline:1px solid CanvasText;outline-offset:2px}
+  .rl-bar{border-top:1px solid CanvasText}
+}
+
+/* 9. Menu dialog: full screen on --bg. Every page large (Cinzel 30), the policies as labels, then the crisis numbers.
+      Opacity and a 12px rise only, 0.25s house easing; under reduced motion a 0.15s fade. Closed it is display:none
+      (the dialog's own default); the page behind does not scroll. */
+.rl-menu{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;
+  background:var(--bg);color:var(--text);overflow-y:auto;overscroll-behavior:contain;opacity:0;transform:translateY(12px)}
+.rl-menu::backdrop{background:var(--bg)}
+.rl-menu.is-open{opacity:1;transform:none}
+@media(prefers-reduced-motion:no-preference){.rl-menu{transition:opacity .25s var(--rl-ease),transform .25s var(--rl-ease)}}
+@media(prefers-reduced-motion:reduce){.rl-menu{transform:none;transition:opacity .15s linear}}
+html.rl-menu-lock{overflow:hidden}
+.rl-menu-in{min-height:100%;max-width:640px;margin:0 auto;padding:0 20px calc(24px + env(safe-area-inset-bottom,0px));
+  display:flex;flex-direction:column;gap:24px}
+.rl-menu-top{display:flex;align-items:center;justify-content:space-between;min-height:var(--rl-mast-h);border-bottom:1px solid var(--border)}
+.rl-menu-title{margin:0;font-size:var(--fs-12);font-weight:600;letter-spacing:var(--tr-label);text-transform:uppercase;color:var(--text2)}
+.rl-menu-close{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;margin-right:-4px;
+  background:transparent;border:1px solid var(--border);border-radius:50%;color:var(--text);cursor:pointer}
+.rl-menu-close:hover{background:var(--hover-bg);border-color:var(--text2)}
+.rl-menu-list{list-style:none;margin:0;padding:0}
+.rl-menu-list a{display:flex;align-items:center;min-height:56px;padding:6px 0;border-bottom:1px solid var(--border);font-family:var(--cinzel);
+  font-size:var(--fs-30);font-weight:600;line-height:1.3;letter-spacing:.04em;color:var(--text);text-decoration:none;
+  text-decoration-thickness:1px;text-underline-offset:8px}
+.rl-menu-list a[aria-current="page"]{text-decoration-line:underline}
+.rl-menu-small{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:0 24px}
+.rl-menu-small a{display:inline-flex;align-items:center;min-height:44px;font-size:var(--fs-12);font-weight:600;letter-spacing:var(--tr-label);
+  text-transform:uppercase;color:var(--text2);text-decoration:none}
+.rl-menu-small a[aria-current="page"]{color:var(--text);text-decoration-line:underline;text-decoration-thickness:1px;text-underline-offset:6px}
+.rl-menu-help{margin:auto 0 0;padding-top:16px;border-top:1px solid var(--border)}
+.rl-menu-help a{display:inline-flex;align-items:center;min-height:44px;font-size:var(--fs-16);font-weight:600;line-height:1.4;color:var(--text);
+  text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+@media(max-height:560px){.rl-menu-list a{min-height:44px;font-size:var(--fs-21)}}
+
+/* 10. Footer: the wordmark, the credit rows (label / value), the page links and the status line. On phones each
+       credit row stacks (label over value), so the address never runs past the edge. */
+.footer-org{margin-bottom:28px;font-family:var(--cinzel);font-size:var(--fs-21);font-weight:700;letter-spacing:.12em;text-transform:none;color:var(--text)}
+.credits{gap:12px}
+.credits-row dt{color:var(--text2);line-height:1.6}
+.credits-row dd{line-height:1.6;color:var(--text-dim);overflow-wrap:anywhere}
+/* credit links: an ink underline like every other text link (was a bottom border), 44px tall on touch screens */
+.credits-row dd a,.credits-row dd a:hover{color:var(--text);border-bottom:0;text-decoration-line:underline;text-decoration-thickness:1px;
+  text-underline-offset:3px;text-decoration-color:var(--text2)}
+.credits-row dd a:hover{text-decoration-color:var(--text)}
+@media(hover:none){.credits-row dd a{display:inline-flex;align-items:center;min-height:44px}}
+.footer-status{font-size:var(--fs-14)}
+@media(max-width:560px){.credits-row{grid-template-columns:minmax(0,1fr);row-gap:2px}.credits-row dt,.credits-row dd{text-align:center}}
+
+@media print{.rl-bar,.rl-menu{display:none!important}body{padding-bottom:0}}
+
+/* ── block A+2: content (A+ rebuild, 4 Dec 2026; design pack 12.3.5). Upgrade 1: the crisis rows and real headings;
+   upgrade 2: the Home first screen; upgrade 4: honest labels (the Instagram strip, The Foundry's pillars, About's
+   numbers). Appended after block A+1; the scale, label and data styles are A+1's tokens. Pure mono, borders not
+   shadows, 44px touch targets, nothing hidden or moved by script above the fold. ── */
+
+/* 1. Home first screen: headline, who line, lede, call to action, then Next up and the divisions side by side
+      (one column below 1024px), then the numbers line. All at full opacity from the HTML. */
+.rl-home{margin-bottom:var(--gap-major)}
+.container:has(> main > .rl-home:first-child){padding-top:32px}   /* Home: the first screen starts 32px under the masthead (60 elsewhere) */
+.rl-home .hero-h1{font-size:clamp(2.5rem,4.2vw,var(--fs-80));line-height:1.05;letter-spacing:.02em}
+.rl-home-who{max-width:640px;margin:16px auto 0;font-size:var(--fs-21);font-weight:400;line-height:1.45;color:var(--text);text-wrap:balance}
+.rl-home .overview{margin-top:16px}
+.rl-home .overview p:first-child{font-size:var(--fs-16);line-height:1.6}
+.rl-home .overview p:last-child{max-width:660px;margin-top:8px;font-size:var(--fs-16);line-height:1.6;color:var(--text2)}
+.rl-home .overview p:last-child::before{display:none}
+.rl-home .hero-cta{margin-top:24px;min-height:44px}
+.rl-first{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;max-width:1160px;margin:32px auto 0;text-align:left}
+.rl-first-h{margin:0 0 12px;font-family:var(--font);font-size:var(--fs-12);font-weight:600;line-height:1.5;letter-spacing:var(--tr-label);
+  text-transform:uppercase;color:var(--text2)}
+.rl-rows{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.rl-row{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:'k go' 't go';align-items:center;column-gap:16px;row-gap:2px;
+  min-height:56px;padding:10px 16px;border:1px solid var(--border);border-radius:4px;color:var(--text);text-decoration:none;
+  -webkit-tap-highlight-color:transparent}
+.rl-row:hover{background:var(--hover-bg);border-color:var(--text2)}
+.rl-row-k{grid-area:k;font-size:var(--fs-12);font-weight:600;line-height:1.5;letter-spacing:var(--tr-label);text-transform:uppercase;color:var(--text2)}
+.rl-row-k time{font-family:var(--mono);font-weight:500;letter-spacing:var(--tr-mono);text-transform:none;color:var(--text)}
+.rl-row-t{grid-area:t;font-size:var(--fs-14);line-height:1.5;color:var(--text-dim);text-wrap:pretty}
+.rl-row-title{grid-area:k;margin:0;font-family:var(--cinzel);font-size:var(--fs-21);font-weight:600;line-height:1.3;letter-spacing:.04em;color:var(--text)}
+.rl-row-go{grid-area:go;font-size:var(--fs-12);font-weight:600;letter-spacing:var(--tr-label);text-transform:uppercase;color:var(--text);white-space:nowrap}
+@media(prefers-reduced-motion:no-preference){.rl-row{transition:background-color .2s var(--rl-ease),border-color .2s var(--rl-ease)}}
+.rl-nums{max-width:1160px;margin:20px auto 0;padding-top:16px;border-top:1px solid var(--border)}
+.rl-nums-line{font-size:var(--fs-16);line-height:1.6;color:var(--text);text-wrap:balance}
+.rl-nums-line data{font-weight:600;font-variant-numeric:lining-nums}
+.rl-nums-note{max-width:720px;margin:4px auto 0;font-size:var(--fs-14);line-height:1.6;color:var(--text2);text-wrap:pretty}
+.rl-nums-note a{color:var(--text);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;white-space:nowrap}
+@media(max-width:1023px){.rl-first{grid-template-columns:minmax(0,1fr);gap:24px;max-width:640px}.rl-nums{max-width:640px}}
+@media(max-width:768px){
+  .rl-home .hero-h1{font-size:clamp(2.125rem,10vw,3rem)}
+  .rl-home-who{margin-top:16px;font-size:var(--fs-16)}
+  .rl-home .overview{padding:0}
+  .rl-home .overview p:first-child,.rl-home .overview p:last-child{font-size:var(--fs-14)}
+  .rl-first{margin-top:32px}
+  .rl-row{padding:12px}
+}
+@media(hover:none){.rl-nums-note a{display:inline-flex;align-items:center;min-height:44px}}
+.rl-row-k time,.rl-nums-line .rl-tl-nw{white-space:nowrap}
+/* phones: a row's words-and-arrow "go" line moves under its text, so the text keeps the full width */
+@media(max-width:560px){
+  .rl-row:not(.rl-row-div){grid-template-columns:minmax(0,1fr);grid-template-areas:'k' 't' 'go'}
+  .rl-row:not(.rl-row-div) .rl-row-go{margin-top:6px}
+}
+
+/* 2. Quiet Battles: each crisis service is one link, the whole row, at least 64px tall and the card's full width
+      (the list runs to the card's edges; the row keeps the card's inset as its own padding). Name and hours on the
+      left, the number on the right; on phones the number goes under the name. Hours: Inter 14, sentence case. */
+.qb .qb-crisis-head,.qb .qb-col-head{line-height:1.5}
+.qb .qb-crisis-head{margin:0 0 12px}
+.qb .qb-lines{margin:0 -26px}
+.qb .qb-line{display:block;padding:0;border-top:1px solid var(--border)}
+.qb .qb-row{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:'who num' 'when when';align-items:baseline;
+  gap:4px 18px;min-height:64px;padding:14px 26px;color:var(--text);text-decoration:none;-webkit-tap-highlight-color:transparent}
+.qb .qb-row:hover{background:var(--hover-bg)}
+.qb .qb-row:hover .qb-num{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.qb .qb-row:focus-visible{outline-offset:-2px}
+.qb .qb-who{grid-area:who;font-size:var(--fs-16);font-weight:600;line-height:1.4}
+.qb .qb-num{grid-area:num;border-bottom:0;text-align:right;font-size:clamp(1.125rem,2.4vw,var(--fs-21))}
+.qb .qb-when{grid-area:when;font-family:var(--font);font-size:var(--fs-14);font-weight:400;line-height:1.5;letter-spacing:0;
+  text-transform:none;color:var(--qb-muted)}
+@media(prefers-reduced-motion:no-preference){.qb .qb-row{transition:background-color .2s var(--rl-ease)}}
+@media(max-width:600px){
+  .qb .qb-lines{margin:0 -18px}
+  .qb .qb-row{grid-template-columns:minmax(0,1fr);grid-template-areas:'who' 'num' 'when';gap:2px;padding:14px 18px}
+  .qb .qb-num{text-align:left}
+}
+@media print{.qb .qb-lines{margin:0}.qb .qb-row{padding:10px 0}}
+
+/* 3. Policy pages: each section's lead-in is a real h2, set as the bold lead-in it was (Inter 600 16, ink) */
+.privacy-page .privacy-body .pol-h{margin:28px 0 6px;font-family:var(--font);font-size:var(--fs-16);font-weight:600;line-height:1.4;
+  letter-spacing:0;text-transform:none;color:var(--text)}
+.privacy-page .privacy-body > .pol-h:first-child{margin-top:8px}
+
+/* 4. International: the places are h3s now (same look) */
+h3.rl-place-name{margin:0}
+/* the map legend's place buttons: 44px tall */
+.map-legend-btn{display:inline-flex;align-items:center;min-height:44px;padding-top:0;padding-bottom:0}
+
+/* 5. Forms: Send is 44px tall on every device (was touch screens only) */
+.give-btn{min-height:44px}
+
+/* 6. Footer: the "Need help now" label in ink, not grey */
+.credits-row.credits-help dt{color:var(--text)}
+
+/* 7. The Foundry's pillars: the real words, large, in Cinzel (no abbreviations); the offer link under them */
+.rl-tri-word{margin:0;font-family:var(--cinzel);font-size:var(--fs-30);font-weight:600;line-height:1.2;letter-spacing:.04em;color:var(--text)}
+.rl-fdy-pillars .sect-sub{max-width:640px;margin-left:auto;margin-right:auto;color:var(--text2);text-wrap:balance}
+.rl-fdy-offer{margin-top:24px;text-align:center}
+@media(max-width:768px){.rl-tri-word{font-size:var(--fs-21)}}
+
+/* 8. About: the one-line "how we count" note under the figures */
+.stats-howto{max-width:640px;margin:20px auto 0;font-size:var(--fs-14);line-height:1.6;color:var(--text2);text-align:center;text-wrap:pretty}
+.stats-howto + .stats-asof{margin-top:8px}
+
+/* 9. "From our Instagram": nothing over the artwork. The image in a 1px-bordered frame, grayscale only (no sepia, no
+      colour on hover); the Instagram mark and the caption on a line under it. */
+.rl-ig-card,.rl-ig-card:hover{aspect-ratio:auto;display:flex;flex-direction:column;gap:10px;overflow:visible;background:none;border:0;
+  border-radius:0;transform:none;color:var(--text)}
+.rl-ig-frame{display:block;aspect-ratio:3/4;overflow:hidden;border:1px solid var(--border);border-radius:8px;background:var(--card)}
+.rl-ig-card:hover .rl-ig-frame,.rl-ig-card:focus-visible .rl-ig-frame{border-color:var(--text2)}
+.rl-ig-card img,.rl-ig-card:hover img,.rl-ig-card:focus-visible img{filter:grayscale(1);transform:none}
+body.dark .rl-ig-card img,body.dark .rl-ig-card:hover img,body.dark .rl-ig-card:focus-visible img{filter:grayscale(1) brightness(.9)}
+.rl-ig-meta{display:flex;align-items:flex-start;gap:8px;text-align:left}
+.rl-ig-badge,.rl-ig-card .rl-ig-badge{position:static;flex:none;width:20px;height:20px;margin-top:1px;padding:0;border-radius:0;background:none;color:var(--text2)}
+.rl-ig-cap{color:var(--text2);font-size:var(--fs-14);line-height:1.5;-webkit-line-clamp:2}
+.rl-ig-skel{border-radius:8px}
+@media(prefers-reduced-motion:no-preference){.rl-ig-frame{transition:border-color .2s var(--rl-ease)}}
+
+/* ── block A+3: journeys (A+ rebuild, 4 Dec 2026; design pack 12.3.6). Upgrade 3: Events always shows something (Next
+   up and Past from _src/timeline.json; the database list's loading and empty states are one ruled line). Upgrade 11:
+   Get Involved keeps the visitor's context and says what happens next. Upgrade 9: International without the military
+   styling or the endless motion, and the division pager. Appended after block A+2; every value is in the pack first.
+   Pure mono tokens, borders not shadows, radius 4 on every new bordered row, no new colour. ── */
+
+/* 1. The bordered action (Events Next up, International's "now" links): the label style in a 44px bordered box */
+.rl-act{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--border);border-radius:4px;
+  font-family:var(--font);font-size:var(--fs-12);font-weight:600;letter-spacing:var(--tr-label);text-transform:uppercase;
+  color:var(--text);text-decoration:none;-webkit-tap-highlight-color:transparent}
+.rl-act:hover{background:var(--hover-bg);border-color:var(--text2)}
+.rl-act:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+@media(prefers-reduced-motion:no-preference){.rl-act{transition:background-color .2s var(--rl-ease),border-color .2s var(--rl-ease)}}
+
+/* 2. Events (upgrade 3): Next up, the database list, Past, all in one 760px column, text left */
+.rl-ev-k{margin:0 0 12px;font-family:var(--font);font-size:var(--fs-12);font-weight:600;line-height:1.5;letter-spacing:var(--tr-label);
+  text-transform:uppercase;color:var(--text2)}
+.rl-ev-next,.rl-ev-past,.rl-ev .events-grid{max-width:760px;margin:0 auto 48px;text-align:left}
+.rl-ev-next{padding:24px;border:1px solid var(--border);border-radius:4px}
+.rl-ev-when{margin:0 0 8px;font-family:var(--mono);font-size:var(--fs-14);font-weight:500;line-height:1.5;color:var(--text)}
+.rl-ev-title{margin:0 0 8px;font-family:var(--cinzel);font-size:var(--fs-21);font-weight:600;line-height:1.3;letter-spacing:.02em;color:var(--text)}
+.rl-ev-text{margin:0;font-size:var(--fs-16);line-height:1.6;color:var(--text-dim);text-wrap:pretty}
+.rl-ev-text a,.rl-ev .empty-sub a{color:var(--text);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.rl-ev-where{margin:4px 0 0;font-size:var(--fs-14);line-height:1.6;color:var(--text2)}
+.rl-ev-go{margin-top:16px}
+/* the database list: loading and empty are one ruled line each, the same height (no skeleton, no 262/285px room) */
+.rl-ev .events-grid.is-loading{min-height:0}
+.rl-ev .events-grid>.loading,.rl-ev .events-grid>.empty{grid-column:1/-1;display:flex;align-items:center;min-height:48px;margin:0;padding:12px 0;
+  border-top:1px solid var(--border);border-bottom:1px solid var(--border);text-align:left;font-size:var(--fs-14);line-height:1.6;color:var(--text2)}
+.rl-ev .events-grid>.empty .empty-sub{margin:0;font-size:var(--fs-14);line-height:1.6;color:var(--text2)}
+.rl-ev-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--border)}
+.rl-ev-row{display:grid;grid-template-columns:200px minmax(0,1fr);column-gap:24px;margin:0;padding:16px 0;border-bottom:1px solid var(--border)}
+.rl-ev-date{margin:0;font-family:var(--mono);font-size:var(--fs-14);font-weight:500;line-height:1.6;color:var(--text2);font-variant-numeric:tabular-nums}
+.rl-ev-what{margin:0;font-size:var(--fs-16);line-height:1.6;color:var(--text-dim);text-wrap:pretty}
+@media(max-width:768px){.rl-ev-next{padding:16px}.rl-ev-next,.rl-ev-past,.rl-ev .events-grid{margin-bottom:32px}}
+@media(max-width:560px){.rl-ev-row{display:block}.rl-ev-date{margin-bottom:4px}}
+/* the goal: a solid ink fill, no shine strip; "Every event lifts this bar" only while the list has rows */
+.goal-fill{background:var(--text)}
+.goal-fill::after{content:none;animation:none}
+#momentum.mom-empty .goal-foot>span:first-child{display:none}
+#momentum.mom-empty .goal-foot{justify-content:flex-end}
+
+/* 3. Get Involved (upgrade 11) */
+.rl-vol{max-width:760px;margin:0 auto 32px;text-align:left}
+.rl-vol-list{margin:0;border-top:1px solid var(--border)}
+.rl-vol-row{display:grid;grid-template-columns:200px minmax(0,1fr);column-gap:24px;padding:12px 0;border-bottom:1px solid var(--border)}
+.rl-vol-row dt{font-size:var(--fs-12);font-weight:600;line-height:1.6;letter-spacing:var(--tr-label);text-transform:uppercase;color:var(--text2);padding-top:2px}
+.rl-vol-row dd{margin:0;font-size:var(--fs-16);line-height:1.6;color:var(--text)}
+@media(max-width:560px){.rl-vol-row{display:block}.rl-vol-row dt{margin-bottom:2px}}
+.give-ctx-note{margin:0;font-size:var(--fs-14);line-height:1.6;color:var(--text2)}
+.give-choices{margin:0;padding:0;border:0;min-width:0;display:flex;flex-direction:column;gap:8px}
+.give-choices legend{padding:0;margin-bottom:6px;font-family:var(--font);font-size:var(--fs-12);font-weight:600;letter-spacing:var(--tr-label);
+  text-transform:uppercase;color:var(--text2)}
+.give-choice{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 12px;border:1px solid var(--border);border-radius:4px;
+  font-size:var(--fs-16);line-height:1.4;color:var(--text);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.give-choice input{flex:none;width:24px;height:24px;margin:0;accent-color:var(--text);cursor:pointer}
+.give-choice span{padding:10px 0}
+.give-choice:hover{background:var(--hover-bg)}
+.give-choice:has(input:checked){border-color:var(--text)}
+.give-choice:has(input:focus-visible){outline:2px solid var(--text);outline-offset:2px}
+.give-choice input:focus-visible{outline:none}
+.give-next{margin:0;font-size:var(--fs-14);line-height:1.5;color:var(--text2);text-align:center}
+.give-done{margin:4px 0 0;padding:16px;border:1px solid var(--text);border-radius:4px;font-size:var(--fs-16);line-height:1.6;color:var(--text);text-align:left}
+.give-done:empty{display:none}
+.give-done:focus{outline:none}
+.give-done:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+@media(forced-colors:active){.give-choice:has(input:checked){border-color:Highlight}}
+.faq-section .sect-sub a{color:var(--text);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+
+/* 4. International (upgrade 9). Plain dot markers: the ring shows on hover, focus or an open card only; once, as the
+      map comes into view (.map-in), the arcs flow three times and each marker sends out one ring three times; nothing
+      loops. Reduced motion: none (the .map-pre classes are never added). */
+.map-arc{animation:none}
+.map-node-mark::after{opacity:0;animation:none}
+.map-node:hover .map-node-mark::after,.map-node:focus-visible .map-node-mark::after,
+.map-node[aria-expanded="true"] .map-node-mark::after{opacity:1}
+@keyframes rl-map-ping{from{opacity:.55;transform:scale(1)}to{opacity:0;transform:scale(2)}}
+@media(prefers-reduced-motion:no-preference){
+  .map-pre.map-in .map-arc{animation:mapArcFlow 1.6s linear 3}
+  .map-pre.map-in .map-node-mark::after{animation:rl-map-ping 1.6s cubic-bezier(.22,1,.36,1) 1.2s 3}
+  .map-pre.map-in .map-node:hover .map-node-mark::after,.map-pre.map-in .map-node:focus-visible .map-node-mark::after,
+  .map-pre.map-in .map-node[aria-expanded="true"] .map-node-mark::after{animation:none}
+}
+.rl-place-mark::after{content:none}
+@media(min-width:561px) and (max-width:768px){.rl-place{grid-template-areas:'name text'}}
+.rl-now{max-width:640px;margin:48px auto 0;padding-top:24px;border-top:1px solid var(--border)}
+.rl-now-p{margin:0 0 16px;font-size:var(--fs-16);line-height:1.6;color:var(--text)}
+.rl-now-links{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:0}
+/* the alerts globe: the Red pulse runs two cycles at most (the 5s spin cap stops it sooner, .glb-calm) */
+.glb-red .glb-pin-dot::before{animation-iteration-count:2}
+/* no alerts: the head plus one ruled line (status + credit); no globe, strip, list or card */
+.rl-globe.glb-quiet .glb-wrap{display:block;max-width:760px;margin:0 auto}
+.rl-globe.glb-quiet .glb-stage,.rl-globe.glb-quiet .glb-bar,.rl-globe.glb-quiet .glb-list,.rl-globe.glb-quiet .glb-more,
+.rl-globe.glb-quiet .glb-card{display:none}
+.rl-globe.glb-quiet .glb-side{max-width:none;gap:4px;padding:16px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);text-align:left}
+.rl-globe.glb-quiet .glb-status{min-height:0;padding:0;border:0;display:block;font-size:var(--fs-14);color:var(--text2)}
+.rl-globe.glb-quiet .glb-status>span{max-width:none}
+.rl-globe.glb-quiet .glb-credit{color:var(--text2)}
+
+/* 5. The division pager: full-width bordered rows at the end of the three division pages */
+.rl-pager{display:flex;flex-direction:column;max-width:760px;margin:var(--gap-major) auto 0;text-align:left}
+.rl-pager-a{display:flex;align-items:center;gap:16px;min-height:64px;padding:16px 20px;border:1px solid var(--border);border-radius:4px;
+  color:var(--text);text-decoration:none;-webkit-tap-highlight-color:transparent}
+.rl-pager-a+.rl-pager-a{margin-top:-1px}
+.rl-pager-prev+.rl-pager-next{border-top-left-radius:0;border-top-right-radius:0}
+.rl-pager-prev:has(+.rl-pager-next){border-bottom-left-radius:0;border-bottom-right-radius:0}
+.rl-pager-a:hover{position:relative;background:var(--hover-bg);border-color:var(--text2)}
+.rl-pager-a:focus-visible{position:relative;outline:2px solid var(--text);outline-offset:2px}
+.rl-pager-in{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.rl-pager-next .rl-pager-in{text-align:right}
+.rl-pager-k{font-size:var(--fs-12);font-weight:600;line-height:1.5;letter-spacing:var(--tr-label);text-transform:uppercase;color:var(--text2)}
+.rl-pager-t{font-family:var(--cinzel);font-size:var(--fs-21);font-weight:600;line-height:1.3;letter-spacing:.02em}
+.rl-pager-ar{flex:none;font-size:var(--fs-21);line-height:1}
+@media(prefers-reduced-motion:no-preference){.rl-pager-a{transition:background-color .2s var(--rl-ease),border-color .2s var(--rl-ease)}}
+
+/* ── block A+4: polish (A+ rebuild, 4 Dec 2026; design pack 12.3.7). Upgrade 12: the editorial grid, one card, one
+   primary button and one text link, three radius tokens, the footer; upgrade 10's CSS side (the progress bar on a
+   scroll timeline). Appended after block A+3, so on equal specificity these rules win. Pure mono tokens, borders not
+   shadows, no new colour. ── */
+
+/* 1. Tokens */
+:root{--ed-gap:32px;--ed-x:calc((100% + var(--ed-gap)) / 3);--r-input:4px;--r-card:8px;--r-pill:999px;--measure:64ch}
+
+/* 2. Controls never fall back to the browser's font (the map's place buttons and the theme toggle were Arial) */
+button,input,select,textarea{font:inherit;letter-spacing:inherit}
+
+/* 3. Left-aligned at every width: heads, title rows, text blocks, figures. Centring stays in the Home hero only. */
+.sect-head,.sect-head:has(> h1){text-align:left;margin-bottom:24px}
+.sect-head::before{display:none}
+.sect-sub{max-width:var(--measure);margin-left:0;margin-right:0}
+.rl-title-card{text-align:left;margin-left:0;margin-right:0}
+.rl-tc-sum,.rl-tc-body{margin-left:0;margin-right:0;text-align:left}
+.sect-head:has(> h1),.events-header{padding-bottom:32px;border-bottom:1px solid var(--border);margin-bottom:48px}
+.events-header .sect-head{padding-bottom:0;border-bottom:0;margin-bottom:0}
+@media(max-width:768px){.sect-head:has(> h1),.events-header{padding-bottom:24px;margin-bottom:32px}.events-header .sect-head{margin-bottom:0}}
+.about-copy,.qb .qb-lede,.qb .qb-note,.qb .qb-outro,.stats-howto,.rl-init-head,.rl-callout,.rl-now,.rl-tl-list,.funds-ledger,
+.rl-vol,.give-grid,.rl-ev-next,.rl-ev-past,.rl-ev .events-grid,.ledger-grid,.rl-pager,.qb .qb-scope,.qb .qb-crisis,.rl-init-list,
+.rl-tri,.stats-section,.faq-section,.give-section,.rl-ig,.rl-globe,.rl-globe.glb-quiet .glb-wrap,.map-section{margin-left:0;margin-right:0}
+.about-copy,.about-copy p,.qb .qb-lede,.qb .qb-note,.qb .qb-outro,.stats-howto,.stats-asof,.badge-head,.funds-ledger,.rl-init-head,
+.rl-init-fact,.rl-init-act,.rl-tri-in,.rl-fdy-offer,.rl-callout,.give-next,.give-privacy,.map-section,.stat-card,.footer,
+.footer-status,.give-section,.faq-section{text-align:left}
+.about-copy,.qb .qb-lede,.qb .qb-note,.qb .qb-outro,.stats-howto,.rl-init-head,.privacy-body,.give-next,.give-privacy{max-width:var(--measure)}
+.about-links,.rl-now-links,.admin-actions{justify-content:flex-start}
+.admin-actions{margin-left:0;margin-right:0}
+.admin-actions .give-btn{min-height:48px;padding:0 24px;line-height:1.25}
+.rl-init-act,.rl-tri-in,.rl-init-fact{align-items:flex-start}
+.funds-ledger{padding:0}
+.qb .qb-lede,.qb .qb-scope,.qb .qb-note,.qb .qb-outro{padding-left:0;padding-right:0}
+.stat-card{padding-left:20px;padding-right:20px}
+.stat-card:first-child{padding-left:0}
+@media(max-width:768px){.stat-card{padding-left:12px;padding-right:8px}.stat-card:first-child{padding-left:0}}
+.funds-ledger .funds-tag{margin-left:0}
+.map-section{max-width:none;padding-left:0;padding-right:0}
+.rl-give-init{text-align:left;max-width:var(--measure)}
+/* a page's title row never sits on a band: Events' band starts under its head's rule */
+.ch-band.rl-ev{padding-top:0}
+.ch-band.rl-ev::before{display:none}
+/* the policy body directly under a title row: one rule, the row's */
+.sect-head:has(> h1) ~ .privacy-body{border-top:0;padding-top:0}
+.map-section::before{display:none}
+.rl-globe,.rl-ig,.faq-section,.give-section{max-width:none;padding-left:0;padding-right:0}
+
+/* 4. The editorial grid (1024 px and up): a section's head hangs in columns 1-4 (floated), everything after it starts at
+      column 5 (--ed-x), text stops at 64ch, wide components run to column 12. Page title rows (an H1 head, the division
+      title cards, Events' head) are full width; their body starts at column 5 too. */
+@media(min-width:1024px){
+  .chapter:has(> .sect-head),.faq-section:has(> .sect-head),.give-section:has(> .sect-head),.rl-ev{display:flow-root}
+  .sect-head:not(:has(> h1)){float:left;width:calc(var(--ed-x) - var(--ed-gap));margin:0;padding-right:16px}
+  .sect-head ~ *,.events-header ~ *,.rl-fdy > .rl-title-card ~ *,.map-section > .rl-places,.map-section > .rl-now,
+  .map-section > .rl-tc-body{margin-left:var(--ed-x)!important;margin-right:0!important}
+  .sect-head ~ .rl-places{margin-top:0}
+  /* Quiet Battles: the introduction in columns 1-6, the crisis panel in 7-12 beside it, the outro under both */
+  .qb{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--ed-gap);align-items:start}
+  .qb > *{grid-column:1/-1}
+  .qb > .qb-intro{grid-column:1/7}
+  .qb > .qb-crisis{grid-column:7/13;margin-top:0}
+  .qb > .qb-outro{grid-column:1/7}
+  .qb .qb-scope{margin-top:32px}
+  /* The Standard (no head of its own) and the division pager start at column 5 like every body */
+  .rl-fdy-std > .rl-callout,.rl-pager{margin-left:var(--ed-x)!important;margin-right:0!important}
+  .rl-pager{max-width:none}
+  .nf-links{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:1023px){
+  .sect-head:not(:has(> h1)){margin-bottom:24px}
+}
+
+/* 5. One card: a 1px --border box, no fill, radius 8, no shadow. The crisis panel is the one filled card. */
+.give-card,.rl-callout,.rl-ex,.faq-item,.goal-card,.cal-card,.event-card,.rl-ev-next,.rl-row,.glb-card,.upload-section,
+.manage-section{border-radius:var(--r-card);background:transparent;box-shadow:none}
+.give-card,.rl-callout,.rl-ex,.faq-item,.goal-card,.cal-card,.event-card,.rl-ev-next{border:1px solid var(--border)}
+body.dark .give-card,body.dark .rl-callout,body.dark .rl-ex,body.dark .faq-item,body.dark .goal-card,body.dark .cal-card,
+body.dark .event-card{box-shadow:none;background:transparent}
+.event-card:hover,.rl-ex:hover,.rl-ex:focus-visible{transform:none;box-shadow:none;border-color:var(--text2)}
+.event-card::before,.event-card::after{content:none}
+.qb .qb-crisis{border-radius:var(--r-card);background:var(--card)}
+.rl-place{background:transparent}
+.rl-place:first-child{border-radius:var(--r-card) 0 0 var(--r-card)}
+.rl-place:last-child{border-radius:0 var(--r-card) var(--r-card) 0}
+.rl-place:only-child{border-radius:var(--r-card)}
+@media(max-width:768px){
+  .rl-place:first-child{border-radius:var(--r-card) var(--r-card) 0 0}
+  .rl-place:last-child{border-radius:0 0 var(--r-card) var(--r-card)}
+  .rl-place:only-child{border-radius:var(--r-card)}
+  .qb .qb-crisis{border-radius:var(--r-card)}
+}
+.rl-pager-a{border-radius:var(--r-card)}
+.rl-pager-prev+.rl-pager-next{border-top-left-radius:0;border-top-right-radius:0}
+.rl-pager-prev:has(+.rl-pager-next){border-bottom-left-radius:0;border-bottom-right-radius:0}
+.rl-ig-frame,.rl-ig-skel{border-radius:var(--r-card)}
+.give-field input,.give-field textarea,.give-choice{border-radius:var(--r-input)}
+.give-field input,.give-field textarea{border:1px solid var(--text2)}
+.give-done{border-radius:var(--r-input)}
+.funds-tag,.rl-tl-tag{border-radius:var(--r-pill)}
+
+/* 6. One primary button: Inter 500 16, sentence case, 48 tall, padding 0 24, radius 4, ink fill; hover and active the
+      --text-dim fill; a 2px ink focus ring. Never two side by side: the second action is the text link (7). */
+.hero-cta,.rl-init-cta,.give-btn,.rl-act,.rl-home .hero-cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:48px;margin-top:0;padding:0 24px;border:1px solid var(--text);border-radius:var(--r-input);background:var(--text);color:var(--bg);
+  font-family:var(--font);font-size:var(--fs-16);font-weight:500;line-height:1.25;letter-spacing:0;text-transform:none;
+  text-decoration:none;box-shadow:none;transform:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.hero-cta:hover,.rl-init-cta:hover,.give-btn:hover,.rl-act:hover,.hero-cta:active,.rl-init-cta:active,.give-btn:active,.rl-act:active{
+  background:var(--text-dim);border-color:var(--text-dim);color:var(--bg);transform:none;box-shadow:none}
+.hero-cta:focus-visible,.rl-init-cta:focus-visible,.give-btn:focus-visible,.rl-act:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+.give-btn:disabled,.give-btn:disabled:hover{opacity:.55;background:var(--text);border-color:var(--text);cursor:default}
+.give-btn{margin-top:8px}
+.rl-ev-go{margin-top:16px}
+.rl-home .hero-cta{margin-top:24px}
+.rl-init-cta-ico{margin:0}
+@media(prefers-reduced-motion:no-preference){
+  .hero-cta,.rl-init-cta,.give-btn,.rl-act{transition:background-color .2s var(--rl-ease),border-color .2s var(--rl-ease)}
+}
+@media(forced-colors:active){.hero-cta,.rl-init-cta,.give-btn,.rl-act{border:1px solid ButtonText}}
+
+/* 7. One text link: Inter 500 16, ink, a 1px underline offset 4 in --text2 (ink on hover); standalone, a 44px row */
+.rl-link,.rl-fdy-link a,.about-links a,.rl-init-act .privacy-link{display:inline-flex;align-items:center;min-height:44px;
+  font-family:var(--font);font-size:var(--fs-16);font-weight:500;line-height:1.4;color:var(--text);text-decoration:underline;
+  text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:var(--text2)}
+.rl-link:hover,.rl-fdy-link a:hover,.about-links a:hover,.rl-init-act .privacy-link:hover{text-decoration-color:var(--text)}
+.rl-link:focus-visible,.rl-fdy-link a:focus-visible,.about-links a:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+.rl-link{gap:8px}
+.rl-now-links{align-items:center;gap:8px 24px}
+
+/* 8. No decoration: the Home hero's dot matrix goes; the timeline markers are 7px dots; list bullets an 8 x 1 ink dash */
+.header::before{content:none;display:none}
+.rl-tl-dot{transform:none;border-radius:var(--r-pill)}
+.rl-rules li{align-items:baseline}
+.rl-rules li::before{width:8px;height:1px;border:0;background:var(--text);transform:translateY(-4px)}
+
+/* 9. Footer: the one diamond on the top rule; wordmark + status in columns 1-4, three link columns in 5-12, then the
+      credit rows from column 5 (9rem label, value); one column below 1024, rows stacked below 480. */
+.footer{text-align:left;padding:48px 0 40px}
+.foot-brand{display:flex;flex-direction:column;gap:8px}
+.footer-org{margin:0;font-size:var(--fs-21)}
+.footer-status{max-width:40ch;margin:0;font-size:var(--fs-14);line-height:1.6;color:var(--text-dim);text-align:left}
+.foot-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 16px;margin:32px 0 0}
+@media(max-width:1023px){.foot-nav{grid-template-columns:repeat(3,auto);justify-content:space-between}}
+@media(max-width:359px){.foot-nav{grid-template-columns:repeat(2,minmax(0,1fr));justify-content:stretch}}
+@media(max-width:768px){.footer{padding:32px 0 24px}.foot-nav{margin-top:24px}.footer .credits{margin-top:24px;padding-top:16px;gap:4px}}
+.foot-h{margin:0 0 8px;font-size:var(--fs-12);font-weight:600;line-height:1.5;letter-spacing:var(--tr-label);text-transform:uppercase;color:var(--text2)}
+.foot-list{list-style:none;margin:0;padding:0}
+.foot-list a{display:inline-flex;align-items:center;min-height:32px;font-size:var(--fs-14);font-weight:400;line-height:1.4;color:var(--text);
+  text-decoration:none;text-underline-offset:4px;text-decoration-thickness:1px}
+.foot-list a:hover{text-decoration-line:underline;text-decoration-color:var(--text2)}
+.foot-list a[aria-current="page"]{text-decoration-line:underline;text-decoration-color:var(--text)}
+@media(hover:none){.foot-list a{min-height:44px;min-width:44px}}
+.footer .credits{display:flex;flex-direction:column;gap:8px;margin:32px 0 0;padding-top:24px;border-top:1px solid var(--border)}
+.footer .credits-row{display:grid;grid-template-columns:9rem minmax(0,1fr);column-gap:16px;align-items:baseline}
+.footer .credits-row dt{text-align:left;line-height:1.6}
+.footer .credits-row dd{text-align:left;overflow-wrap:anywhere}
+@media(min-width:1024px){
+  .footer{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--ed-gap);align-items:start}
+  .foot-brand{grid-column:1/5}
+  .foot-nav{grid-column:5/13;margin-top:0}
+  .footer .credits{grid-column:5/13}
+}
+@media(max-width:479px){
+  .footer .credits-row{grid-template-columns:minmax(0,1fr);row-gap:0}
+  .footer .credits-row dt,.footer .credits-row dd{text-align:left}
+}
+@media(max-width:560px) and (min-width:480px){.footer .credits-row{grid-template-columns:9rem minmax(0,1fr)}}
+
+/* 10. The progress bar on a scroll timeline (no script per scroll); v7.js keeps a rAF fallback elsewhere */
+@supports (animation-timeline:scroll()){
+  .scroll-progress{transform:scaleX(0);animation:rl-progress linear both;animation-timeline:scroll(root block)}
+  @keyframes rl-progress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+}
+
+/* 11. Hidden stays hidden: the partners strip (until partners agree) is never laid out by the grid above */
+.rl-partners[hidden],.rl-partners:not(:has(.rl-pt)){display:none!important}
+
+/* ── block A+5: fix pass (the re-grading council, 5 Dec 2026; design pack 12.3.8). Appended after A+4, so on equal
+   specificity these rules win. Every size is on the 12.3.1 scale, every colour a token, borders never shadows. ── */
+
+/* 1. Tokens. Light-theme body text at AAA (finding 25): --text2 7.58:1 on --bg, --text3 7.23:1; card surfaces take the
+      same --text3 (6.1:1 on --card), and the crisis hours the dim ink. Dark is unchanged (AAA already). */
+:root{--text2:#57544A;--text3:#5A574D}
+body:not(.dark) :is(.give-card,.rl-callout,.rl-ex,.rl-place,.faq-item,.event-card,.goal-card,.cal-card,.glb-card.on,.ch-band){--text3:#5A574D}
+body:not(.dark) .qb .qb-when{color:var(--text-dim)}
+
+/* 2. One date style (finding 1): a date inside text is Mono 500 14, sentence case, no tracking; a date inside a label
+      line ("Figures as of …") is the data label, Mono 500 12, uppercase, 0.12em. timeline_tokens() writes .rl-date. */
+.rl-date,:is(.rl-row-k,.rl-tl-when,.rl-ev-when,.rl-ev-date,.rl-fdy-when,.rl-vol-row dd) .rl-date{font-family:var(--mono);font-size:var(--fs-14);
+  font-weight:500;letter-spacing:0;text-transform:none;font-variant-numeric:tabular-nums}
+.rl-date time{font:inherit;letter-spacing:inherit}
+.rl-row-k .rl-date{color:var(--text)}
+.rl-tl-when{font-size:var(--fs-14);letter-spacing:0;text-transform:none;line-height:1.5}
+.rl-tl-when .rl-date{color:var(--text2)}
+.rl-fdy-when{margin:0 0 4px;color:var(--text)}
+.stats-asof,.funds-note,.goal-asof{font-family:var(--mono);font-size:var(--fs-12);font-weight:500;line-height:1.6;letter-spacing:var(--tr-mono);
+  text-transform:uppercase;color:var(--text2)}
+
+/* 3. One H3 (findings 2 and 13): Cinzel 600 21, +0.02em, line-height 1.3, wherever a 21px Cinzel heading appears. The
+      goal figure is on the stat token (30) and its denominator Inter 14. */
+.rl-ev-title,.rl-tri-word,.rl-row-title,.rl-pager-t,.rl-init-h,.rl-place-name,.glb-card-title,.rl-ex-title,.give-card-title,
+.rl-callout-t{font-family:var(--cinzel);font-size:var(--fs-21);font-weight:600;letter-spacing:.02em;line-height:1.3}
+@media(max-width:768px){.rl-tri-word{font-size:var(--fs-21)}}
+.goal-nums{font-family:var(--cinzel);font-size:var(--fs-30);font-weight:600;letter-spacing:.02em;line-height:1.2;color:var(--text)}
+.goal-nums .goal-of{font-family:var(--font);font-size:var(--fs-14);font-weight:400;letter-spacing:0;color:var(--text2)}
+#goal-now{display:inline}
+.goal-fill{transform:none;transition:none}
+.goal-asof{margin:12px 0 0}
+
+/* 4. Hanging heads everywhere (finding 3). A section nested in a page (.rl-sec: Events' Next up and Past, Get Involved's
+      three parts) runs full width and hangs its own head in columns 1-4; policy pages hang each h2.pol-h beside its
+      paragraph (sticky from 1024px), the standard policy layout; the policy h2s take the H3 visual size (short heads). */
+.rl-sec{display:flow-root}
+.rl-sec + .rl-sec,.rl-ev-sec + .rl-sec{margin-top:0}
+.rl-ev-next,.rl-ev .events-grid,.rl-vol,.ledger-grid,.give-card,.rl-callout,.rl-init-list{max-width:none}
+.rl-ev-next{margin:0 0 24px}
+.rl-ev .events-grid{margin:0}
+.rl-ev .events-grid:empty{display:none}
+.rl-ev-none{margin:0;padding:12px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);font-size:var(--fs-14);
+  line-height:1.6;color:var(--text2)}
+.rl-ev-none a{color:var(--text);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.rl-vol{margin:0 0 var(--gap-major)}
+.give-ctx-note:not([hidden]){display:block}
+.give-card{margin:0}
+.rl-give-sec{margin-bottom:var(--gap-major)}
+.privacy-page .privacy-body .pol-h{margin:32px 0 8px;font-family:var(--cinzel);font-size:var(--fs-21);font-weight:600;letter-spacing:.02em;
+  line-height:1.3;color:var(--text)}
+.privacy-page .privacy-body > .pol-h:first-child{margin-top:0}
+.pol-updated{margin-top:8px}
+@media(min-width:1024px){
+  .sect-head ~ .rl-sec,.events-header ~ .rl-sec,.sect-head ~ .privacy-body{margin-left:0!important}
+  .privacy-page .privacy-body{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--ed-gap);max-width:none}
+  .privacy-page .privacy-body > *{grid-column:5/12;max-width:var(--measure)}
+  .privacy-page .privacy-body > .pol-h{grid-column:1/5;align-self:start;position:sticky;top:calc(var(--rl-mast-h) + 24px);
+    margin:0 0 32px;padding-right:16px}
+  .privacy-page .privacy-body > p,.privacy-page .privacy-body > ul{margin:0 0 32px}
+}
+
+/* 5. Two widths only (finding 14): text blocks stop at 64ch (columns 5-11); cards, forms, callouts, rows and the goal
+      run to column 12. The Standard callout and the goal card are wide; the forms one wide column. */
+.rl-callout{text-align:left;margin-left:0;margin-right:0}
+.rl-fdy-std .rl-callout{padding:24px}
+@media(max-width:768px){.rl-fdy-std .rl-callout{padding:16px}}
+
+/* 6. The Foundry (findings 2, 3, 44): The Clothes Run's section has its own head; the "building next" label */
+.rl-fdy-crs .rl-fdy-cr{margin-top:0;padding-top:0;border-top:0}
+.rl-fdy-crs .rl-init-facts{margin-top:0}
+.rl-fdy-later{margin-top:32px}
+.rl-fdy-now .rl-init-part > .rl-rules:first-child{margin-top:0}
+
+/* 7. Events and the goal (findings 9, 10, 42): the onward row; the next item hides itself once its day has ended
+      (html.rl-next-gone, set before first paint by the head's boot script) and its [data-from] line shows instead */
+[data-from]{display:none}
+html.rl-next-gone [data-until]{display:none!important}
+html.rl-next-gone [data-from]{display:block}
+.rl-onward{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;margin:32px 0 0}
+
+/* 8. About (findings 4 and 52): adjacent bands share one rule, no bare strip between them; one closing action */
+.ch-band:has(+ .ch-band){margin-bottom:0}
+.ch-band + .ch-band::before{border-top:0}
+.rl-close-cta{margin:32px 0 0}
+
+/* 9. Home (findings 7 and 15): the lede in Inter 400; the numbers line and its note left-aligned; an inline link's
+      44px touch area is a pseudo-element, so it never changes the line box */
+.rl-home .overview p,.rl-home .overview p:first-child,.rl-home .overview p:last-child{max-width:660px;margin:0 auto;font-size:var(--fs-16);
+  font-weight:400;line-height:1.6;color:var(--text-dim)}
+.rl-nums,.rl-nums-line,.rl-nums-note{text-align:left}
+.rl-nums-note{margin-left:0;margin-right:0;max-width:var(--measure)}
+@media(hover:none){
+  .rl-nums-note a{display:inline;min-height:0;position:relative}
+  .rl-nums-note a::after{content:'';position:absolute;left:-4px;right:-4px;top:50%;height:44px;transform:translateY(-50%)}
+}
+
+/* 10. Quiet Battles (findings 21, 43, 50): a phone's one-tap route to the numbers; the check date under them */
+.qb-jump{margin:16px 0 0}
+.qb-jump a{display:inline-flex;align-items:center;min-height:44px;font-size:var(--fs-16);font-weight:600;line-height:1.4;color:var(--text);
+  text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+@media(min-width:1024px){.qb-jump{display:none}}
+.qb .qb-checked{margin:8px 0 0;font-size:var(--fs-14);line-height:1.6;color:var(--qb-muted)}
+body:not(.dark) .qb .qb-checked{color:var(--text-dim)}
+
+/* 11. Header (findings 6, 11, 27): at 900-979px a "Menu" text button where About was (the same dialog), the divider
+       hidden with About; "Get involved" keeps its slot on its own page, in its current state; below 900px the
+       masthead (wordmark + theme toggle only) scrolls away and the bottom bar stays */
+.mast-menu{display:none}
+@media(min-width:900px) and (max-width:979px){
+  .mast-menu{display:inline-flex;align-items:center;min-height:44px;margin-right:8px;padding:0 8px;background:none;border:0;
+    font-family:var(--font);font-size:var(--fs-12);font-weight:500;line-height:18px;letter-spacing:var(--tr-nav);text-transform:uppercase;
+    color:var(--text);cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .mast-menu:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px;text-decoration-color:var(--text2)}
+  .mast-menu:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+  .mast-sep{display:none}
+}
+html:not(.js) .mast-menu{display:none!important}
+.mast-nav a.mast-join[aria-current="page"],.mast-nav a.mast-join[aria-current="page"]:hover{background:var(--hover-bg);border-color:var(--text);
+  text-decoration-line:none;cursor:default}
+@media(max-width:899px){
+  .masthead,.masthead.scrolled{position:static}
+  html{scroll-padding-top:0}
+}
+/* the Menu dialog: "Need help now" first, under the Close row */
+.rl-menu-help{margin:0;padding:0 0 16px;border-top:0;border-bottom:1px solid var(--border)}
+
+/* 12. The rest: back-to-top without its shadow (18); Instagram captions wrap (32); footer links never focused while
+       hidden (33); the map dots' 44px hit area (35); a field with an error (38); the phone footer (16) */
+.back-top,body.dark .back-top{box-shadow:none}
+.back-top:hover{transform:none}
+.rl-ig-cap{display:block;-webkit-line-clamp:unset;line-clamp:none;overflow:visible;max-height:none;height:auto}
+.rl-sr:focus-within{opacity:1!important;transform:none!important;transition:none!important}
+.map-node::before{content:'';position:absolute;left:50%;top:50%;width:44px;height:44px;transform:translate(-50%,-50%)}
+.give-field input[aria-invalid="true"],.give-field textarea[aria-invalid="true"]{border-width:2px;border-color:var(--text);padding:11px 13px}
+.give-err-k{font-weight:600;color:var(--text)}
+.footer-where{margin:0;font-size:var(--fs-14);line-height:1.6;color:var(--text-dim)}
+@media(max-width:479px){.footer .credits-row{grid-template-columns:9rem minmax(0,1fr);column-gap:16px}}
+@media(max-width:359px){.footer .credits-row{grid-template-columns:minmax(0,1fr)}}
+.nf-links{grid-template-columns:minmax(0,1fr)!important}
+.nf-links .rl-row{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:'k go' 't go'}
+.rl-ev-past{max-width:none;margin:0 0 var(--gap-major)}
+.stats-howto a{color:var(--text);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.rl-ev .rl-ev-past{margin-bottom:0}
+@media(max-width:479px){
+  .footer .credits-row:has(a[href^="mailto"]){grid-template-columns:minmax(0,1fr)}
+  .footer .credits-row dd a[href^="mailto"]{white-space:nowrap}
+}

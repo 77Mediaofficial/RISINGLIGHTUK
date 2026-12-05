@@ -117,7 +117,6 @@ function saveQC() {
   saveCaptures(captures);
   document.getElementById('qc-text').value = '';
   renderQCRecent();
-  fireConfetti();
 }
 
 function timeAgo(iso) {
@@ -146,43 +145,9 @@ function renderQCRecent() {
 /* Show FAB when admin */
 function updateAdminFeatures() {
   const fab = document.getElementById('qc-fab');
+  if (!fab) return;
   if (RL_TOKEN || (window.adminMode === true)) fab.classList.add('visible');
   else fab.classList.remove('visible');
-}
-
-/* ===== CONFETTI ===== */
-function fireConfetti(x, y) {
-  const overlay = document.getElementById('confetti-overlay');
-  if (!overlay) return;
-  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; // a11y audit 28 Oct 2026
-  x = x || window.innerWidth / 2;
-  y = y || window.innerHeight / 3;
-  const colors = ['#15140F', '#6B685E', '#9A9589'];
-  if (document.body.classList.contains('dark')) {
-    colors[0] = '#FAF9F6'; colors[1] = '#C4C2B9'; colors[2] = '#9A9589';
-  }
-  for (let i = 0; i < 40; i++) {
-    const piece = document.createElement('div');
-    piece.className = 'confetti-piece';
-    piece.style.left = x + 'px';
-    piece.style.top = y + 'px';
-    piece.style.background = colors[i % colors.length];
-    overlay.appendChild(piece);
-    const angle = (Math.random() - 0.5) * Math.PI;
-    const vel = 200 + Math.random() * 300;
-    const dx = Math.sin(angle) * vel;
-    const dy = -Math.cos(angle) * vel - 150;
-    piece.animate([
-      { transform: 'translate(0,0) rotate(0deg)', opacity: 1 },
-      { transform: `translate(${dx}px, ${dy}px) rotate(${(Math.random()-0.5)*720}deg)`, opacity: 1, offset: 0.4 },
-      { transform: `translate(${dx*1.3}px, ${dy+700}px) rotate(${(Math.random()-0.5)*1080}deg)`, opacity: 0 }
-    ], {
-      duration: 1600 + Math.random() * 600,
-      easing: 'cubic-bezier(0.2,0.6,0.4,1)',
-      fill: 'forwards'
-    });
-    setTimeout(() => piece.remove(), 2400);
-  }
 }
 
 /* ===== KEYBOARD HELP ===== */
@@ -272,15 +237,9 @@ document.addEventListener('keydown', e => {
   }
 });
 
-/* ===== HOOK UPLOAD SUCCESS TO FIRE CONFETTI ===== */
-let _lastEventCount = 0;
-setInterval(() => {
-  if (typeof allEvents !== 'undefined' && allEvents.length > _lastEventCount && _lastEventCount > 0) {
-    fireConfetti();
-  }
-  _lastEventCount = (typeof allEvents !== 'undefined') ? allEvents.length : _lastEventCount;
-  updateAdminFeatures();
-}, 1500);
+/* ===== ADMIN FEATURES: the quick-capture button follows the signed-in state (main.js fires rl-admin on sign-in,
+   sign-out and a restored session; fix pass, Dec 2026: no more 1.5 s interval) ===== */
+document.addEventListener('rl-admin', updateAdminFeatures);
 
 /* ===== STAT PULSE on counter update ===== */
 function installStatPulse() {
@@ -302,6 +261,6 @@ window.addEventListener('DOMContentLoaded', () => {
   installStatPulse();
   renderQCRecent();
   updateAdminFeatures();
-  console.log('[Rising Light v5] Daily Brief + Quick Capture + Keyboard shortcuts + Confetti loaded');
+  console.log('[Rising Light v5] Daily Brief + Quick Capture + Keyboard shortcuts loaded');
   console.log('[Rising Light v5] Press ? for keyboard shortcuts');
 });

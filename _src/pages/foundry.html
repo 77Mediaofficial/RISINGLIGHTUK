@@ -6,59 +6,25 @@
      "message us" for sign-ups: the one call to action is the website form (get-involved.html). No "Join a Local
      Circle": no circles exist. The Clothes Run article is moved here from initiatives.html WORD FOR WORD (its own notes
      are kept below it), with its id="clothes-run" anchor and privacy link; initiatives.html now forwards here.
-     Next up is the About timeline's "Coming up" item (_story.html): once it has happened, update both.
+     Next Up is written by the build from _src/timeline.json (the one source, A+ upgrade 3). Each link to the form
+     carries ?for= (upgrade 11), so Get Involved retitles itself and ticks the matching choice.
+     Order (A+ rebuild, upgrade 4c, 4 Dec 2026): the title card, then what is running (Running Now and The Clothes Run),
+     then the pillars as an open invitation, then The Standard, then Buildable Anywhere.
      CSS: site.css block H (the triptych .rl-tri, the callout, the Running Now parts) and block F (The Clothes Run). -->
 <section class="chapter rl-fdy" id="foundry" aria-labelledby="foundry-title">
-  <div class="sect-head rl-div-head">
-    <span class="sect-eyebrow">CH. 03</span>
-    <div class="sect-title" id="foundry-title">The Foundry</div>
+  <div class="rl-title-card">
+    <p class="rl-tc-n" aria-hidden="true">03</p>
+    <h1 class="rl-tc-h1" id="foundry-title">The Foundry</h1>
+    <p class="rl-tc-sum">Our new community initiative: neighbour‑to‑neighbour support in London and Surrey.</p>
   </div>
   <div class="about-copy">
-    <p class="about-lead">Introducing The Foundry, our new community initiative.</p>
     <p>Small help goes a long way in uncertain times. The Foundry is flat, neighbour-to-neighbour support: no hierarchy, no red tape, ordinary people looking out for each other.</p>
   </div>
 </section>
-<!-- The three pillars: the hairline ledger shared with Home's division triptych (.rl-tri, block H). The big Cinzel
-     letters are the pillars' short names (AID, SHR, RES) and are aria-hidden; each pillar's real name is its h3. -->
-<section class="chapter rl-fdy-pillars" id="pillars" aria-labelledby="pillars-title">
-  <div class="sect-head rl-sr">
-    <span class="sect-eyebrow">Three Pillars</span>
-    <div class="sect-title" id="pillars-title">What The Foundry Is About</div>
-  </div>
-  <ul class="rl-tri" role="list">
-    <li class="rl-tri-cell rl-sr"><div class="rl-tri-in">
-      <span class="rl-tri-ix" aria-hidden="true">N&deg;01</span>
-      <span class="rl-tri-fig" aria-hidden="true">AID</span>
-      <h3 class="rl-tri-k">Aid</h3>
-      <p class="rl-tri-text">Practical, neighbour-to-neighbour support when money or life gets tight: spare hot meals or groceries, an errand run, winter coats passed on, a check-in on someone living alone.</p>
-    </div></li>
-    <li class="rl-tri-cell rl-sr"><div class="rl-tri-in">
-      <span class="rl-tri-ix" aria-hidden="true">N&deg;02</span>
-      <span class="rl-tri-fig" aria-hidden="true">SHR</span>
-      <h3 class="rl-tri-k">Share</h3>
-      <p class="rl-tri-text">Pooling everyday skills, tools and know-how: lending tools, fixing a bike, bleeding a radiator, reviewing a CV, budgeting and trade skills.</p>
-    </div></li>
-    <li class="rl-tri-cell rl-sr"><div class="rl-tri-in">
-      <span class="rl-tri-ix" aria-hidden="true">N&deg;03</span>
-      <span class="rl-tri-fig" aria-hidden="true">RES</span>
-      <h3 class="rl-tri-k">Resilience</h3>
-      <p class="rl-tri-text">Staying grounded when pressure builds: early-morning walks, park training, honest check-ins.</p>
-    </div></li>
-  </ul>
-  <p class="stats-asof rl-sr">What The Foundry is about, not scheduled sessions</p>
-</section>
-<!-- The Standard: a bordered callout on the card surface (no shadow). The 999 line and the Safeguarding link stay. -->
-<section class="chapter rl-fdy-std" id="the-standard" aria-labelledby="standard-title">
-  <div class="rl-callout rl-sr">
-    <span class="sect-eyebrow">The Standard</span>
-    <h2 class="rl-callout-t" id="standard-title">Cool heads. Solid ground.</h2>
-    <p class="rl-callout-p">Too many young people get pulled into preventable trouble, ego traps and conflict. The Foundry exists to change that: squashing tension early and channelling energy into brotherhood, real skills and looking out for one another.</p>
-    <p class="rl-callout-sos">In an emergency, always <a href="tel:999">call 999</a>.</p>
-    <p class="rl-fdy-link"><a href="safeguarding.html">How we keep people safe</a></p>
-  </div>
-</section>
-<!-- Running now, in London and Surrey: what runs today, the next date (the About timeline's "Coming up" item), then
-     The Clothes Run in full. -->
+<!-- Running now, in London and Surrey: what runs today and the next date (the About timeline's "Coming up" item).
+     Fix pass (findings 2 and 44, 5 Dec 2026): one head, the list under it (the "What's Running" h3 went). Food shares and
+     winter kits have no date, place or past instance on the site, so they sit under an honest label until Joe gives
+     one ("What we're building next"); The Clothes Run is its own section below, with its own hanging head. -->
 <section class="chapter rl-fdy-now" id="running-now" aria-labelledby="now-title">
   <div class="sect-head rl-sr">
     <span class="sect-eyebrow">Running Now</span>
@@ -67,20 +33,29 @@
   <div class="rl-init-list">
     <div class="rl-init-cols">
       <div class="rl-init-part rl-sr">
-        <h3 class="rl-init-h" id="now-list">What’s Running</h3>
-        <ul class="rl-rules" role="list">
+        <ul class="rl-rules" role="list" aria-labelledby="now-title">
           <li><span><a href="#clothes-run">The Clothes Run</a>: free collections of the clothes and shoes you no longer wear.</span></li>
+        </ul>
+        <h3 class="rl-init-h rl-fdy-later" id="now-later">What we’re building next</h3>
+        <ul class="rl-rules" role="list" aria-labelledby="now-later">
           <li>Food shares</li>
           <li>Winter kits with hats, gloves, hygiene items and school supplies</li>
         </ul>
       </div>
       <div class="rl-init-part rl-sr">
         <h3 class="rl-init-h" id="now-next">Next Up</h3>
-        <p class="rl-fdy-when"><time datetime="2026-12-09T18:30">Wednesday 9 December 2026, from 18:30</time></p>
-        <p class="rl-fdy-what">With The Little Things UK at their Old Street outreach: <span class="rl-tl-nw">120 hat-and-glove</span> sets, one each for 120 people.</p>
-        <p class="rl-fdy-link"><a href="events.html">See our events</a></p>
+        {{TL_FOUNDRY_NEXT}}
       </div>
     </div>
+  </div>
+</section>
+<!-- The Clothes Run (fix pass, finding 3): its own section, eyebrow + H2 hanging in columns 1-4, the id="clothes-run"
+     anchor on the section (links from Home, Get Involved and the initiatives.html forward land here). -->
+<section class="chapter rl-fdy-crs" id="clothes-run" aria-labelledby="clothes-run-title">
+  <div class="sect-head rl-sr">
+    <span class="sect-eyebrow">Free collections</span>
+    <div class="sect-title" id="clothes-run-title">The Clothes Run</div>
+    <p class="sect-sub">We collect the clothes and shoes you no longer wear and take them to a charity clothing bank.</p>
   </div>
   <div class="rl-init-list rl-fdy-cr">
     <!-- The Clothes Run, moved from initiatives.html on 26 Nov 2026 word for word. Its notes, as they were:
@@ -99,15 +74,10 @@
      once. Motion: each block comes in with the site's scroll reveal (.rl-sr, on wrappers only); a block already on
      the first screen simply shows (motion.js takes its .rl-sr off, pack 7.3); nothing else moves.
      The privacy link goes to the Clothes Run paragraph on privacy.html (id="clothes-run-privacy"). -->
-    <article class="rl-init" id="clothes-run" aria-labelledby="clothes-run-title">
-      <header class="rl-init-head rl-sr">
-        <p class="rl-init-ix" aria-hidden="true">N&deg;01</p>
-        <h2 class="rl-init-title" id="clothes-run-title">The Clothes Run</h2>
-        <p class="rl-init-lead">We collect the clothes and shoes you no longer wear and take them to a charity clothing bank.</p>
-      </header>
+    <article class="rl-init" aria-labelledby="clothes-run-title">
       <dl class="rl-init-facts rl-sr">
         <div class="rl-init-fact"><dt>Where</dt><dd>London and Surrey</dd></div>
-        <div class="rl-init-fact"><dt>When</dt><dd>Starting now</dd></div>
+        <div class="rl-init-fact"><dt>When</dt><dd>Since October 2026; we agree a day with you</dd></div>
         <div class="rl-init-fact"><dt>Cost</dt><dd>Free. Nothing is kept or sold.</dd></div>
       </dl>
       <div class="rl-init-cols">
@@ -158,6 +128,45 @@
     </article>
   </div>
 </section>
+<!-- The three pillars, AFTER what is running (A+ rebuild, upgrade 4c, 4 Dec 2026): an open invitation, not a list of
+     sessions. The hairline ledger (.rl-tri, block H); each pillar's real name is its h3, set large in Cinzel (block A+2):
+     the AID / SHR / RES abbreviations are gone. Never give a pillar a time, place or frequency. -->
+<section class="chapter rl-fdy-pillars" id="pillars" aria-labelledby="pillars-title">
+  <div class="sect-head rl-sr">
+    <span class="sect-eyebrow">Three Pillars</span>
+    <div class="sect-title" id="pillars-title">What The Foundry Is About</div>
+    <p class="sect-sub">These are what The Foundry is about, not scheduled sessions. If you can fix a bike or review a CV, tell us.</p>
+  </div>
+  <ul class="rl-tri" role="list">
+    <li class="rl-tri-cell rl-sr"><div class="rl-tri-in">
+      <h3 class="rl-tri-word">Aid</h3>
+      <p class="rl-tri-text">Practical, neighbour-to-neighbour support when money or life gets tight: spare hot meals or groceries, an errand run, winter coats passed on, a check-in on someone living alone.</p>
+    </div></li>
+    <li class="rl-tri-cell rl-sr"><div class="rl-tri-in">
+      <h3 class="rl-tri-word">Share</h3>
+      <p class="rl-tri-text">Pooling everyday skills, tools and know-how: lending tools, fixing a bike, bleeding a radiator, reviewing a CV, budgeting and trade skills.</p>
+    </div></li>
+    <li class="rl-tri-cell rl-sr"><div class="rl-tri-in">
+      <h3 class="rl-tri-word">Resilience</h3>
+      <p class="rl-tri-text">Staying grounded when pressure builds: early-morning walks, park training, honest check-ins.</p>
+    </div></li>
+  </ul>
+  <p class="rl-fdy-link rl-fdy-offer rl-sr"><a href="get-involved.html?for=foundry">Tell us what you can offer</a></p>
+</section>
+<!-- The Standard: a bordered callout on the card surface (no shadow). The 999 line and the Safeguarding link stay.
+     Joe, 4 Dec 2026: reframed for everyone, all ages: looking out for each other and calming things down. No
+     "brotherhood", no youth-conflict framing, no offer to under-18s, and never patrolling or confronting anyone. -->
+<section class="chapter rl-fdy-std" id="the-standard" aria-labelledby="standard-title">
+  <div class="sect-head rl-sr">
+    <span class="sect-eyebrow">The Standard</span>
+    <div class="sect-title" id="standard-title">Cool heads. Solid ground.</div>
+  </div>
+  <div class="rl-callout rl-sr">
+    <p class="rl-callout-p">Whatever your age, life is easier when someone has your back. The Foundry is about looking out for each other: keeping a cool head when tempers rise, helping things calm down rather than flare up, and making sure no one is left to struggle alone.</p>
+    <p class="rl-callout-sos">In an emergency, always <a href="tel:999">call 999</a>.</p>
+    <p class="rl-fdy-link"><a href="safeguarding.html">How we keep people safe</a></p>
+  </div>
+</section>
 <!-- Buildable anywhere: ONE call to action, the website form. Volunteers are 18 and over. -->
 <section class="chapter rl-fdy-any" id="start-the-foundry" aria-labelledby="any-title">
   <div class="sect-head rl-sr">
@@ -168,7 +177,7 @@
     <p class="about-lead">The Foundry isn’t tied to one place. It’s a blueprint anyone can start on their own street, estate or town.</p>
   </div>
   <div class="rl-init-act rl-fdy-act rl-sr">
-    <a class="rl-init-cta" href="get-involved.html">Start The Foundry where you live<span class="rl-init-cta-ico" aria-hidden="true">&rarr;</span></a>
+    <a class="rl-init-cta" href="get-involved.html?for=start-a-foundry">Start The Foundry where you live<span class="rl-init-cta-ico" aria-hidden="true">&rarr;</span></a>
     <p class="rl-init-tab">Volunteers are 18 and over.</p>
   </div>
 </section>

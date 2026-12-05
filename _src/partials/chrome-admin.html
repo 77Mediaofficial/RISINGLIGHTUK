@@ -1,0 +1,74 @@
+<!-- chrome-admin.html (fix pass, Dec 2026): the owner's Daily Brief, quick capture and keyboard help. The build adds
+     it only where v5.js loads (admin.html). -->
+<!-- v5: Daily Brief overlay -->
+<div class="brief-overlay" id="brief-overlay" onclick="if(event.target===this)closeBrief()">
+  <div class="brief-panel" style="position:relative">
+    <button class="brief-close" onclick="closeBrief()" aria-label="Close">×</button>
+    <div class="brief-date" id="brief-date">— Loading —</div>
+    <h2 class="brief-greeting" id="brief-greeting">Good day.</h2>
+    <p style="color:var(--text2); margin-bottom:24px; font-size:14px; line-height:1.6;" id="brief-summary">Loading today's overview...</p>
+
+    <div class="brief-section">
+      <h3>Mission overview</h3>
+      <div class="brief-stat-row">
+        <div class="brief-stat">
+          <div class="brief-stat-num" id="brief-events">0</div>
+          <div class="brief-stat-lbl">Events</div>
+        </div>
+        <div class="brief-stat">
+          <div class="brief-stat-num" id="brief-countries">0</div>
+          <div class="brief-stat-lbl">Countries</div>
+        </div>
+        <div class="brief-stat">
+          <div class="brief-stat-num" id="brief-lives">0</div>
+          <div class="brief-stat-lbl">People helped in person</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="brief-section">
+      <h3>Recent events</h3>
+      <div id="brief-recent"></div>
+    </div>
+
+    <div class="brief-section">
+      <h3>By country</h3>
+      <div id="brief-by-country"></div>
+    </div>
+
+    <div style="text-align:right; margin-top:8px;">
+      <button class="brief-print" onclick="window.print()">Print Brief</button>
+      <button class="brief-print" style="background:var(--card); color:var(--text); border:1px solid var(--border)" onclick="closeBrief()">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- v5: Quick capture FAB (admin only) -->
+<button class="qc-fab" id="qc-fab" onclick="toggleQC()" title="Quick note (Cmd+N)" aria-label="Quick capture">+</button>
+<div class="qc-panel" id="qc-panel">
+  <div class="qc-title">Quick capture</div>
+  <textarea class="qc-textarea" id="qc-text" placeholder="Drop a quick note or thought about an event..."></textarea>
+  <div class="qc-actions">
+    <span class="qc-hint">Cmd+⏎ to save</span>
+    <button class="qc-save" onclick="saveQC()">Save</button>
+  </div>
+  <div class="qc-recent" id="qc-recent"></div>
+</div>
+
+<!-- v5: Keyboard help -->
+<div class="kbd-help-overlay" id="kbd-help-overlay" onclick="if(event.target===this)closeKbdHelp()">
+  <div class="kbd-help-panel">
+    <div class="kbd-help-title">Keyboard shortcuts</div>
+    <div class="kbd-help-sub">Press <kbd>Esc</kbd> to close</div>
+    <div class="kbd-row"><span>Toggle dark/light theme</span><kbd>T</kbd></div>
+    <div class="kbd-row"><span>Open Daily Brief</span><kbd>B</kbd></div>
+    <div class="kbd-row"><span>Quick capture (admin)</span><kbd>Cmd</kbd><kbd>N</kbd></div>
+    <div class="kbd-row"><span>Show this help</span><kbd>?</kbd></div>
+    <div class="kbd-row"><span>Close any modal</span><kbd>Esc</kbd></div>
+    <div class="kbd-row"><span>All events filter</span><kbd>A</kbd></div>
+    <div class="kbd-row"><span>Recent events filter</span><kbd>R</kbd></div>
+  </div>
+</div>
+
+<!-- v5: Daily Brief button (added to header area) -->
+<button class="brief-fab" onclick="openBrief()" style="position:fixed; top:24px; left:24px; background:transparent; border:1px solid var(--border); padding:10px 16px; border-radius:8px; font-family:var(--font); font-size:11px; font-weight:600; letter-spacing:2px; text-transform:uppercase; color:var(--text2); cursor:pointer; z-index:50; transition: all 0.2s;" title="Daily Brief (B)" aria-label="Open Daily Brief" onmouseover="this.style.background='var(--card)';this.style.color='var(--text)'" onmouseout="this.style.background='transparent';this.style.color='var(--text2)'">📋<span class="brief-label"> Brief</span></button>

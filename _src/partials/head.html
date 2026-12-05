@@ -7,6 +7,7 @@
 <title>{{TITLE}}</title>
 <meta name="description" content="{{DESC}}">
 <meta name="author" content="Rising Light UK">
+<meta name="rl-inbox" content="{{RL_EMAIL}}">
 <meta name="robots" content="{{ROBOTS}}">
 <link rel="canonical" href="{{URL}}">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -18,18 +19,18 @@
 <meta property="og:title" content="{{OG_TITLE}}">
 <meta property="og:description" content="{{OG_DESC}}">
 <meta property="og:url" content="{{URL}}">
-<meta property="og:image" content="https://77mediaofficial.github.io/RISINGLIGHTUK/og-cover.jpg">
+<meta property="og:image" content="https://77mediaofficial.github.io/RISINGLIGHTUK/og-cover.jpg?v={{OG_V}}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Rising Light UK — Compassion Has No Borders">
+<meta property="og:image:alt" content="Rising Light UK: Compassion Has No Borders. A volunteer-run community initiative in London and Surrey.">
 <meta property="og:locale" content="en_GB">
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{{OG_TITLE}}">
 <meta name="twitter:description" content="{{TW_DESC}}">
-<meta name="twitter:image" content="https://77mediaofficial.github.io/RISINGLIGHTUK/og-cover.jpg">
-<meta name="twitter:image:alt" content="Rising Light UK — Compassion Has No Borders">
-{{JSONLD}}<!-- Theme boot, part 1 (21 Oct 2026): runs before any stylesheet can hold the parser. 'rl-boot' switches every
+<meta name="twitter:image" content="https://77mediaofficial.github.io/RISINGLIGHTUK/og-cover.jpg?v={{OG_V}}">
+<meta name="twitter:image:alt" content="Rising Light UK: Compassion Has No Borders. A volunteer-run community initiative in London and Surrey.">
+{{JSONLD}}{{TL_GONE}}<!-- Theme boot, part 1 (21 Oct 2026): runs before any stylesheet can hold the parser. 'rl-boot' switches every
      transition off until the body's boot script has picked the theme, so nothing fades from the markup's dark
      default to a visitor's chosen light (or back). The root colour scheme is set here so the canvas starts right. -->
 <script>(function(){var d=document.documentElement;d.classList.add('rl-boot');try{if(localStorage.getItem('rl_theme')==='light'){d.classList.add('rl-pre-light');d.style.colorScheme='light';var m=document.querySelector('meta[name="color-scheme"]');if(m)m.setAttribute('content','light');}}catch(e){}})();</script>
@@ -39,15 +40,19 @@
      the page cross-fade. 'rl-sr-off': motion.js had not started 3 s on (a script failed or is still loading), so
      every scroll-reveal item is simply shown. -->
 <script>(function(d){d.classList.add('js');if(!('CSSViewTransitionRule' in window))d.classList.add('rl-nvt');setTimeout(function(){if(!d.classList.contains('rl-sr-live'))d.classList.add('rl-sr-off');},3000);})(document.documentElement);</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<!-- Fonts (A+ rebuild, upgrade 10; design pack 12.3.7): self-hosted, the same latin files Google Fonts served, in
+     assets/fonts/ (SIL Open Font License; assets/fonts/LICENSE.md), each subset to the characters the site uses (fix
+     pass, Dec 2026: _src/tools/subset_fonts.py). All three are preloaded: JetBrains Mono (dates and figures) is a
+     small subset, so it no longer swaps in after the first paint. The @font-face rules, and the metric-matched
+     fallbacks that keep the swap from moving anything, are the first block of assets/css/site.css. -->
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/cinzel-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
 <!--SITE_CSS-->
-<link rel="manifest" href="data:application/manifest+json;base64,eyJuYW1lIjoiUmlzaW5nIExpZ2h0IFVLIiwic2hvcnRfbmFtZSI6IlJpc2luZyBMaWdodCIsImRlc2NyaXB0aW9uIjoiQ29tcGFzc2lvbiBIYXMgTm8gQm9yZGVycyAtIEhlbHBpbmcgaHVtYW5pdHkgYW5kIGFuaW1hbHMgYWNyb3NzIGJvcmRlcnMiLCJzdGFydF91cmwiOiIvIiwiZGlzcGxheSI6InN0YW5kYWxvbmUiLCJiYWNrZ3JvdW5kX2NvbG9yIjoiIzAwMDAwMCIsInRoZW1lX2NvbG9yIjoiIzAwMDAwMCIsIm9yaWVudGF0aW9uIjoiYW55In0=" />
 <!-- Single theme-color meta, driven by the in-page toggle (not the OS scheme)
      so the browser chrome always matches what's actually on screen -->
 <meta name="theme-color" content="#000000" />
-<meta name="apple-mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<!-- No web-app manifest or standalone mode (fix pass, finding 36): the site is a website; "Add to Home Screen"
+     opens it in the browser, so the header never sits under the status bar. -->
 <meta name="apple-mobile-web-app-title" content="Rising Light" />
 </head>

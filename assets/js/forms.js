@@ -4,17 +4,35 @@
      the form can never dead-end. Hidden "website" field is a spam honeypot. */
   function rlGiveSubmit(e,kind){
     e.preventDefault();
-    var f=e.target, to='svn-77mediaofficial@outlook.com';
+    /* the one address: RL_EMAIL in _src/build.py, written into every page head as <meta name="rl-inbox"> (A+ rebuild) */
+    var f=e.target, mt=document.querySelector('meta[name="rl-inbox"]'), to=mt?mt.getAttribute('content'):'';
     function v(n){var el=f.elements[n];return el?String(el.value||'').trim():'';}
-    if(v('website')){ f.reset(); if(window.showToast)showToast('Thank you — message sent ✓'); return false; }
+    /* the help choices and the text box, joined into the ONE "interest" value the form always sent (A+ rebuild,
+       upgrade 11), so the database, the mail fallback and the privacy notice are unchanged */
+    function interest(){
+      var parts=Array.prototype.filter.call(f.querySelectorAll('input[name="help"]'),function(c){return c.checked;})
+        .map(function(c){return c.value;});
+      if(v('interest'))parts.push(v('interest'));
+      return parts.join('; ').slice(0,500);
+    }
+    /* what happens next, written into the form itself (.give-done, role=status) and focused so it is read; it stays
+       until the visitor types in the form again. Replaces the old toast. Its words are the form's data-done /
+       data-mail (the build writes the inbox label into them) */
+    function done(how){
+      var box=f.querySelector('.give-done'),msg=f.getAttribute(how==='mail'?'data-mail':'data-done');
+      if(!box||!msg){ if(window.showToast)showToast(how==='mail'?'Opening your email app...':'Thank you ✓'); return; }
+      box.textContent=msg;
+      try{ box.focus({preventScroll:true}); box.scrollIntoView({block:'nearest'}); }catch(_){ }
+    }
+    if(v('website')){ f.reset(); done('sent'); return false; }
 
     var btn=f.querySelector('.give-btn'), label=btn?btn.textContent:'';
     function mailtoFallback(){
       var subj,body;
-      if(kind==='volunteer'){ subj='Volunteer / partner enquiry'; body='Name: '+v('name')+'\nEmail: '+v('email')+'\nHow I would like to help: '+v('interest'); }
+      if(kind==='volunteer'){ subj='Volunteer / partner enquiry'; body='Name: '+v('name')+'\nEmail: '+v('email')+'\nHow I would like to help: '+interest(); }
       else { subj='Website enquiry'; body='Name: '+v('name')+'\nEmail: '+v('email')+'\n\nMessage:\n'+v('message'); }
       window.location.href='mailto:'+to+'?subject='+encodeURIComponent('[Rising Light] '+subj)+'&body='+encodeURIComponent(body);
-      if(window.showToast){ try{ showToast('Opening your email app...'); }catch(_){ } }
+      done('mail');
     }
     if(typeof SB_URL==='undefined'||typeof SB_ANON==='undefined'){ mailtoFallback(); return false; }
 
@@ -28,13 +46,13 @@
         kind:kind,
         name:v('name'),
         email:v('email'),
-        interest:kind==='volunteer'?(v('interest')||null):null,
+        interest:kind==='volunteer'?(interest()||null):null,
         message:kind==='contact'?v('message'):null
       })
     }).then(function(r){
       if(!r.ok)throw 0;
       f.reset();
-      if(window.showToast)showToast(kind==='volunteer'?'Thank you — we’ll be in touch ✓':'Message sent — thank you ✓');
+      done('sent');
     }).catch(function(){
       mailtoFallback();
     }).finally(function(){
@@ -58,8 +76,8 @@
    - ON SEND with problems: the send is stopped before rlGiveSubmit runs (capture listener on the document) and focus
      moves to the first field with a problem, whose error line is read with it. Nothing is sent, nothing changes in
      what a correct form sends or where.
-   - WHAT: aria-invalid="true" on the field plus one plain sentence (with an .rl-vh "Error: " in front for screen
-     readers). Text of only spaces counts as empty. A new required field needs an MSG entry. ── */
+   - WHAT: aria-invalid="true" on the field (a 2px border) plus one plain sentence with a visible "Error: " in
+     front (.give-err-k). Text of only spaces counts as empty. A new required field needs an MSG entry. ── */
 (function(){
   var MSG={name:'Enter your name.',email:'Enter your email address.',message:'Enter your message.'};
   var EMAIL_FORMAT='Enter an email address in the correct format, like you@example.com.';
@@ -95,7 +113,7 @@
     el.setAttribute('aria-invalid','true');
     if(box.getAttribute('data-msg')===msg)return;   // same words: leave the live region alone, no repeat announcement
     var hid=document.createElement('span');
-    hid.className='rl-vh';
+    hid.className='give-err-k'; /* shown, not only read (fix pass, finding 38) */
     hid.textContent='Error: ';
     box.textContent='';
     box.appendChild(hid);
@@ -134,4 +152,29 @@
     e.stopImmediatePropagation();
     first.focus();
   },true);
+})();
+
+
+/* ── CONTEXT (A+ rebuild, upgrade 11, 4 Dec 2026; markup _src/pages/_give.html, design pack 12.3.6) ──
+   Every call to action that leads here says where it came from (?for=foundry, start-a-foundry, quiet-battles,
+   international, next-up). The volunteer card's data-for (JSON, written by the build) maps each to a title (t), the
+   choice to tick (c, a data-c) and an optional note (n). An unknown or missing value changes nothing. The confirmation
+   box (.give-done) empties as soon as the visitor types in its form again. ── */
+(function(){
+  var f=document.getElementById('volunteer');
+  if(f){
+    var map={},key='';
+    try{map=JSON.parse(f.getAttribute('data-for')||'{}');}catch(e){}
+    try{key=new URLSearchParams(location.search).get('for')||'';}catch(e){}
+    if(key==='next-up'&&document.documentElement.classList.contains('rl-next-gone'))key=''; /* its date has passed */
+    var c=Object.prototype.hasOwnProperty.call(map,key)?map[key]:null;
+    if(c){
+      var h=document.getElementById('give-v-title');if(h&&c.t)h.textContent=c.t;
+      var box=c.c?f.querySelector('input[name="help"][data-c="'+c.c+'"]'):null;if(box)box.checked=true;
+      var n=document.getElementById('give-v-note');if(n&&c.n){n.textContent=c.n;n.hidden=false;}
+    }
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('form.give-card'),function(form){
+    form.addEventListener('input',function(){var d=form.querySelector('.give-done');if(d&&d.textContent)d.textContent='';});
+  });
 })();

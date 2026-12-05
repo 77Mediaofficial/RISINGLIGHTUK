@@ -1,5 +1,6 @@
 <!-- Privacy page (22 Oct 2026): the owner-approved privacy note, moved WORD FOR WORD from the footer.
-     Do not edit the wording without Joe. -->
+     Do not edit the wording without Joe. A+ rebuild (4 Dec 2026, upgrade 1): each bold lead-in is now a real <h2>
+     (class pol-h), its words unchanged; the Clothes Run anchor id moved onto its heading. -->
 <!-- Privacy note (owner-approved facts, 12 Oct 2026): Rising Light UK is responsible;
          only the founder has access to enquiries (true only while he is the ONLY login on the
          shared Supabase project: its read policy is authenticated/using(true)); kept up to 24
@@ -8,20 +9,34 @@
          in the same commit. Plain English, not legal advice.
      28 Oct 2026, Joe (AskUserQuestion): The Clothes Run takes postcodes, then addresses, by Instagram message; only the
      founder can see them; deleted within 7 days of collecting. Draft: RLUK\drafts\clothes-run-privacy-addition.md. -->
+<!-- Fix pass (finding 45, 5 Dec 2026): "The rest of the site" said the fonts load from Google Fonts; since the A+ rebuild
+     they are served from this site, and no page contacts Google. Reworded to what the site does now; a "Last updated"
+     line added (change it whenever this notice changes). Waiting on Joe: confirm no other user or staff role in the
+     Supabase project can read risinglight_enquiries, or the "Only Rising Light's founder" line is reworded. -->
 <section class="chapter privacy-page" id="privacy">
   <div class="sect-head">
     <span class="sect-eyebrow">Privacy</span>
     <div class="sect-title">How We Handle Your Details</div>
+    <p class="sect-sub pol-updated">Last updated 5 December 2026.</p>
   </div>
   <div class="privacy-body">
-        <p><strong>Who we are.</strong> Rising Light UK. You can reach us at <a href="mailto:svn-77mediaofficial@outlook.com">svn-77mediaofficial@outlook.com</a>.</p>
-        <p><strong>What we collect.</strong> What you send through our two forms: your name, your email address, your message or how you'd like to help, and the date you sent it. If you book The Clothes Run, also what you send us by Instagram message (see below).</p>
-        <p><strong>Why.</strong> To reply to you and, if you'd like to volunteer or partner with us, to arrange it. We use your details because you've asked us to get back to you. If you choose to tell us something personal, such as about your health, we only use it to help you and handle it with extra care.</p>
-        <p><strong>Who else sees it.</strong> We don't sell your details or give them to anyone else for their own use, and we don't add you to a mailing list. We would only pass them on if the law requires it, or if we believe someone is at serious risk of harm.</p>
-        <p><strong>Where it's kept.</strong> In a database run for us by Supabase, our database provider (its servers are in Ireland), and in our email inbox (Microsoft Outlook) when we reply, or if the form sends by email instead. Only Rising Light's founder has access to them. Clothes Run bookings are kept in our Instagram messages.</p>
-        <p><strong>How long.</strong> We keep enquiries for up to 24 months, then delete them, including any emails about them.</p>
-        <p id="clothes-run-privacy"><strong>The Clothes Run.</strong> If you book a collection, you send us your postcode by Instagram message, and your address once we've agreed a day. We use them only to arrange and make the collection. Only our founder can see them. Instagram is run by Meta, so Meta holds the messages too. We delete your address and our messages about the collection within 7 days of collecting.</p>
-        <p><strong>Your rights.</strong> You can ask to see, correct or delete your details, or ask us to stop using them, by emailing us. We'll reply within a month. If you're not happy with our answer, you can complain to the Information Commissioner's Office at <a href="https://ico.org.uk/make-a-complaint/" target="_blank" rel="noopener noreferrer">ico.org.uk</a>.</p>
-        <p><strong>The rest of the site.</strong> No tracking or advertising cookies. Your browser remembers your light or dark choice on your own device. The site is hosted by GitHub, our events and forms run on Supabase, our fonts load from Google Fonts and the event viewer from Cloudflare's code library, so those companies see your IP address, as with any site that uses them.</p>
+        <h2 class="pol-h">Who we are</h2>
+        <p>Rising Light UK. You can reach us at the {{RL_INBOX}}, {{RL_INBOX_LINK}}.</p>
+        <h2 class="pol-h">What we collect</h2>
+        <p>What you send through our two forms: your name, your email address, your message or how you'd like to help, and the date you sent it. If you book The Clothes Run, also what you send us by Instagram message (see below).</p>
+        <h2 class="pol-h">Why</h2>
+        <p>To reply to you and, if you'd like to volunteer or partner with us, to arrange it. We use your details because you've asked us to get back to you. If you choose to tell us something personal, such as about your health, we only use it to help you and handle it with extra care.</p>
+        <h2 class="pol-h">Who else sees it</h2>
+        <p>We don't sell your details or give them to anyone else for their own use, and we don't add you to a mailing list. We would only pass them on if the law requires it, or if we believe someone is at serious risk of harm.</p>
+        <h2 class="pol-h">Where it's kept</h2>
+        <p>In a database run for us by Supabase, our database provider (its servers are in Ireland), and in our email inbox (Microsoft Outlook) when we reply, or if the form sends by email instead. Only Rising Light's founder has access to them. Clothes Run bookings are kept in our Instagram messages.</p>
+        <h2 class="pol-h">How long</h2>
+        <p>We keep enquiries for up to 24 months, then delete them, including any emails about them.</p>
+        <h2 class="pol-h" id="clothes-run-privacy">The Clothes Run</h2>
+        <p>If you book a collection, you send us your postcode by Instagram message, and your address once we've agreed a day. We use them only to arrange and make the collection. Only our founder can see them. Instagram is run by Meta, so Meta holds the messages too. We delete your address and our messages about the collection within 7 days of collecting.</p>
+        <h2 class="pol-h">Your rights</h2>
+        <p>You can ask to see, correct or delete your details, or ask us to stop using them, by emailing us. We'll reply within a month. If you're not happy with our answer, you can complain to the Information Commissioner's Office at <a href="https://ico.org.uk/make-a-complaint/" target="_blank" rel="noopener noreferrer">ico.org.uk<span class="rl-vh"> (opens in a new tab)</span></a>.</p>
+        <h2 class="pol-h">The rest of the site</h2>
+        <p>No tracking or advertising cookies. Your browser remembers your light or dark choice on your own device. The site is hosted by GitHub, and our events and forms run on Supabase, so those companies see your IP address, as with any site that uses them. Our fonts are served from this site. Cloudflare's code library loads only when you open an event document, so Cloudflare sees your IP address then.</p>
       </div>
 </section>

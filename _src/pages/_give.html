@@ -1,6 +1,6 @@
   <section class="give-section" id="get-involved">
     <div class="sect-head">
-      <span class="sect-eyebrow">CH. 09 — Join Us</span>
+      <span class="sect-eyebrow">Join Us</span>
       <div class="sect-title">Get Involved</div>
       <p class="sect-sub">Volunteer with us or send a message. We'd love to hear from you.</p>
     </div>
@@ -9,9 +9,38 @@
          assets/js/forms.js (on leaving a field you typed in, and on Send). The browser's required attributes stay;
          forms.js turns the browser's own bubbles off (noValidate) only once it is running. A new required field needs
          its own .give-row with an error line and an entry in forms.js MSG. CSS: site.css block D. -->
-    <div class="give-grid">
-      <form class="give-card" method="post" action="get-involved.html" aria-labelledby="give-v-title" onsubmit="return rlGiveSubmit(event,'volunteer')">
-        <h2 class="give-card-title" id="give-v-title">Volunteer / Partner</h2>
+    <!-- What volunteering looks like (upgrade 11): facts already on the site only (London and Surrey; 18 and over, from
+         The Foundry; we reply by email to arrange it, from the privacy notice) and the next date from the one source.
+         Waiting on Joe: how often, any checks or training, a reply time for this form. Add nothing else. -->
+    <!-- Fix pass (findings 2 and 3): each part of the page is a section with a hanging head (eyebrow + H2) -->
+    <section class="chapter rl-sec rl-vol" aria-labelledby="vol-h">
+      <div class="sect-head">
+        <span class="sect-eyebrow">Volunteering</span>
+        <div class="sect-title" id="vol-h">What volunteering looks like</div>
+      </div>
+      <dl class="rl-vol-list">
+        <div class="rl-vol-row"><dt>Where</dt><dd>London and Surrey.</dd></div>
+        <div class="rl-vol-row"><dt>Who</dt><dd>Volunteers are 18 and over.</dd></div>
+        {{TL_VOL_NEXT}}
+        <div class="rl-vol-row"><dt>What happens next</dt><dd>Tell us below how you’d like to help. We reply by email to arrange it.</dd></div>
+      </dl>
+    </section>
+    <section class="chapter rl-sec rl-give-sec" aria-labelledby="give-v-title">
+      <div class="sect-head">
+        <span class="sect-eyebrow">Sign up</span>
+        <div class="sect-title" id="give-v-title">Volunteer or partner</div>
+        <p class="sect-sub give-ctx-note" id="give-v-note" hidden></p>
+      </div>
+      <!-- A+ rebuild (upgrade 11, 4 Dec 2026; design pack 12.3.6). ?for= on the address (foundry, start-a-foundry,
+           quiet-battles, international, next-up) retitles this card and ticks the matching choice: the map is data-for,
+           written by the build from _src/build.py (timeline_tokens) and the one dated source. The choices and the text box
+           are joined by forms.js into the SAME "interest" value as before (the privacy notice stays true). On Send, the
+           .give-done box replaces the old toast and stays; its words are data-done / data-mail (the inbox label is the
+           build's RL_INBOX). -->
+      <form class="give-card" id="volunteer" method="post" action="get-involved.html" aria-labelledby="give-v-title" data-for="{{TL_GIVE_FOR}}"
+            data-done="Thank you. We’ve got your message and will reply by email to arrange it."
+            data-mail="Your email app should open with your message written out. Press send there and it reaches the {{RL_INBOX}}."
+            onsubmit="return rlGiveSubmit(event,'volunteer')">
         <div class="give-row">
           <label class="give-field"><span>Name</span><input type="text" name="name" required maxlength="200" placeholder="Your name" autocomplete="name" aria-describedby="give-v-name-err"></label>
           <p class="give-err" id="give-v-name-err" aria-live="polite"></p>
@@ -20,13 +49,31 @@
           <label class="give-field"><span>Email</span><input type="email" name="email" required maxlength="320" placeholder="you@example.com" autocomplete="email" aria-describedby="give-v-email-err"></label>
           <p class="give-err" id="give-v-email-err" aria-live="polite"></p>
         </div>
-        <label class="give-field"><span>How you'd like to help</span><input type="text" name="interest" maxlength="500" placeholder="e.g. events, skills"></label>
+        <fieldset class="give-choices">
+          <legend>How you'd like to help</legend>
+          <label class="give-choice"><input type="checkbox" name="help" value="Volunteer at our events" data-c="events"><span>Volunteer at our events</span></label>
+          {{TL_GIVE_CHOICE}}
+          <label class="give-choice"><input type="checkbox" name="help" value="Start The Foundry where I live" data-c="start"><span>Start The Foundry where I live</span></label>
+          <label class="give-choice"><input type="checkbox" name="help" value="Lend a skill" data-c="skill"><span>Lend a skill (translation, media, logistics, trades)</span></label>
+          <label class="give-choice"><input type="checkbox" name="help" value="Partner with us as an organisation" data-c="partner"><span>Partner with us as an organisation</span></label>
+        </fieldset>
+        <label class="give-field"><span>Anything else? (optional)</span><input type="text" name="interest" maxlength="300" placeholder="e.g. a skill, or your organisation"></label>
         <input class="give-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
         <button class="give-btn" type="submit">Send</button>
+        <p class="give-next">What happens next: we reply by email from the {{RL_INBOX}} to arrange it.</p>
+        <div class="give-done" role="status" tabindex="-1"></div>
         <p class="give-privacy">We only use what you send to reply and arrange volunteering. <a href="privacy.html">How we handle your details</a></p>
       </form>
-      <form class="give-card" id="contact" method="post" action="get-involved.html" aria-labelledby="give-c-title" onsubmit="return rlGiveSubmit(event,'contact')">
-        <h2 class="give-card-title" id="give-c-title">Contact Us</h2>
+    </section>
+    <section class="chapter rl-sec rl-give-sec" aria-labelledby="give-c-title">
+      <div class="sect-head">
+        <span class="sect-eyebrow">Get in touch</span>
+        <div class="sect-title" id="give-c-title">Contact us</div>
+      </div>
+      <form class="give-card" id="contact" method="post" action="get-involved.html" aria-labelledby="give-c-title"
+            data-done="Thank you. We’ve got your message and will reply by email."
+            data-mail="Your email app should open with your message written out. Press send there and it reaches the {{RL_INBOX}}."
+            onsubmit="return rlGiveSubmit(event,'contact')">
         <div class="give-row">
           <label class="give-field"><span>Name</span><input type="text" name="name" required maxlength="200" placeholder="Your name" autocomplete="name" aria-describedby="give-c-name-err"></label>
           <p class="give-err" id="give-c-name-err" aria-live="polite"></p>
@@ -41,10 +88,12 @@
         </div>
         <input class="give-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
         <button class="give-btn" type="submit">Send</button>
+        <p class="give-next">What happens next: we reply by email from the {{RL_INBOX}}.</p>
+        <div class="give-done" role="status" tabindex="-1"></div>
         <p class="give-privacy">We only use what you send to reply to you. <a href="privacy.html">How we handle your details</a></p>
         <p class="give-privacy give-urgent">This inbox isn't watched around the clock. If you need help now, use the numbers in <a href="quiet-battles.html#help">Quiet Battles</a>.</p>
       </form>
-    </div>
+    </section>
     <!-- 29 Oct 2026 (UI upgrade surface F): the Clothes Run link (on The Foundry since 26 Nov 2026). Facts from Joe's brief: free, London and Surrey.
          It sits after the forms, not in the heading block, so the heading leads straight into the main call to action
          (PRODUCT.md: the forms are the one thing a visitor should do). -->

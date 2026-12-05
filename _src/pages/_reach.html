@@ -1,7 +1,10 @@
   <!-- CH. 01 — Reach map. Static blueprint dot-map built from the same LAND
        lat/lon data the old globe used: canvas draws the land dots once, the
-       SVG overlay carries the dashed reach arcs + compass, and the location
+       SVG overlay carries the dashed reach arcs, and the location
        nodes are real buttons that open a small info card. No animation loop.
+       A+ rebuild (upgrade 9, 4 Dec 2026): plain dot markers and place names only (no compass, no coordinates); the
+       arcs and rings play three times when the map comes into view, then rest. Under the places, "Our work now"
+       points to The Foundry and to Get Involved (?for=international).
        29 Oct 2026 (UI upgrade surface C): a <section> named by its title, and under the map the three places as a
        bordered list (CSS: site.css block C). The list is written by the build ({{REACH_PLACES}}, reach_places() in
        _src/build.py) from the map's own data, LOCATIONS and MAP_INFO in assets/js/main.js, so its words are the map
@@ -12,11 +15,14 @@
     <!-- 26 Nov 2026 (SITE-SPEC.md): the page is International, division CH. 02. Its words say the work abroad is PAST:
          Guatemala (February to April 2026) was a one-off; Arizona was one week in April 2026. Current work is the
          United Kingdom: London and Surrey. Never imply an ongoing operation abroad. -->
-    <div class="sect-head rl-div-head">
-      <span class="sect-eyebrow">CH. 02</span>
-      <div class="sect-title" id="reach-title">International</div>
-      <p class="sect-sub">Where we’ve worked abroad: a one-off project in Guatemala from February to April 2026, and one week in Arizona (USA) in April 2026. Our work now is in the United Kingdom, in London and Surrey.</p>
+    <!-- Division title card (A+ rebuild, design pack 12.3.1). The old sub-line, word for word, split in two: its opening
+         words are the one-line summary, the rest the paragraph under the card. -->
+    <div class="rl-title-card">
+      <p class="rl-tc-n" aria-hidden="true">02</p>
+      <h1 class="rl-tc-h1" id="reach-title">International</h1>
+      <p class="rl-tc-sum">Where we’ve worked abroad.</p>
     </div>
+    <p class="rl-tc-body">A one-off project in Guatemala from February to April 2026, and one week in Arizona (USA) in April 2026. Our work now is in the United Kingdom, in London and Surrey.</p>
     <div class="map-stage" id="map-stage">
       <canvas class="map-dots" id="map-dots" aria-hidden="true"></canvas>
       <svg class="map-overlay" id="map-overlay" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"></svg>
@@ -25,5 +31,10 @@
     </div>
     <!-- phones hide the per-marker text chips — this line says how to get them -->
     <div class="map-legend"><span class="map-legend-lead">Tap —</span><button type="button" class="map-legend-btn" onclick="_mapCardShow(0,event)">London</button>·<button type="button" class="map-legend-btn" onclick="_mapCardShow(1,event)">Arizona</button>·<button type="button" class="map-legend-btn" onclick="_mapCardShow(2,event)">Guatemala</button></div>
-    <ul class="rl-places" role="list">{{REACH_PLACES}}</ul>
+    <h2 class="rl-vh" id="places-title">Where we’ve worked</h2>
+    <ul class="rl-places" role="list" aria-labelledby="places-title">{{REACH_PLACES}}</ul>
+    <div class="rl-now">
+      <p class="rl-now-p">Our work now is in London and Surrey.</p>
+      <p class="rl-now-links"><a class="rl-act" href="get-involved.html?for=international">Get involved <span aria-hidden="true">&rarr;</span></a><a class="rl-link" href="foundry.html">The Foundry <span aria-hidden="true">&rarr;</span></a></p>
+    </div>
   </section>

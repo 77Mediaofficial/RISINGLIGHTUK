@@ -1,0 +1,26 @@
+{
+  "_read_me": [
+    "The ONE source for Rising Light UK's dated items (A+ rebuild, upgrade 3, 4 Dec 2026; design pack 12.3.6).",
+    "py _src/build.py writes it into About's timeline, Home's Next up row, The Foundry's Next Up, the Events page (Next up and Past) and Get Involved (the next date and its choice). Change it HERE, then build: never in a page.",
+    "Every fact is Joe's: the eight items as confirmed 28-31 Oct 2026 (drafts/ui-upgrade-brief.md, Timeline) and 9 December as he gave it on 4 Dec 2026 (A-PLUS-SPEC.md). Add nothing he has not confirmed; he left OFF the Waterloo water hand-out and School Aid. Never invent a day for the Arizona week.",
+    "date: YYYY-MM or YYYY-MM-DD (to: the end of a range). what: About's words (HTML; .rl-tl-nw keeps a number with what it counts). event: true puts the item in the Events Past list.",
+    "The planned item has next: true and the extra fields time, title, summary, where and place (the build writes the day names and Get Involved's choice from date and time). Once Joe says it has happened: delete next and those fields (keep date and what, add event: true), and add the next planned item, if he gives one, at the end. The build only reminds; it never moves an item by itself."
+  ],
+  "items": [
+    {"date": "2025-11", "what": "Rising Light UK founded in London by Joe Chapman."},
+    {"date": "2025-12-17", "event": true,
+     "what": "First mission: joined The Little Things UK’s outreach at Old Street, handing out <span class=\"rl-tl-nw\">100 pairs</span> of socks and gloves, <span class=\"rl-tl-nw\">100 tote bags</span> and handwritten Christmas cards."},
+    {"date": "2026-02", "to": "2026-04", "event": true, "what": "Feeding and caring for stray animals in Guatemala."},
+    {"date": "2026-04", "event": true,
+     "what": "One week in Arizona (USA), handing out water on the streets to people who are homeless or living with addiction to fentanyl and other drugs."},
+    {"date": "2026-07", "event": true, "what": "Climbed Snowdon (Yr Wyddfa) with Charlie’s Promise."},
+    {"date": "2026-08-31", "what": "Quiet Battles launched: our mental health work."},
+    {"date": "2026-10", "what": "The Clothes Run launched: free clothes collections in London and Surrey."},
+    {"date": "2026-12-09", "next": true, "time": "18:30",
+     "what": "With The Little Things UK at Old Street, <span class=\"rl-tl-nw\">120 hat-and-glove</span> sets.",
+     "title": "Old Street outreach with The Little Things UK",
+     "summary": "With The Little Things UK at their Old Street outreach: <span class=\"rl-tl-nw\">120 hat-and-glove</span> sets, one each for 120 people.",
+     "where": "The courtyard next to Shoreditch Fire Station, Old Street.",
+     "place": "Old Street"}
+  ]
+}

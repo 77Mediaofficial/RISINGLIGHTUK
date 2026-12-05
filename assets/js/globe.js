@@ -69,6 +69,8 @@ const _GLB_SHORT={EQ:'Earthquake',TC:'Cyclone',FL:'Flood',VO:'Volcano',DR:'Droug
 /* the full name every short code is shown beside ("TC · Tropical cyclone"; the normaliser's TYPE_LABELS) */
 const _GLB_FULL={EQ:'Earthquake',TC:'Tropical cyclone',FL:'Flood',VO:'Volcano',DR:'Drought',WF:'Wildfire'};
 const _GLB_HUD_MS=100;          /* the view-centre readout is rewritten at most this often (about 10 a second) */
+const _GLB_SPIN_MS=5000;        /* A+ rebuild (upgrade 9): the idle spin runs at most 5 s in all (WCAG 2.2.2: no pause
+                                   control needed), then the globe rests and the Red pulse stops with it (_glbHold) */
 /* the card's SOURCE row spells out the agency GDACS names (properties.source) beside its code. Each name was
    checked on 18 Oct 2026 against the source's own text: JTWC and NOAA on gdacs.org/Knowledge/models_tc.aspx,
    GDO on models_dr.aspx, GWIS on models_wf.aspx, NEIC on the USGS page "National Earthquake Information
@@ -97,6 +99,7 @@ const _glb={
   ptr:null,mouse:false,touches:new Set(),px:0,py:0,sx:0,sy:0,drag:false,grab:false,swallow:0,ddx:0,ddy:0,vel:0,phi0:0,tLo:-0.5,tHi:0.5,
   tw:null,sel:-1,opener:null,
   hud:null,hudT:-1e9,bar:null, /* the readout's two boxes + their last text; the status strip's parts */
+  spun:0,bootWait:false,quietWait:false, /* idle spin so far (ms); cobe waits for the alerts; the quiet line waits */
   reduce:!!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)
 };
 
@@ -172,6 +175,7 @@ function _glbFrame(t){
   if(!_glb.reduce&&!_glb.held&&!_glb.focusIn&&_glb.sel<0&&!_glb.drag&&!_glb.vel&&!_glb.tw){
     _glb.spinK=Math.min(1,_glb.spinK+dt/1200); /* the idle spin eases in */
     _glb.phi+=_GLB_SPIN*dt*_glb.spinK;busy=true;spin=true;
+    _glb.spun+=dt;if(_glb.spun>=_GLB_SPIN_MS)_glbHold(); /* the next frame finds it held and goes idle */
   }else _glb.spinK=0;
   if(_glb.drag!==_glb.grab){_glb.grab=_glb.drag;_glb.stage.classList.toggle('glb-grab',_glb.drag);}
   /* the idle spin alone redraws at most every ~12 ms (60 a second on a 120 Hz screen); phi still
@@ -442,7 +446,12 @@ function _glbSetState(st){
     s.textContent='';s.appendChild(m);
   }
   const up=document.getElementById('glb-updated');
-  if(up)up.textContent=(st==='ready'||st==='empty')&&_glb.gen?'Updated '+_glbStamp(_glb.gen)+'.':'';
+  /* "Unchanged since" (A+ rebuild, upgrade 9): the file's time moves only when the alerts change, or on the weekly
+     heartbeat, so it is never when the feed was last checked */
+  if(up)up.textContent=(st==='ready'||st==='empty')&&_glb.gen?' Unchanged since '+_glbStamp(_glb.gen)+'.':'';
+  if(st==='empty')_glbQuiet();
+  /* the globe waited for the alerts: drawn when there are any (or the feed failed), never for an empty feed */
+  if(_glb.bootWait&&st!=='loading'){_glb.bootWait=false;if(st!=='empty')_glbBoot();}
   _glbBar(st);
   const side=_glb.side;
   if(side){
@@ -467,7 +476,9 @@ function _glbBar(st){
   const have=st==='ready'||st==='empty',stale=have&&(!_glb.gen||Date.now()-_glb.gen.getTime()>_GLB_ACTIVE);
   b.el.classList.toggle('glb-bar-ok',have&&!stale);
   b.state.textContent=st==='error'?'Feed unavailable':!have?'Loading feed':stale?'Feed may be out of date':'Feed active';
-  b.upd.textContent='Updated '+(have&&_glb.gen?_glbStamp(_glb.gen):'--'); /* '--' like the counts while loading */
+  /* the strip's room fits the old "Updated <stamp>": "Unchanged since" is longer, so the strip drops " UK time" (the
+     credit under the list keeps it); '--' like the counts while loading */
+  b.upd.textContent='Unchanged since '+(have&&_glb.gen?_glbStamp(_glb.gen).replace(/ UK time$/,''):'--');
   const r=have?_glb.events.filter(function(e){return e.red;}).length:-1;
   /* two digits, like the list's "01/04" (at most 60 alerts), so the cell never changes width */
   b.red.textContent=have?_glbPad(r):'--';
@@ -749,6 +760,21 @@ function _glbWire(){
     if(mq.addEventListener)mq.addEventListener('change',function(){_glb.reduce=mq.matches;if(_glb.reduce)_glb.vel=0;_glbKick();});
   }
 }
+/* no alerts (A+ rebuild, upgrade 9): the chapter becomes its head plus one ruled line (.glb-quiet: no globe, no strip,
+   no list), applied only while the alerts column is below the screen so nothing in view moves; until then the
+   stage shows only its hairline circle (.glb-hold) and the quiet line waits for the column to go below the screen */
+function _glbQuiet(){
+  const sec=document.getElementById('globe'),side=_glb.side;
+  if(!sec||sec.classList.contains('glb-quiet'))return;
+  if(!side||side.getBoundingClientRect().top>=window.innerHeight){
+    sec.classList.add('glb-quiet');sec.classList.remove('glb-hold');if(side)side.classList.remove('glb-res');_glb.quietWait=false;
+  }else{_glb.quietWait=true;sec.classList.add('glb-hold');}
+}
+/* the globe is drawn only once the alerts are in and there are some (or the feed failed: the list then says so) */
+function _glbBootWhen(){
+  if(!_glb.data||_glb.data==='loading'){_glb.bootWait=true;return;}
+  if(_glb.data!=='empty')_glbBoot();
+}
 function _glbBoot(){
   import('../../vendor/cobe-2.0.1.esm.js') /* relative to this file (assets/js/), not the page */.then(function(m){
     _glb.cobe=m.default;
@@ -807,6 +833,7 @@ function _glbBoot(){
     /* the column's loading room, kept while the column was on or above the screen, goes once the column
        is below the screen, where shrinking it moves nothing in view */
     if(!en.isIntersecting&&en.boundingClientRect.top>0&&_glb.data&&_glb.data!=='loading')side.classList.remove('glb-res');
+    if(!en.isIntersecting&&en.boundingClientRect.top>0&&_glb.quietWait)_glbQuiet();
   },{threshold:0}).observe(side);
   /* no WebGL at all (or no ResizeObserver): never download cobe (a blocked GPU is caught by
      _glbCreate instead); the alerts still load, as a list */
@@ -822,7 +849,7 @@ function _glbBoot(){
      _glbLoad again here is a no-op unless the first observer has not fired yet */
   const io=new IntersectionObserver(function(es){
     if(!es.some(function(e){return e.isIntersecting;}))return;
-    io.disconnect();_glbLoad();if(gl)_glbBoot();
+    io.disconnect();_glbLoad();if(gl)_glbBootWhen();
   },{rootMargin:'600px 0px'});
   /* both start watching only once the page has finished parsing: a first check made mid-parse, before
      the late <style> block lower down applies (about 1900px of height above this chapter at 390px),
