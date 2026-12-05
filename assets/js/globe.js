@@ -449,9 +449,9 @@ function _glbSetState(st){
   /* "Unchanged since" (A+ rebuild, upgrade 9): the file's time moves only when the alerts change, or on the weekly
      heartbeat, so it is never when the feed was last checked */
   if(up)up.textContent=(st==='ready'||st==='empty')&&_glb.gen?' Unchanged since '+_glbStamp(_glb.gen)+'.':'';
-  if(st==='empty')_glbQuiet();
+  /* 5 Dec 2026 (Joe: "WHERE IS THE GLOBE GONE"): the globe always shows, alerts or not; no quiet mode */
   /* the globe waited for the alerts: drawn when there are any (or the feed failed), never for an empty feed */
-  if(_glb.bootWait&&st!=='loading'){_glb.bootWait=false;if(st!=='empty')_glbBoot();}
+  if(_glb.bootWait&&st!=='loading'){_glb.bootWait=false;_glbBoot();}
   _glbBar(st);
   const side=_glb.side;
   if(side){
@@ -770,10 +770,10 @@ function _glbQuiet(){
     sec.classList.add('glb-quiet');sec.classList.remove('glb-hold');if(side)side.classList.remove('glb-res');_glb.quietWait=false;
   }else{_glb.quietWait=true;sec.classList.add('glb-hold');}
 }
-/* the globe is drawn only once the alerts are in and there are some (or the feed failed: the list then says so) */
+/* the globe is drawn once the alerts are in, whether there are any or not (Joe, 5 Dec 2026) */
 function _glbBootWhen(){
   if(!_glb.data||_glb.data==='loading'){_glb.bootWait=true;return;}
-  if(_glb.data!=='empty')_glbBoot();
+  _glbBoot();
 }
 function _glbBoot(){
   import('../../vendor/cobe-2.0.1.esm.js') /* relative to this file (assets/js/), not the page */.then(function(m){
