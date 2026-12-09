@@ -24,7 +24,7 @@ BRAND = 'Rising Light UK'
 # {{RL_EMAIL}} (the address), {{RL_INBOX}} (its label) and {{RL_INBOX_LINK}} (the mailto link) in every partial, page
 # fragment and JSON-LD block, and writes <meta name="rl-inbox"> into every head for assets/js/forms.js. When Joe's
 # Rising Light alias exists on the same Outlook inbox, change RL_EMAIL and rebuild: nothing else names the address.
-RL_EMAIL = 'svn-77mediaofficial@outlook.com'
+RL_EMAIL = 'RisingLightUK@outlook.com'
 RL_INBOX = 'Rising Light UK inbox'
 # The date the Quiet Battles crisis numbers were last checked on each service's own website (fix pass, finding 50).
 # Change it ONLY at a re-verification (memory quiet-battles-qb.md); the page prints it under the numbers.
