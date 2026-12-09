@@ -13,8 +13,12 @@ import csspage   # one stylesheet per page, filtered from assets/css/site.css (A
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, '_src')
-SITE = 'https://77mediaofficial.github.io/RISINGLIGHTUK/'
-BASE_PATH = '/RISINGLIGHTUK/'   # 404.html is served at any depth, so it resolves links from here
+# The site's own domain (9 Dec 2026, Joe: "BOUGHT THIS DOMAIN ... LINK TO SITE"). It used to live at
+# https://77mediaofficial.github.io/RISINGLIGHTUK/, which GitHub Pages now forwards here. SITE is the only place the
+# address is written: head.html and org.jsonld use {{SITE}}, the sitemap and canonicals use page_url(), and the
+# build writes the CNAME file GitHub Pages reads the custom domain from.
+SITE = 'https://risinglightuk.org/'
+BASE_PATH = '/'   # 404.html is served at any depth, so it resolves links from the site root
 BRAND = 'Rising Light UK'
 # The one contact address (A+ rebuild, 4 Dec 2026, upgrade 5; design pack 12.3.3). Written ONLY here: the build fills
 # {{RL_EMAIL}} (the address), {{RL_INBOX}} (its label) and {{RL_INBOX_LINK}} (the mailto link) in every partial, page
@@ -526,6 +530,8 @@ def build():
             jsonld = ('<!-- Organization (schema.org) -->\n<script type="application/ld+json">\n'
                       + read(SRC, 'partials', 'org.jsonld').strip() + '\n</script>\n')
         head = head.replace('{{JSONLD}}', jsonld).replace('{{TL_GONE}}', tl['{{TL_GONE}}']).replace('{{OG_V}}', og_v)
+        head = head.replace('{{SITE}}', SITE)
+        assert '{{SITE}}' not in head
         head = head.replace('<!--SITE_CSS-->', '@@SITE_CSS@@')
         if p.get('base'):
             head = head.replace('<meta charset="UTF-8">', '<meta charset="UTF-8">\n<base href="%s">' % BASE_PATH, 1)
@@ -598,6 +604,8 @@ def build():
 
     urls = ''.join('  <url><loc>%s</loc></url>\n' % page_url(p) for p in PAGES if p.get('sitemap', True))
     out['sitemap.xml'] = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + '</urlset>\n'
+    # GitHub Pages (deployed from the main branch) takes the custom domain from this file
+    out['CNAME'] = SITE.split('//', 1)[1].rstrip('/') + '\n'
     return out
 
 

@@ -27,7 +27,7 @@ import { normaliseGdacsDetailed, serialiseSnapshot, sameContent, GDACS_SITE } fr
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const REPO = resolve(HERE, '..');
-const USER_AGENT = 'RisingLightUK-GDACS-snapshot/1.0 (+https://77mediaofficial.github.io/RISINGLIGHTUK/; four requests a day)';
+const USER_AGENT = 'RisingLightUK-GDACS-snapshot/1.0 (+https://risinglightuk.org/; four requests a day)';
 const PAGE_SIZE = 100; /* the SEARCH maximum */
 const LOOKBACK_DAYS = 30; /* SEARCH fromDate filters on the event's todate */
 const MAX_BYTES = 5 * 1024 * 1024;

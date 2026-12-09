@@ -4,7 +4,7 @@
 import sys
 from playwright.sync_api import sync_playwright
 
-BASE = sys.argv[1] if len(sys.argv) > 1 else 'http://127.0.0.1:4433/RISINGLIGHTUK/'
+BASE = sys.argv[1] if len(sys.argv) > 1 else 'http://127.0.0.1:4433/'
 CHROME = r'C:\Program Files\Google\Chrome\Application\chrome.exe'
 fails = 0
 

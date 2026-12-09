@@ -5,7 +5,7 @@ import re, sys, html as H
 from playwright.sync_api import sync_playwright
 
 OLD = sys.argv[1]
-BASE = sys.argv[2] if len(sys.argv) > 2 else 'http://127.0.0.1:4433/RISINGLIGHTUK/'
+BASE = sys.argv[2] if len(sys.argv) > 2 else 'http://127.0.0.1:4433/'
 CHROME = r'C:\Program Files\Google\Chrome\Application\chrome.exe'
 EXPECT = {'events': 'events.html', 'get-involved': 'get-involved.html', 'quiet-battles': 'quiet-battles.html',
           'faq': 'get-involved.html#faq', 'privacy': 'privacy.html', 'reach': 'work.html', 'impact': 'about.html#impact',

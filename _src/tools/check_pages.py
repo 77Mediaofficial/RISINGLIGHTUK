@@ -5,7 +5,7 @@
 import json, os, sys
 from playwright.sync_api import sync_playwright
 
-BASE = sys.argv[1] if len(sys.argv) > 1 else 'http://127.0.0.1:4433/RISINGLIGHTUK/'
+BASE = sys.argv[1] if len(sys.argv) > 1 else 'http://127.0.0.1:4433/'
 OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(os.environ.get('TEMP', '.'), 'rl-pages-check')
 os.makedirs(OUT, exist_ok=True)
 PAGES = ['', 'about.html', 'work.html', 'events.html', 'quiet-battles.html', 'foundry.html', 'initiatives.html', 'get-involved.html',

@@ -1,11 +1,11 @@
-# Local preview that behaves like GitHub Pages for this project site:
-#   http://127.0.0.1:4433/RISINGLIGHTUK/        -> index.html
-#   /RISINGLIGHTUK/work                          -> work.html (clean address)
+# Local preview that behaves like GitHub Pages for this site on its own domain (risinglightuk.org, 9 Dec 2026):
+#   http://127.0.0.1:4433/                       -> index.html
+#   /work                                        -> work.html (clean address)
 #   any missing address                          -> 404.html with status 404
 # Run from the repo root:  py _src/tools/serve.py [port]
 import http.server, os, socketserver, sys
 
-PREFIX = '/RISINGLIGHTUK'
+PREFIX = ''   # was '/RISINGLIGHTUK' while the site lived at 77mediaofficial.github.io/RISINGLIGHTUK/
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 
@@ -18,7 +18,7 @@ class H(http.server.SimpleHTTPRequestHandler):
 
     def send_head(self):
         path = self.path.split('?', 1)[0].split('#', 1)[0]
-        if path in ('', '/'):
+        if PREFIX and path in ('', '/'):
             self.send_response(302); self.send_header('Location', PREFIX + '/'); self.end_headers(); return None
         if not path.startswith(PREFIX + '/') and path != PREFIX:
             return self.not_found()
