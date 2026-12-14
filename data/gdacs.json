@@ -2,7 +2,7 @@
   "source": "GDACS",
   "sourceName": "Global Disaster Awareness and Coordination System",
   "sourceUrl": "https://www.gdacs.org/",
-  "generatedAt": "2026-12-12T08:46:46Z",
+  "generatedAt": "2026-12-14T10:46:24Z",
   "count": 2,
   "dropped": 0,
   "events": [
@@ -20,7 +20,7 @@
       "country": "Belize and 9 more countries",
       "place": "Central America-2026",
       "from": "2026-04-21T00:00:00Z",
-      "to": "2026-12-10T00:00:00Z",
+      "to": "2026-12-12T00:00:00Z",
       "url": "https://www.gdacs.org/report.aspx?eventid=1027449&episodeid=16&eventtype=DR",
       "agency": "GDO",
       "episode": 16
@@ -39,7 +39,7 @@
       "country": "Aruba and 7 more countries",
       "place": "Northern South America, Panama…",
       "from": "2022-09-21T00:00:00Z",
-      "to": "2026-12-10T00:00:00Z",
+      "to": "2026-12-12T00:00:00Z",
       "url": "https://www.gdacs.org/report.aspx?eventid=1023877&episodeid=16&eventtype=DR",
       "agency": "GDO",
       "episode": 16
