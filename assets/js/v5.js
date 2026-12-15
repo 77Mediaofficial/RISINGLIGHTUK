@@ -33,7 +33,7 @@ function renderBrief() {
     ? rlEffectiveStats()
     : { countries: new Set(allEvents.map(e => detectCountry(e.name || ''))).size || 3,
         total_events: allEvents.length,
-        lives_touched: 320 };
+        lives_touched: 440 };
   const totalEvents = eff.total_events;
   const countries = eff.countries;
   const lives = eff.lives_touched;

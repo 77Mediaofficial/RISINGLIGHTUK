@@ -14,9 +14,9 @@
      Item 2 carries his 29 Oct 2026 details of that night (100 pairs of socks and gloves, 100 tote bags and
      handwritten Christmas cards); its two counts stay on one line with .rl-tl-nw, as item 8 does, so a number
      never parts from what it counts.
-     The last item is the planned one (class rl-tl-next): the words "Coming up" in a label, a hollow marker and a
-     dashed rail into it, never colour. Once it has happened: delete the class rl-tl-next and the label span, and put
-     the next planned item, if Joe gives one, at the end with both.
+     The planned item, if there is one, is the last (class rl-tl-next): the words "Coming up" in a label, a hollow
+     marker and a dashed rail into it, never colour. The build writes it from the item with "next": true in
+     _src/timeline.json; since 15 Dec 2026 (9 December moved to the past) there is none until Joe gives a date.
      Each date is a <time datetime> (a month, a day or a year). The rail and the markers are CSS (site.css block E+G;
      the marker span is aria-hidden). Works without JavaScript and at 320 px. Motion, only when the visitor allows it:
      each item's text comes in with the site's scroll reveal (.rl-sr on .rl-tl-body; never on the li, whose rail must

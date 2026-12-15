@@ -437,7 +437,13 @@ def timeline_tokens():
                             'document.documentElement.classList.add(\'rl-next-gone\');}catch(e){}</script>\n' % json.dumps(nxt['date']))
     else:
         none = 'No date is set yet. Follow %s for what we’re doing next.' % insta
-        t['{{TL_HOME_NEXT}}'] = ''
+        # Home's first column keeps a "Next up" row with the same line as Events and The Foundry, so its heading
+        # "Next up and running now" stays true (review, 15 Dec 2026): the row look, no link, no hover (site.css).
+        t['{{TL_HOME_NEXT}}'] = (
+            '<li><div class="rl-row rl-row-none">\n'
+            '            <span class="rl-row-k">Next up</span>\n'
+            '            <span class="rl-row-t">%s</span>\n'
+            '          </div></li>' % none)
         t['{{TL_FOUNDRY_NEXT}}'] = '<p class="rl-fdy-what">%s</p>' % none
         t['{{TL_EVENTS_NEXT}}'] = '<p class="rl-ev-none">%s</p>' % none
         t['{{TL_VOL_NEXT}}'] = ''

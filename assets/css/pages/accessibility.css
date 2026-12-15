@@ -369,8 +369,6 @@ body:not(.dark) :is(.give-card,.rl-callout,.rl-ex,.rl-place,.faq-item,.event-car
 .privacy-page .privacy-body > p,.privacy-page .privacy-body > ul{margin:0 0 32px}
 }
 [data-from]{display:none}
-html.rl-next-gone [data-until]{display:none!important}
-html.rl-next-gone [data-from]{display:block}
 .mast-menu{display:none}
 @media(min-width:900px) and (max-width:979px){
 .mast-menu{display:inline-flex;align-items:center;min-height:44px;margin-right:8px;padding:0 8px;background:none;border:0; font-family:var(--font);font-size:var(--fs-12);font-weight:500;line-height:18px;letter-spacing:var(--tr-nav);text-transform:uppercase; color:var(--text);cursor:pointer;-webkit-tap-highlight-color:transparent}

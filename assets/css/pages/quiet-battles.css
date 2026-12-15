@@ -419,8 +419,6 @@ body:not(.dark) :is(.give-card,.rl-callout,.rl-ex,.rl-place,.faq-item,.event-car
 body:not(.dark) .qb .qb-when{color:var(--text-dim)}
 .rl-pager-t{font-family:var(--cinzel);font-size:var(--fs-21);font-weight:600;letter-spacing:.02em;line-height:1.3}
 [data-from]{display:none}
-html.rl-next-gone [data-until]{display:none!important}
-html.rl-next-gone [data-from]{display:block}
 .qb-jump{margin:16px 0 0}
 .qb-jump a{display:inline-flex;align-items:center;min-height:44px;font-size:var(--fs-16);font-weight:600;line-height:1.4;color:var(--text); text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
 @media(min-width:1024px){

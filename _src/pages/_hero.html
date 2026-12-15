@@ -7,14 +7,21 @@
      The numbers line: every figure is written by the build from the SAME sources as About's counters (RL_IMPACT in
      assets/js/v7.js for events and people; About's own funds figure, funds month and "Figures as of" line in
      _src/pages/_impact.html), so Home can never disagree with About: change a figure THERE, then py _src/build.py.
-     "People helped in person" is Joe's definition of the 320 (4 Dec 2026): people who received items or help in
+     "People helped in person" is Joe's definition of that figure (4 Dec 2026): people who received items or help in
      person at our events and hand-outs. Never present it as anything wider.
      Divisions are in the header's order, Joe's locked order (fix pass, finding 7): Quiet Battles, International, The
      Foundry, as the masthead, the phone bar, the Menu, the footer, the title-card numerals and the pager.
      The hero is the headline, the who line, one lede sentence and the call to action (fix pass, finding 15): the
      "founded in London…" sentence went (About and the numbers line say it). -->
   <div class="header rl-home">
-    <h1 class="hero-h1">Compassion<br> Has No Borders</h1>
+    <!-- Joe, 15 Dec 2026: "ADD THE RISING LIGHT LOGO TO THE MAIN PAGE AND HAVE COMPASSION HAS NO BORDERS AS A SUBEHEADING
+         IN ITS OWN SECTION". The logo is the page's h1 and the motto its subtitle (an hgroup), in a band between two
+         hairlines (site.css "Home brand"; design pack 12.3.5). The headline it replaces was the h1 text. The alt is the
+         words in the artwork, "Rising Light", as it was before the A+ rebuild. -->
+    <hgroup class="rl-brand">
+      <h1 class="rl-logo"><img class="rl-logo-img" src="rl-crest.png" width="600" height="454" alt="Rising Light" fetchpriority="high"></h1>
+      <p class="rl-motto">Compassion Has No Borders</p>
+    </hgroup>
     <p class="rl-home-who">A volunteer-run community initiative in London and Surrey.</p>
     <div class="overview">
       <p>Help that arrives in person — for the people and animals the world overlooks.</p>

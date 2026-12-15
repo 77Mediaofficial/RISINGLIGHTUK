@@ -49,12 +49,12 @@ if(!(window.matchMedia&&matchMedia('(pointer:coarse)').matches)){
    there (_src/build.py, impact_figures).                                  */
 const RL_IMPACT={
   countries:3,         /* pinned 13 Oct 2026 (Joe): UK · USA · Guatemala — matches the map, footer and FAQ; Ghana counts once that trip has happened */
-  total_events:4,      /* pinned 18 Oct 2026 (Joe): "change total events to 4" — no longer counts the events list; keep it pinned (Home cannot count events: the build stops on a null) */
-  lives_touched:320    /* confirmed by Joe 13 Oct 2026; no automatic source — publish the figure here */
+  total_events:5,      /* Joe 15 Dec 2026: 5, with 9 Dec 2026 (pinned to 4 on 18 Oct 2026) — no longer counts the events list; keep it pinned (Home cannot count events: the build stops on a null) */
+  lives_touched:440    /* Joe 15 Dec 2026: 320 + 120 (the 9 Dec 2026 hats-and-gloves night, one set each for 120 people); no automatic source — publish the figure here */
 };
 /* When you change any figure above, update the month in the "Figures as of" line under the stats. */
 
-const RL_LIVES_FALLBACK=320;  /* used only if lives_touched is left null */
+const RL_LIVES_FALLBACK=440;  /* used only if lives_touched is left null */
 const RL_COUNTRIES_FALLBACK=3;/* shown before events load / none detected */
 const RL_EVENTS_FALLBACK=2;   /* total events shown before the list loads, or if it fails — never a false 0 */
 
@@ -213,7 +213,7 @@ function rlRevertStats(){
 /* ── v7.5 GOAL THERMOMETER + v7.6 MONTHLY HEATMAP ────────────────── */
 /* The goal (fix pass, Dec 2026; design pack 12.3.8). RL_GOAL is read by _src/build.py, which prints the figure, the
    goal, the percentage and the fill's width into events.html, so they show without JavaScript and nothing counts up
-   from 0. Joe set 500 as the goal for people helped in person; whether it counts 2026 only is his to confirm (the 320
+   from 0. Joe set 500 as the goal for people helped in person; whether it counts 2026 only is his to confirm (the figure
    it is measured against counts from November 2025). This only re-paints when the published figure differs from the
    printed one (an admin-pinned number). */
 const RL_GOAL=500;

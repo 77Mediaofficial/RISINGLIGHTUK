@@ -481,8 +481,6 @@ body.dark .give-card,body.dark .faq-item{box-shadow:none;background:transparent}
 }
 :root{--text2:#57544A;--text3:#5A574D}
 body:not(.dark) :is(.give-card,.rl-callout,.rl-ex,.rl-place,.faq-item,.event-card,.goal-card,.cal-card,.glb-card.on,.ch-band){--text3:#5A574D}
-.rl-date,:is(.rl-row-k,.rl-tl-when,.rl-ev-when,.rl-ev-date,.rl-fdy-when,.rl-vol-row dd) .rl-date{font-family:var(--mono);font-size:var(--fs-14); font-weight:500;letter-spacing:0;text-transform:none;font-variant-numeric:tabular-nums}
-.rl-date time{font:inherit;letter-spacing:inherit}
 .rl-sec{display:flow-root}
 .rl-sec + .rl-sec{margin-top:0}
 .rl-vol,.give-card{max-width:none}
