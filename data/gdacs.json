@@ -2,8 +2,8 @@
   "source": "GDACS",
   "sourceName": "Global Disaster Awareness and Coordination System",
   "sourceUrl": "https://www.gdacs.org/",
-  "generatedAt": "2026-12-21T13:01:24Z",
-  "count": 2,
+  "generatedAt": "2026-12-22T12:44:01Z",
+  "count": 1,
   "dropped": 0,
   "events": [
     {
@@ -24,25 +24,6 @@
       "url": "https://www.gdacs.org/report.aspx?eventid=1583419&episodeid=1753424&eventtype=EQ",
       "agency": "NEIC",
       "episode": 1753424
-    },
-    {
-      "id": "DR-1018545",
-      "lat": 13.746,
-      "lng": 107.999,
-      "title": "Drought South-East Asia-2026",
-      "priority": 1,
-      "description": "Orange is the middle of GDACS's three alert levels (Green, Orange, Red) for the possible need for international assistance.",
-      "type": "DR",
-      "typeLabel": "Drought",
-      "alert": "Orange",
-      "severityText": "1,594,788 km² affected",
-      "country": "Brunei and 8 more countries",
-      "place": "South-East Asia-2026",
-      "from": "2026-03-21T00:00:00Z",
-      "to": "2026-12-19T00:00:00Z",
-      "url": "https://www.gdacs.org/report.aspx?eventid=1018545&episodeid=23&eventtype=DR",
-      "agency": "GDO",
-      "episode": 23
     }
   ]
 }
