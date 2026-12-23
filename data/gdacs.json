@@ -2,28 +2,8 @@
   "source": "GDACS",
   "sourceName": "Global Disaster Awareness and Coordination System",
   "sourceUrl": "https://www.gdacs.org/",
-  "generatedAt": "2026-12-22T12:44:01Z",
-  "count": 1,
+  "generatedAt": "2026-12-23T21:56:32Z",
+  "count": 0,
   "dropped": 0,
-  "events": [
-    {
-      "id": "EQ-1583419",
-      "lat": 38.91,
-      "lng": 43.7259,
-      "title": "Earthquake in Turkey",
-      "priority": 1,
-      "description": "Orange is the middle of GDACS's three alert levels (Green, Orange, Red) for the possible need for international assistance.",
-      "type": "EQ",
-      "typeLabel": "Earthquake",
-      "alert": "Orange",
-      "severityText": "Magnitude 5.8",
-      "country": "Turkey",
-      "place": "Turkey",
-      "from": "2026-12-19T21:36:22Z",
-      "to": "2026-12-19T21:36:22Z",
-      "url": "https://www.gdacs.org/report.aspx?eventid=1583419&episodeid=1753424&eventtype=EQ",
-      "agency": "NEIC",
-      "episode": 1753424
-    }
-  ]
+  "events": []
 }
