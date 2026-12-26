@@ -2,8 +2,28 @@
   "source": "GDACS",
   "sourceName": "Global Disaster Awareness and Coordination System",
   "sourceUrl": "https://www.gdacs.org/",
-  "generatedAt": "2026-12-23T21:56:32Z",
-  "count": 0,
+  "generatedAt": "2026-12-26T11:42:49Z",
+  "count": 1,
   "dropped": 0,
-  "events": []
+  "events": [
+    {
+      "id": "EQ-1584449",
+      "lat": 29.0843,
+      "lng": 105.6369,
+      "title": "Earthquake in China",
+      "priority": 1,
+      "description": "Orange is the middle of GDACS's three alert levels (Green, Orange, Red) for the possible need for international assistance.",
+      "type": "EQ",
+      "typeLabel": "Earthquake",
+      "alert": "Orange",
+      "severityText": "Magnitude 5.1",
+      "country": "China",
+      "place": "China",
+      "from": "2026-12-26T08:58:07Z",
+      "to": "2026-12-26T08:58:07Z",
+      "url": "https://www.gdacs.org/report.aspx?eventid=1584449&episodeid=1754545&eventtype=EQ",
+      "agency": "NEIC",
+      "episode": 1754545
+    }
+  ]
 }
